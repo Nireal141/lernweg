@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LernWeg Mathe 7 – Lernzeit</title>
+<meta name="claude:search" content="LernWeg Mathematik Klasse 7: Lernzeit-Übungen zu rationalen Zahlen, Bruchrechnung, Dreiecken und Zuordnungen. Die Lehrkraft gibt Themen frei, die Kinder üben in drei Niveaus mit Hilfen, Vorlesefunktion, Wortspeicher in vier Sprachen und einem Spiel (Rakete oder U-Boot). Am Ende gibt es einen Ergebniscode.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#EEF3FB,#14171f);--card:light-dark(#fff,#222733);--ink:light-dark(#1c2330,#eef1f7);--quiet:light-dark(#566074,#a9b2c4);
+--acc:light-dark(#3B5BDB,#8fa8ff);--acc2:light-dark(#2f49b3,#a9bcff);--ok:light-dark(#1F7A3F,#7fe0a0);--bad:light-dark(#B3261E,#ff9d95);--warm:light-dark(#FFF3CF,#3b3523);--line:light-dark(#d5ddec,#394156);--on:#fff;
+--tc:#3B5BDB}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,light-dark(#dbe6ff,#232b4a),transparent),var(--bg);color:var(--ink);font:19px/1.5 Andika,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 2px 0 var(--line),0 8px 22px rgba(30,50,110,.07)}
+h1{font-size:32px;line-height:1.12;margin:0 0 4px}h2{font-size:23px;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px}.q{color:var(--quiet);font-size:16px}
+.hero{border-radius:24px;padding:18px 22px;color:#fff;background:linear-gradient(120deg,#3B5BDB,#7048E8 60%,#D6336C);position:relative;overflow:hidden}
+.hero h1{color:#fff}.hero .q{color:#ffffffd9}.hero:after{content:"🚀  🦈  ⭐";position:absolute;right:16px;top:10px;font-size:34px;opacity:.35;letter-spacing:6px}
+button{font:700 18px Andika,"Segoe UI",sans-serif;min-height:52px;padding:8px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .1s}
+button:active{transform:scale(.97)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--on)}button.big{min-height:62px;font-size:21px}
+button.sel{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.7}button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+input{font:700 24px Andika,"Segoe UI",sans-serif;width:150px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}input.sm{width:84px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hide{display:none!important}
+.step{display:flex;gap:12px;align-items:center;margin-bottom:8px}.step b.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.step h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tile{text-align:left;min-height:76px;display:flex;flex-direction:column;gap:2px;border-width:3px;border-color:var(--tc);background:color-mix(in srgb,var(--tc) 9%,var(--card))}
+.tile small{font-weight:400;font-size:14px;color:var(--quiet);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tile.sel{background:var(--tc);border-color:var(--tc);color:#fff}.tile.sel small{color:#ffffffdd}
+.tile.lock{opacity:.55;border-style:dashed;border-color:var(--line);background:var(--card);cursor:not-allowed;min-height:0;padding:6px 14px}.tile.lock b{font-size:16px}
+.mix{--tc:#D6336C;min-height:84px;grid-column:1/-1}
+.reihe{font-size:15px;font-weight:700;letter-spacing:.5px;margin:14px 0 6px;color:var(--quiet)}
+.three{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.three button{text-align:left;min-height:64px}.three small{display:block;font-weight:400;font-size:14px;opacity:.85}
+.frei{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--warm);border-radius:16px;padding:10px 14px;font-size:16px}
+/* Spielfeld */
+.game{position:relative;height:150px;border-radius:22px;overflow:hidden;user-select:none}
+.game.rocket{background:radial-gradient(circle at 20% 30%,#ffffff55 1px,transparent 2px) 0 0/46px 46px,linear-gradient(#0a0f2e,#27307a 62%,#5b3f9e)}
+.game.sub{background:linear-gradient(#6fd0f5,#1f7fc0 52%,#0b3b6e)}
+.gm{position:absolute;line-height:1;transition:left .9s ease,bottom .9s ease;font-size:40px;filter:drop-shadow(0 2px 3px #0006)}
+.gm.hop{animation:hop .6s}@keyframes hop{30%{transform:translateY(-14px) scale(1.15)}100%{transform:none}}
+.gm.shake{animation:shk .6s}@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}100%{transform:none}}
+.st{position:absolute;font-size:15px;transition:all .4s}.st.off{filter:grayscale(1);opacity:.35;font-size:12px}
+.hud{position:absolute;left:10px;top:8px;display:flex;gap:8px;z-index:3}.hud span{background:#0007;color:#fff;border-radius:99px;padding:1px 12px;font-size:16px;font-weight:700}
+.gtxt{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-weight:700;font-size:16px;text-shadow:0 1px 3px #000a;z-index:3}
+.bub{position:absolute;bottom:-10px;width:8px;height:8px;border-radius:50%;background:#ffffff66;animation:rise 6s linear infinite}@keyframes rise{to{bottom:110%}}
+/* Aufgabenkarte */
+.task{border-top:10px solid var(--tc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:15px;font-weight:700;border-radius:99px;padding:2px 12px;background:color-mix(in srgb,var(--tc) 16%,var(--card));color:var(--ink);border:2px solid var(--tc)}
+.chip.lv{background:var(--tc);color:#fff}.cnt{margin-left:auto;font-size:15px;color:var(--quiet)}
+.qt{font-size:21px;margin:12px 0 4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.opts button{text-align:left;display:flex;gap:10px;align-items:center;border-width:3px;border-color:color-mix(in srgb,var(--tc) 55%,var(--line))}
+.opts button i{font-style:normal;flex:none;width:30px;height:30px;border-radius:9px;background:var(--tc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.calc{display:inline-flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--tc) 10%,var(--bg));border:3px solid var(--tc);border-radius:18px;padding:8px 12px}
+.calc input{border:0;background:transparent;width:140px;text-align:right}
+svg.fig{display:block;margin:8px auto 10px;height:auto;color:var(--ink)}svg.fig.wide{width:100%;max-width:520px}svg.fig.narrow{width:190px}svg.fig.sm{max-width:300px;width:100%}svg.fig.planfig{max-width:360px}svg.fig:not(.wide):not(.narrow):not(.sm){width:100%;max-width:380px}
+.pfq{fill:var(--bad)}
+.fb{border-radius:16px;padding:12px 16px;margin-top:12px;font-size:18px}.fb.ok{background:color-mix(in srgb,var(--ok) 15%,var(--card));border:2px solid var(--ok)}.fb.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:2px solid var(--bad)}
+.ws{width:100%;border-collapse:collapse;font-size:17px}.ws td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.order{padding:0;margin:0}.order li{list-style:none;margin:6px 0}
+.code{font:700 18px ui-monospace,Consolas,monospace;background:var(--bg);border-radius:12px;padding:10px 12px;word-break:break-all;margin-bottom:8px}
+.badges{display:flex;gap:10px;flex-wrap:wrap}.badge{background:var(--warm);border-radius:14px;padding:8px 14px;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;margin:0 3px;font-size:.95em}.fr i{font-style:normal;padding:0 4px}.fr i:first-child{border-bottom:2px solid currentColor}
+.fin{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.fin .stk{display:inline-flex;flex-direction:column;gap:4px;align-items:center}.fin .stk span.bar{height:0;width:84px;border-top:3px solid currentColor}
+.beispiel{background:var(--warm);border-radius:14px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.big-emoji{font-size:54px;line-height:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><h1>LernWeg Mathe 7</h1><p class="q" style="margin:0">Lernzeit · üben, Sterne sammeln, ans Ziel kommen</p></section>
+
+<section class="card" id="start">
+ <div class="frei" id="freibar"></div>
+ <div id="codebox" class="hide" style="margin-top:10px"><p class="q" style="margin-bottom:6px">Freigabe-Code von deiner Lehrkraft (steht auch im Teams-Link):</p><div class="row"><input id="fcode" style="width:300px;font-size:20px" placeholder="LZ-XXXXX-XXXXX-X" autocomplete="off"><button class="p" id="fok">Übernehmen</button></div><p class="q" id="fmsg" style="margin-top:6px"></p></div>
+
+ <div class="step" style="margin-top:18px"><b class="n">1</b><h2>Wer bist du?</h2></div>
+ <div class="row"><input id="code" type="text" autocomplete="off" placeholder="TIGER-47" aria-label="Lerncode" style="width:220px;text-transform:uppercase"><span class="q">Dein Lerncode (kein Name)</span></div>
+ <p style="margin:14px 0 6px"><b>In welchem Kurs bist du?</b></p>
+ <div class="row" id="kurs"><button data-k="G">Grundkurs</button><button data-k="E">Erweiterungskurs</button><button data-k="L">Lernen (zieldifferent)</button></div>
+ <p class="q" id="kmsg" style="margin-top:6px"></p>
+
+ <div class="step" style="margin-top:18px"><b class="n">2</b><h2>Was möchtest du üben?</h2></div>
+ <div id="topics"></div>
+
+ <div class="step" style="margin-top:18px"><b class="n">3</b><h2>Wie schwer?</h2></div>
+ <div id="fbox" class="hide"><div class="three"><button data-fl="L">■ Lernen<small>kleine Schritte, mit Bildern und Material</small></button><button data-fl="LE" id="fle">□ Lernen elementar<small>ganz kleine Schritte, mit Material</small></button></div><p class="q" style="margin-top:8px">Deine Lehrkraft sagt dir, welches Blatt zu dir passt. Es gibt hier keine Noten.</p></div>
+ <div id="lvbox"><div class="three"><button data-lv="0" id="lv0">● Einfach<small>kleine Schritte, mit Beispiel und viel Hilfe</small></button><button data-lv="1">●● Mittel<small>wie im Schulbuch</small></button><button data-lv="2">●●● Schwer<small>mit Begründen und Knobeln</small></button></div>
+ <p class="q" style="margin-top:8px">Du startest hier. Danach passen sich die Aufgaben an dich an. <b>Wichtig:</b> Aufgaben auf „Einfach“ (●) zählen für die Note höchstens bis zur <b>Note 3</b>. Für bessere Noten musst du auf „Mittel“ oder „Schwer“ arbeiten.</p></div>
+
+ <div class="step" style="margin-top:18px"><b class="n">4</b><h2>Dein Spiel</h2></div>
+ <div class="three" id="theme"><button data-th="rocket">🚀 Rakete<small>Fliege zum Mond und sammle Sterne</small></button><button data-th="sub">🌊 U-Boot<small>Entkomme dem Hai und finde den Schatz</small></button><button data-th="none">Ohne Spiel<small>nur die Aufgaben</small></button></div>
+ <p style="margin:14px 0 6px"><b>Wie lang?</b></p>
+ <div class="row" id="len"><button data-n="10">Kurz · 10<small class="q"> ca. 15 Min.</small></button><button data-n="20">Normal · 20<small class="q"> ca. 30 Min.</small></button><button data-n="30">Lang · 30<small class="q"> ca. 45 Min.</small></button></div>
+ <div class="row" style="margin-top:20px"><button class="p big" id="go">Los geht's! 🚀</button><span class="q" id="gomsg"></span></div>
+ <p class="q" style="margin-top:12px">Du darfst Papier und Stift benutzen. Dein Name wird nicht gespeichert, nur dein Lerncode.</p>
+</section>
+
+<section class="card hide" id="gamec" style="padding:0;background:none;box-shadow:none"><div class="game" id="game" aria-hidden="true"></div></section>
+
+<section class="card task hide" id="task">
+ <div class="chips"><span class="chip lv" id="lvl"></span><span class="chip" id="typ"></span><span class="chip" id="top"></span><span class="cnt" id="cnt"></span></div>
+ <div id="body"></div>
+ <div class="row" style="margin-top:14px"><button id="read" aria-label="Aufgabe vorlesen">🔊 Vorlesen</button><button id="help">💡 Hilfe</button><button id="wsb">🌍 Wortspeicher</button></div>
+ <div id="hint" class="fb hide" style="background:var(--warm);border:2px solid var(--line)"></div>
+ <div id="wsbox" class="hide" style="margin-top:12px"><div class="row" id="langs"></div><table class="ws" id="wst"></table></div>
+</section>
+
+<section class="card hide" id="end">
+ <div class="big-emoji" id="eEmo">🏁</div>
+ <h2 id="eTitle">Geschafft!</h2>
+ <p id="eSum"></p>
+ <div class="badges" id="badges"></div>
+ <p style="margin-top:12px">Zeige diese(n) <b>Ergebniscode(s)</b> deiner Lehrkraft oder schreibe sie auf deinen Lernzettel:</p>
+ <div id="res"></div>
+ <div class="row" style="margin-top:12px"><button id="copy">Code kopieren</button><button class="p" id="again">Noch eine Runde</button><button id="menu">Anderes Thema</button></div>
+</section>
+<p class="q">LernWeg Mathe 7 · Fortschritt und Codes bleiben nur auf diesem Gerät. Wortspeicher: Entwurf, bitte prüfen lassen.</p>
+</main>
+<script>
+const PK=[{"id":"Z1","reihe":"Rationale Zahlen","titel":"Negative Zahlen im Alltag","tz":[{"id":"M78-AA-02.1","titel":"Negative Zahlen im Alltag"}],"ich":"Ich kann negative Zahlen im Alltag ablesen (Thermometer, Kontostand, Stockwerk).","frei0":true,"n":{"B":30,"S":30,"E":30,"L":12,"LE":3}},{"id":"Z2","reihe":"Rationale Zahlen","titel":"Die Zahlengerade","tz":[{"id":"M78-AA-02.2","titel":"Zahlengerade"}],"ich":"Ich kann ganze Zahlen auf der Zahlengeraden eintragen und ablesen.","frei0":true,"n":{"B":30,"S":30,"E":30,"L":12,"LE":9}},{"id":"Z3","reihe":"Rationale Zahlen","titel":"Zahlen vergleichen und ordnen","tz":[{"id":"M78-AA-02.3","titel":"Vergleichen und ordnen"}],"ich":"Ich kann ganze Zahlen mit < und > vergleichen.","frei0":true,"n":{"B":30,"S":30,"E":30,"L":51,"LE":36}},{"id":"ZB","reihe":"Rationale Zahlen","titel":"Zahlbereiche unterscheiden","tz":[{"id":"M78-AA-03.1","titel":"Zahlbereiche unterscheiden"}],"ich":"Ich kann bei Zahlen sagen, ob sie natürlich, ganz oder rational sind.","frei0":true,"n":{"B":30,"S":30,"E":30,"L":47,"LE":3}},{"id":"Z4","reihe":"Rationale Zahlen","titel":"Plus und Minus mit ganzen Zahlen","tz":[{"id":"M78-AA-04.1","titel":"Addieren und subtrahieren"}],"ich":"Ich kann ganze Zahlen addieren und subtrahieren (mit Zahlengerade oder Pfeilen).","frei0":true,"n":{"B":30,"S":30,"E":30,"L":92,"LE":41}},{"id":"Z5","reihe":"Rationale Zahlen","titel":"Mal und geteilt mit Vorzeichen","tz":[{"id":"M78-AA-04.2","titel":"Multiplizieren und dividieren"}],"ich":"Ich kann ganze Zahlen multiplizieren und dividieren und das richtige Vorzeichen setzen.","frei0":true,"n":{"B":30,"S":30,"E":30,"L":13,"LE":3}},{"id":"Z6","reihe":"Rationale Zahlen","titel":"Punkt vor Strich und Klammern","tz":[{"id":"M78-AA-04.3","titel":"Rechengesetze und Rechenreihenfolge"}],"ich":"Ich kann Punkt vor Strich und Klammern beachten.","frei0":true,"n":{"B":30,"S":30,"E":30,"L":15}},{"id":"B0","reihe":"Bruchrechnung","titel":"Kürzen, Erweitern, Addieren (Voraussetzung)","tz":[{"id":"M56-AA-10","titel":"Brüche als Anteile, Operatoren, Quotienten, Zahlen und Verhältnisse deuten"},{"id":"M56-AA-12","titel":"Brüche kürzen und erweitern (Vergröbern/Verfeinern)"},{"id":"M56-AA-13","titel":"einfache Brüche addieren und subtrahieren"}],"ich":"Ich kann brüche als Anteile, Operatoren, Quotienten, Zahlen und Verhältnisse deuten.","frei0":true,"n":{"B":30,"S":30,"E":30,"L":20}},{"id":"B1","reihe":"Bruchrechnung","titel":"Bruch mal Zahl, Bruchteile von Größen","tz":[{"id":"M78-AA-01.1","titel":"Bruch mal natürliche Zahl, Bruchteile von Größen"}],"ich":"Ich kann einen Bruch mit einer natürlichen Zahl multiplizieren (z. B. 3 · 2/5).","frei0":true,"n":{"B":30,"S":30,"E":30,"L":16,"LE":6}},{"id":"B2","reihe":"Bruchrechnung","titel":"Bruch mal Bruch","tz":[{"id":"M78-AA-01.2","titel":"Bruch mal Bruch"}],"ich":"Ich kann zwei Brüche multiplizieren (Zähler mal Zähler, Nenner mal Nenner).","frei0":true,"n":{"B":30,"S":30,"E":30,"L":3,"LE":3}},{"id":"B3","reihe":"Bruchrechnung","titel":"Brüche dividieren","tz":[{"id":"M78-AA-01.3","titel":"Brüche dividieren"}],"ich":"Ich kann einen Bruch durch eine natürliche Zahl teilen.","frei0":true,"n":{"B":30,"S":30,"E":30,"L":11,"LE":3}},{"id":"D0","reihe":"Dreiecke","titel":"Kreis, Zirkel und Mittelsenkrechte","tz":[{"id":"M78-GE-04.1","titel":"Konstruieren mit Zirkel, Lineal und DGS"}],"ich":"Ich kann mit Zirkel und Lineal Kreise zeichnen und die Mittelsenkrechte einer Strecke konstruieren.","frei0":false,"n":{"B":6,"S":15,"E":14,"L":17,"LE":10}},{"id":"D1","reihe":"Dreiecke","titel":"Neben- und Scheitelwinkel","tz":[{"id":"M78-GE-01.1","titel":"Winkel an Geradenkreuzungen"}],"ich":"Ich kann Neben- und Scheitelwinkel erkennen und berechnen.","frei0":false,"n":{"B":14,"S":19,"E":30,"L":3,"LE":3}},{"id":"D2","reihe":"Dreiecke","titel":"Winkelsumme im Dreieck","tz":[{"id":"M78-GE-01.2","titel":"Winkelsumme in Dreieck und Viereck"}],"ich":"Ich kann den fehlenden Winkel im Dreieck mit der Winkelsumme 180° berechnen.","frei0":false,"n":{"B":30,"S":30,"E":30,"L":3}},{"id":"D3","reihe":"Dreiecke","titel":"Dreiecke konstruieren (SSS, SWS, WSW)","tz":[{"id":"M78-GE-05.1","titel":"Dreiecke konstruieren"}],"ich":"Ich kann Dreiecke aus drei Seiten (SSS) mit einer Schritt-für-Schritt-Anleitung zeichnen.","frei0":false,"n":{"B":30,"S":30,"E":20,"L":9,"LE":12}},{"id":"D4","reihe":"Dreiecke","titel":"Lösbarkeit und Deckungsgleichheit","tz":[{"id":"M78-GE-09.1","titel":"Kongruenz und Lösbarkeit"}],"ich":"Ich kann erkennen, ob zwei Dreiecke deckungsgleich (kongruent) sind.","frei0":false,"n":{"B":30,"S":30,"E":30,"L":7,"LE":10}},{"id":"D5","reihe":"Dreiecke","titel":"Flächeninhalt von Dreiecken","tz":[{"id":"M78-GE-02.1","titel":"Flächeninhalt von Dreiecken"}],"ich":"Ich kann den Flächeninhalt von Dreiecken mit Grundseite und Höhe berechnen.","frei0":false,"n":{"B":30,"S":30,"E":30,"L":16,"LE":3}},{"id":"F1","reihe":"Zuordnungen","titel":"Zuordnungen erkennen","tz":[{"id":"M78-FU-01.1","titel":"Proportional und antiproportional erkennen"}],"ich":"Ich kann in einer Tabelle erkennen: je mehr – desto mehr oder je mehr – desto weniger.","frei0":false,"n":{"B":30,"S":30,"E":30,"L":12,"LE":10}},{"id":"F2","reihe":"Zuordnungen","titel":"Tabelle und Graph","tz":[{"id":"M78-FU-04.1","titel":"Tabelle und Graph"}],"ich":"Ich kann Werte aus einer Tabelle in ein vorbereitetes Koordinatensystem eintragen.","frei0":false,"n":{"B":30,"S":30,"E":30,"L":19,"LE":7}},{"id":"F3","reihe":"Zuordnungen","titel":"Graphen lesen und deuten","tz":[{"id":"M78-FU-05.1","titel":"Graphen lesen und deuten"}],"ich":"Ich kann Werte aus einem Graphen ablesen.","frei0":false,"n":{"B":30,"S":30,"E":30,"L":34}},{"id":"F4","reihe":"Zuordnungen","titel":"Dreisatz proportional","tz":[{"id":"M78-FU-06.1","titel":"Dreisatz bei proportionalen Zuordnungen"}],"ich":"Ich kann den Dreisatz bei proportionalen Zuordnungen mit einfachen Zahlen anwenden (Preis für mehrere Stück).","frei0":false,"n":{"B":30,"S":30,"E":30,"L":10,"LE":4}},{"id":"F5","reihe":"Zuordnungen","titel":"Dreisatz antiproportional","tz":[{"id":"M78-FU-06.2","titel":"Dreisatz bei antiproportionalen Zuordnungen"}],"ich":"Ich kann einfache antiproportionale Aufgaben lösen (doppelt so viele Personen – halb so viel Zeit).","frei0":false,"n":{"B":30,"S":30,"E":30,"L":7}}], ORDER=["Z1", "Z2", "Z3", "ZB", "Z4", "Z5", "Z6", "B0", "B1", "B2", "B3", "D0", "D1", "D2", "D3", "D4", "D5", "F1", "F2", "F3", "F4", "F5"];
+const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function encodeFrei(st,order){let v=0n;order.forEach((id,i)=>{v|=BigInt((st[id]||0)&3)<<BigInt(2*i)});const dg=[];let x=v;for(let i=0;i<10;i++){dg.push(Number(x&31n));x>>=5n}dg.reverse();let b='',s=0;dg.forEach((k,i)=>{b+=AL[k];s+=k*(i+1)});const c=b+AL[s%32];return 'LZ-'+c.slice(0,5)+'-'+c.slice(5,10)+'-'+c[10]}
+function decodeFrei(code,order){let c=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.startsWith('LZ'))c=c.slice(2);if(c.length!==11)return null;let v=0n,s=0;for(let i=0;i<10;i++){const k=AL.indexOf(c[i]);if(k<0)return null;v=v*32n+BigInt(k);s+=k*(i+1)}if(AL[s%32]!==c[10])return null;const st={};order.forEach((id,i)=>{st[id]=Number((v>>BigInt(2*i))&3n)});return st}
+const PKM=Object.fromEntries(PK.map(p=>[p.id,p]));
+const LZ=(window.LZ=window.LZ||{});
+{
+const $=i=>document.getElementById(i);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rm=s=>esc(s).replace(/\{(\d+)\|(\d+)\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+const LN={en:'English',ru:'Русский',tr:'Türkçe',ar:'العربية'};let lang='en';
+const LVN=['●','●●','●●●'],LVL=['B','S','E'],LVT=['Einfach','Mittel','Schwer'];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function num(s){s=String(s).trim().replace(/[−–]/g,'-').replace(/\s+/g,'').replace(',','.');if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;return parseFloat(s)}
+function fval(w,n,d){w=w===''?0:num(w);n=num(n);d=num(d);if(isNaN(w)||isNaN(n)||isNaN(d)||d===0)return null;const neg=w<0||(w===0&&n<0);const a=Math.abs(w)*d+Math.abs(n);return{n:(neg?-1:1)*a,d:d,red:gcd(Math.abs(n),d)===1||n===0}}
+const eqf=(x,y)=>x[0]*y[1]===y[0]*x[1];
+const DEN={2:['halb','halbe'],3:['Drittel','Drittel'],4:['Viertel','Viertel'],5:['Fünftel','Fünftel'],6:['Sechstel','Sechstel'],7:['Siebtel','Siebtel'],8:['Achtel','Achtel'],9:['Neuntel','Neuntel'],10:['Zehntel','Zehntel']};
+function say(s){return s.replace(/\{(\d+)\|(\d+)\}/g,(m,a,b)=>{const d=DEN[b];return d?(a==1?'ein ':a+' ')+(a==1?d[0]:d[1])+' ':a+' durch '+b+' '}).replace(/−/g,' minus ').replace(/·/g,' mal ').replace(/ : /g,' geteilt durch ').replace(/ \+ /g,' plus ').replace(/°C/g,' Grad Celsius').replace(/°/g,' Grad').replace(/cm²/g,' Quadratzentimeter').replace(/m²/g,' Quadratmeter').replace(/cm/g,' Zentimeter').replace(/(\d) m\b/g,'$1 Meter').replace(/◻/g,' Lücke ').replace(/</g,' kleiner als ').replace(/>/g,' größer als ').replace(/α/g,' Alpha ').replace(/β/g,' Beta ').replace(/γ/g,' Gamma ').replace(/δ/g,' Delta ').replace(/(\d),(\d)/g,'$1 Komma $2').replace(/€/g,' Euro')}
+
+// ---------- Freigabe
+let FR=null,FRCODE='';
+function applyFreigabe(code){const st=decodeFrei(code,ORDER);if(!st)return false;FR=st;FRCODE=code;store.set('lz7-frei',{code:code,t:Date.now()});return true}
+const rel=id=>FR?(FR[id]||0):(PKM[id].frei0?1:0);
+{const q=new URLSearchParams(location.search);const f=q.get('f');if(f&&applyFreigabe(f)){q.delete('f');try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}catch(e){}}else{const s=store.get('lz7-frei',null);if(s&&s.code)applyFreigabe(s.code)}}
+const PREF=store.get('lz7-prefs',{});
+let KURS=PREF.kurs||'',TOPIC='',LV0=null,FLV='',THEME=PREF.theme||'rocket',NR=PREF.n||20;
+{const t=new URLSearchParams(location.search).get('t');if(t&&PKM[t]&&rel(t))TOPIC=t}
+function drawFrei(){const n=PK.filter(p=>rel(p.id)>0).length;const foc=PK.filter(p=>rel(p.id)===2).map(p=>p.id);
+ $('freibar').innerHTML=FR?`<span>✅ <b>Freigabe deiner Lehrkraft:</b> ${n} Themen${foc.length?' · ⭐ Schwerpunkt: '+foc.join(', '):''}</span><button id="fchg" style="min-height:40px;font-size:15px">ändern</button>`:`<span>ℹ️ Deine Lehrkraft hat noch nichts freigegeben. Du kannst die Wiederholungs-Themen üben.</span><button id="fchg" style="min-height:40px;font-size:15px">Code eingeben</button>`;
+ $('fchg').onclick=()=>$('codebox').classList.toggle('hide')}
+$('fok').onclick=()=>{if(applyFreigabe($('fcode').value)){$('fmsg').textContent='✔ Übernommen.';$('codebox').classList.add('hide');drawFrei();drawTopics()}else $('fmsg').textContent='Der Code passt nicht. Prüfe die Schreibweise.'};
+const EM={'Rationale Zahlen':'🌡️','Bruchrechnung':'🍕','Dreiecke':'📐','Zuordnungen':'📈'},COL={'Rationale Zahlen':'#7048E8','Bruchrechnung':'#E8590C','Dreiecke':'#0C8599','Zuordnungen':'#C2255C'};
+function avail(){return PK.filter(p=>rel(p.id)>0&&(KURS!=='L'||FLV===''||(p.n[FLV]||0)>0))}
+function drawTopics(){const rp=PK.filter(p=>rel(p.id)>0);let h=`<div class="grid"><button class="tile mix ${TOPIC==='MIX'?'sel':''}" data-t="MIX"><b>🎲 Lernzeit-Mix</b><small>Gemischte Aufgaben aus allen ${rp.length} freigegebenen Themen. Themen mit ⭐ und Themen, die bei dir noch wackeln, kommen öfter dran.</small></button></div>`;
+ let cur='';PK.forEach(p=>{if(p.reihe!==cur){if(cur)h+='</div>';cur=p.reihe;h+=`<div class="reihe">${EM[cur]||''} ${esc(cur.toUpperCase())}</div><div class="grid">`}
+  const r=rel(p.id);h+=r?`<button class="tile ${TOPIC===p.id?'sel':''}" style="--tc:${COL[p.reihe]}" data-t="${p.id}"><b>${r===2?'⭐ ':''}${esc(p.titel)}</b><small>${esc(p.ich)}</small></button>`:`<button class="tile lock" disabled><b>🔒 ${esc(p.titel)}</b></button>`});
+ $('topics').innerHTML=h+'</div>'}
+$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;TOPIC=b.dataset.t;drawTopics()});
+
+// ---------- Auswahl Start
+function mark(sel,val,attr){document.querySelectorAll(sel).forEach(x=>x.classList.toggle('sel',x.dataset[attr]===String(val)))}
+function drawSel(){mark('#kurs button',KURS,'k');mark('#theme button',THEME,'th');mark('#len button',NR,'n');mark('#lvbox [data-lv]',LV0===null?'':LV0,'lv');mark('#fbox [data-fl]',FLV,'fl');
+ const fo=KURS==='L';$('fbox').classList.toggle('hide',!fo);$('lvbox').classList.toggle('hide',fo);
+ $('kmsg').textContent=KURS==='L'?'Zieldifferentes Üben: du bekommst Aufgaben in kleinen Schritten.':KURS==='G'?'Grundkurs: Start auf Einfach oder Mittel. Wenn es gut läuft, steigst du von selbst auf.':KURS==='E'?'Erweiterungskurs: Start auf Mittel oder Schwer.':'';
+ const e=KURS==='E';$('lv0').disabled=e;$('lv0').style.opacity=e?.4:1;if(e&&LV0===0)LV0=null;
+ $('fle').classList.toggle('hide',false)}
+document.querySelectorAll('#kurs [data-k]').forEach(b=>b.onclick=()=>{KURS=b.dataset.k;drawSel()});
+document.querySelectorAll('#theme [data-th]').forEach(b=>b.onclick=()=>{THEME=b.dataset.th;drawSel()});
+document.querySelectorAll('#len [data-n]').forEach(b=>b.onclick=()=>{NR=+b.dataset.n;drawSel()});
+document.querySelectorAll('#lvbox [data-lv]').forEach(b=>b.onclick=()=>{LV0=+b.dataset.lv;drawSel()});
+document.querySelectorAll('#fbox [data-fl]').forEach(b=>b.onclick=()=>{FLV=b.dataset.fl;drawSel();drawTopics()});
+$('code').value=PREF.code||'';
+
+// ---------- Daten laden
+const loading={};
+function loadPack(id){if(LZ[id])return Promise.resolve();if(loading[id])return loading[id];return loading[id]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='daten/'+id+'.js';s.onload=()=>LZ[id]?ok():no(id);s.onerror=()=>no(id);document.head.appendChild(s)})}
+
+// ---------- Runde
+let S=null;
+const stat=store.get('lz7-stat',{});
+const tzRate=p=>{const t=LZ[p].tz;let s=0;t.forEach(x=>{const v=stat[x.id];s+=v&&v[1]?v[0]/v[1]:.5});return s/t.length};
+function newRound(){S={fl:KURS==='L'?FLV:'',N:NR,code:$('code').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,16),lvl:LV0||0,startlvl:LV0||0,streak:0,miss:0,n:0,log:[],cur:null,tries:0,hs:0,used:{},sel:[],wrong:0,packs:[],stars:0,gap:3,lastp:'',ex:new Set(),got:[],combo:0,best:0}}
+function pickItem(){const key=S.fl||LVL[S.lvl];let ps=S.packs.filter(p=>(LZ[p].items[key]||[]).length);if(!ps.length)ps=S.packs;
+ const w=ps.map(p=>{let x=rel(p)===2?2.5:1;x*=1.7-tzRate(p);if(p===S.lastp&&ps.length>1)x*=.3;return x});let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<w.length-1&&r>=w[i]){r-=w[i];i++}
+ const p=ps[i];S.lastp=p;const L=(LZ[p].items[key]&&LZ[p].items[key].length)?LZ[p].items[key]:LZ[p].items.B;const u=S.used[p+key]=S.used[p+key]||new Set();let c=L.filter(x=>!u.has(x.id));if(!c.length){u.clear();c=L}const x=c[R(0,c.length-1)];u.add(x.id);return Object.assign({p:p},x)}
+function next(){if(S.n>=S.N)return finish();S.cur=pickItem();S.tries=0;S.hs=0;S.sel=[];S.wrong=0;render()}
+const TYPE={num:['🔢','Rechnen'],frac:['🍕','Bruch eingeben'],opt:['👆','Auswählen'],ord:['🔀','Ordnen']};
+const TCOL=['#3B5BDB','#7048E8','#0C8599','#E8590C','#C2255C','#2F9E44'];
+function render(){const t=S.cur,pk=PKM[t.p];const tc=COL[pk.reihe]||TCOL[S.n%6];$('task').style.setProperty('--tc',[tc,TCOL[(S.n*5+2)%6]][S.n%3===2?1:0]);
+ $('lvl').textContent=S.fl?(S.fl==='L'?'■ Lernen':'□ Lernen elementar'):LVN[S.lvl]+' '+LVT[S.lvl];
+ const ty=TYPE[t.k]||['✏️','Aufgabe'];$('typ').textContent=ty[0]+' '+(!S.fl&&S.lvl===2&&t.k==='num'?'Knobeln':ty[1]);$('top').textContent=EM[pk.reihe]+' '+pk.titel;
+ $('cnt').textContent=(S.n+1)+' von '+S.N;$('hint').classList.add('hide');
+ let h='';
+ const pe=LZ[t.p];
+ if(!S.fl&&S.lvl===0&&pe.beispiel&&!S.ex.has(t.p)){S.ex.add(t.p);h+=`<div class="beispiel"><b>💡 So geht's – Beispiel:</b> ${rm(pe.beispiel)}</div>`}
+ h+=`<p class="qt"><b>${rm(t.t)}</b></p>${t.m?`<p class="q">Material: ${esc(t.m)}</p>`:''}${t.s||''}`;
+ if(t.k==='num')h+=`<div class="row"><span class="calc"><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Antwort"><span>${esc(t.u||'')}</span></span><button id="pm" aria-label="Vorzeichen wechseln">±</button><button class="p" id="chk">Prüfen</button></div>`;
+ if(t.k==='frac')h+=`<div class="fin"><span class="calc"><div class="stk"><input class="sm" id="fw" inputmode="numeric" autocomplete="off" aria-label="Ganze" placeholder="ganze" style="width:90px"><span class="q">nur falls nötig</span></div><div class="stk"><input class="sm" id="fn" inputmode="numeric" autocomplete="off" aria-label="Zähler" placeholder="Zähler" style="width:90px"><span class="bar"></span><input class="sm" id="fd" inputmode="numeric" autocomplete="off" aria-label="Nenner" placeholder="Nenner" style="width:90px"></div><span>${esc(t.u||'')}</span></span><button class="p" id="chk">Prüfen</button></div><p class="q" style="margin-top:8px">Kürze, so weit es geht.</p>`;
+ if(t.k==='opt'){t.order=shuffle(t.o.map((o,i)=>i));h+=`<div class="opts">${t.order.map((i,k)=>`<button data-o="${i}"><i>${'ABCD'[k]||k+1}</i><span>${rm(t.o[i])}</span></button>`).join('')}</div>`}
+ if(t.k==='ord')h+=`<ol class="order">${shuffle(t.o.map((o,i)=>[o,i])).map(([o,i])=>`<li><button data-i="${i}" style="width:100%;text-align:left">${rm(o)}</button></li>`).join('')}</ol>`;
+ h+='<div id="fb" role="status" aria-live="polite"></div>';$('body').innerHTML=h;const a=$('ans')||$('fn');if(a&&matchMedia('(pointer:fine)').matches)a.focus();gameDraw()}
+function reveal(){const t=S.cur;if(t.k==='opt')document.querySelectorAll('[data-o]').forEach(b=>{if(t.o[+b.dataset.o]===t.a)b.classList.add('ok')})}
+const PRAISE=['Richtig!','Super!','Genau!','Stark!','Treffer!','Sehr gut!','Klasse!','Yes!'];
+const PR_R=['Schub! 🚀','Du fliegst!','Volle Kraft voraus!'],PR_S=['Du tauchst davon! 🌊','Der Hai wird langsamer!','Schnell weg!'];
+function ok1(){S.stars++;S.combo++;S.best=Math.max(S.best,S.combo);S.gap=Math.min(4,S.gap+1);S.got[S.n]=1}
+function fail1(){S.combo=0;S.gap--;S.got[S.n]=0}
+function feedback(ok,msg){const t=S.cur,fb=$('fb');S.tries++;
+ if(ok){const first=S.tries===1;S.log.push([t.p,t.z,S.lvl,first?1:0]);S.streak=first?S.streak+1:0;S.miss=0;if(first)ok1();else{S.combo=0;S.got[S.n]=0}
+  const pr=PRAISE[R(0,PRAISE.length-1)]+(first&&THEME==='rocket'&&R(0,2)===0?' '+PR_R[R(0,2)]:first&&THEME==='sub'&&R(0,2)===0?' '+PR_S[R(0,2)]:'');
+  fb.className='fb ok';fb.innerHTML=`${first?'⭐ ':''}<b>${pr}</b> ${rm(t.y)}<div class="row" style="margin-top:8px"><button class="p" id="nx">Weiter</button></div>`;S.n++;
+  if(!S.fl&&S.streak>=2&&S.lvl<2){S.lvl++;S.streak=0;fb.innerHTML+=`<p style="margin:8px 0 0"><b>🔥 Stark! Du steigst auf ${LVN[S.lvl]} ${LVT[S.lvl]}.</b></p>`}
+  lock();gameDraw(first?'good':'ok');$('nx').focus();return}
+ S.streak=0;
+ if(S.tries===1){fb.className='fb bad';fb.innerHTML=msg||'Noch nicht. Tippe auf „Hilfe“ und versuche es noch einmal.';return}
+ S.log.push([t.p,t.z,S.lvl,0]);S.miss++;S.n++;fail1();fb.className='fb bad';fb.innerHTML=`Die Lösung: ${rm(t.y)}<div class="row" style="margin-top:8px"><button class="p" id="nx">Weiter</button></div>`;reveal();lock();
+ if(!S.fl&&S.miss>=2&&S.lvl>0){S.lvl--;S.miss=0;fb.innerHTML+='<p style="margin:8px 0 0">Wir üben noch etwas auf der leichteren Stufe.</p>'}
+ gameDraw('bad');$('nx').focus()}
+function lock(){document.querySelectorAll('#body input,#body [data-o],#body #chk,#body #pm').forEach(e=>e.disabled=true)}
+function errMsg(pred){const t=S.cur;const f=(t.f||[]).find(pred);return f?f.t:null}
+function checkNum(){const t=S.cur,v=num($('ans').value);if(isNaN(v))return;const ok=Math.abs(v-t.a)<1e-9;feedback(ok,ok?null:errMsg(f=>typeof f.w==='number'&&Math.abs(f.w-v)<1e-9))}
+function checkFrac(){const t=S.cur;const u=fval($('fw').value,$('fn').value,$('fd').value);if(!u)return;
+ if(eqf([u.n,u.d],t.a)){if(!u.red){const fb=$('fb');fb.className='fb bad';fb.innerHTML='Der Wert stimmt. Du kannst den Bruch aber noch kürzen.';return}return feedback(true)}
+ feedback(false,errMsg(f=>Array.isArray(f.w)&&eqf(f.w,[u.n,u.d])))}
+function showHint(){const t=S.cur;if(!t||!t.h.length)return;const h=t.h[Math.min(S.hs,t.h.length-1)];S.hs++;$('hint').innerHTML='<b>💡 Hilfe '+Math.min(S.hs,t.h.length)+' von '+t.h.length+':</b> '+rm(h);$('hint').classList.remove('hide')}
+$('body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const t=S.cur;
+ if(b.id==='nx')return next();
+ if(b.id==='pm'){const i=$('ans');i.value=i.value.trim().startsWith('-')||i.value.trim().startsWith('−')?i.value.trim().slice(1):'−'+i.value.trim();i.focus();return}
+ if(b.id==='chk')return t.k==='num'?checkNum():checkFrac();
+ if(b.dataset.o!==undefined){const txt=t.o[+b.dataset.o];const ok=txt===t.a;b.classList.add(ok?'ok':'bad');if(!ok)b.disabled=true;feedback(ok,ok?null:errMsg(f=>f.w===txt))}
+ if(b.dataset.i!==undefined){const i=+b.dataset.i,exp=S.sel.length;if(i===exp){b.classList.add('ok');b.disabled=true;b.textContent=(exp+1)+'. '+b.textContent;S.sel.push(i);if(S.sel.length===t.o.length){S.tries=S.wrong>0?1:0;feedback(true)}}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),600);S.wrong++;if(S.wrong===1)showHint();if(S.wrong>=3){S.log.push([t.p,t.z,S.lvl,0]);S.n++;S.streak=0;fail1();const fb=$('fb');fb.className='fb bad';fb.innerHTML=`Die Lösung: ${rm(t.y)}<div class="row" style="margin-top:8px"><button class="p" id="nx">Weiter</button></div>`;lock();document.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);gameDraw('bad');$('nx').focus()}}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S&&S.cur&&!$('task').classList.contains('hide')){if($('nx'))$('nx').click();else if($('chk')&&!$('chk').disabled)$('chk').click()}});
+
+// ---------- Spiel
+const SUB='<svg width="74" height="40" viewBox="0 0 74 40"><rect x="30" y="2" width="6" height="9" rx="2" fill="#f0a500"/><rect x="26" y="1" width="12" height="4" rx="2" fill="#f0a500"/><ellipse cx="36" cy="24" rx="32" ry="14" fill="#ffd43b" stroke="#c98a00" stroke-width="2"/><circle cx="24" cy="23" r="5" fill="#a5d8ff" stroke="#c98a00" stroke-width="2"/><circle cx="38" cy="23" r="5" fill="#a5d8ff" stroke="#c98a00" stroke-width="2"/><circle cx="52" cy="23" r="5" fill="#a5d8ff" stroke="#c98a00" stroke-width="2"/><path d="M66 24 l8 -9 v18 z" fill="#f0a500"/></svg>';
+function gameInit(){const g=$('game'),c=$('gamec');if(THEME==='none'||!S){c.classList.add('hide');return}c.classList.remove('hide');g.className='game '+THEME;
+ let h='<div class="hud"><span id="hs">⭐ 0</span><span id="hc" class="hide">🔥 0</span></div>';
+ if(THEME==='rocket'){h+='<div class="gm" style="right:3%;top:8%;font-size:46px">🌙</div>';for(let i=0;i<S.N;i++){const p=(i+1)/S.N;h+=`<span class="st off" id="st${i}" style="left:${8+p*72}%;bottom:${22+p*40}%">⭐</span>`}h+='<div class="gm" id="gm" style="left:4%;bottom:18%">🚀</div><div class="gtxt" id="gt">Auf zum Mond!</div>'}
+ else{for(let i=0;i<9;i++)h+=`<span class="bub" style="left:${R(2,96)}%;animation-delay:-${R(0,6)}s;animation-duration:${R(4,9)}s"></span>`;h+='<div class="gm" style="right:3%;bottom:14%;font-size:46px">💎</div><div class="gm" style="left:30%;bottom:-4px;font-size:30px">🌿</div><div class="gm" style="left:62%;bottom:-4px;font-size:30px">🪸</div>';for(let i=0;i<S.N;i++){const p=(i+1)/S.N;h+=`<span class="st off" id="st${i}" style="left:${8+p*72}%;top:14%">⭐</span>`}h+=`<div class="gm" id="gmo" style="left:0;bottom:30%;font-size:44px;transform:scaleX(-1)">🦈</div><div class="gm" id="gm" style="left:20%;bottom:34%">${SUB}</div><div class="gtxt" id="gt">Schwimm zum Schatz!</div>`}
+ g.innerHTML=h;gamePos()}
+function gamePos(){if(THEME==='none'||!S)return;const p=S.n/S.N,m=$('gm');if(!m)return;
+ if(THEME==='rocket'){m.style.left=(4+p*72)+'%';m.style.bottom=(16+p*40)+'%'}
+ else{const x=6+p*72;m.style.left=x+'%';const mo=$('gmo');mo.style.left=Math.max(-4,x-(Math.max(S.gap,0)+.7)*9)+'%'}
+ $('hs').textContent='⭐ '+S.stars;const hc=$('hc');hc.classList.toggle('hide',S.combo<2);hc.textContent='🔥 '+S.combo;
+ for(let i=0;i<S.N;i++){const s=$('st'+i);if(!s)continue;if(S.got[i]===1){s.classList.remove('off')}else if(S.got[i]===0){s.classList.add('off');s.style.visibility='visible'}}}
+let gTimer=0;
+function gameDraw(ev){if(THEME==='none'||!S)return;if(!$('gm'))gameInit();gamePos();const m=$('gm');if(!ev)return;
+ const gt=$('gt');m.classList.remove('hop','shake');void m.offsetWidth;
+ if(ev==='good'){m.classList.add('hop');gt.textContent=THEME==='rocket'?['Boost! ⭐','Weiter so!','Du fliegst!'][R(0,2)]:['Du entkommst! ⭐','Schneller als der Hai!','Weiter so!'][R(0,2)]}
+ else if(ev==='ok'){m.classList.add('hop');gt.textContent='Weiter geht\'s!'}
+ else{m.classList.add('shake');if(THEME==='rocket')gt.textContent='Kleiner Umweg … weiter!';else if(S.gap<0){S.gap=2;gt.textContent='Puh! Knapp entkommen – der Hai verliert dich!';gamePos()}else gt.textContent=S.gap<=1?'Achtung, der Hai ist ganz nah!':'Der Hai kommt näher …'}}
+
+// ---------- Start, Ende
+const hasMix=()=>avail().length>0;
+$('go').onclick=()=>{const msg=t=>{$('gomsg').textContent=t};
+ const c=$('code').value.trim();if(!c){msg('Bitte gib deinen Lerncode ein.');$('code').focus();return}
+ if(!KURS)return msg('Bitte wähle deinen Kurs.');
+ if(KURS==='L'){if(!FLV)return msg('Bitte wähle „Lernen“ oder „Lernen elementar“.')}else if(LV0===null)return msg('Bitte wähle, womit du anfangen möchtest.');
+ if(!TOPIC)return msg('Bitte wähle ein Thema oder den Mix.');
+ let ids=TOPIC==='MIX'?PK.filter(p=>rel(p.id)>0).map(p=>p.id):[TOPIC];if(KURS==='L')ids=ids.filter(i=>(PKM[i].n[FLV]||0)>0);
+ if(!ids.length)return msg('Für dieses Blatt gibt es hier noch keine Aufgaben.');
+ msg('Lade Aufgaben …');store.set('lz7-prefs',{code:c.toUpperCase(),kurs:KURS,theme:THEME,n:NR});
+ Promise.all(ids.map(loadPack)).then(()=>{msg('');newRound();S.packs=ids;if(S.fl)S.N=Math.min(S.N,ids.reduce((a,i)=>a+LZ[i].items[S.fl].length,0));
+  $('start').classList.add('hide');$('end').classList.add('hide');$('task').classList.remove('hide');$('game').innerHTML='';gameInit();window.scrollTo(0,0);next()}).catch(e=>msg('Die Aufgaben konnten nicht geladen werden ('+e+'). Bist du online?'))};
+$('help').addEventListener('click',showHint);
+$('read').addEventListener('click',()=>{try{const t=S.cur;let s=t.t;if(t.k==='opt')s+='. Antworten: '+t.o.join('. ');const u=new SpeechSynthesisUtterance(say(s));u.lang='de-DE';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}});
+function drawWS(){$('langs').innerHTML=Object.entries(LN).map(([k,v])=>`<button data-l="${k}" class="${k===lang?'p':''}">${v}</button>`).join('');const i={en:1,ru:2,tr:3,ar:4}[lang];const w=S&&S.cur?LZ[S.cur.p].ws:[];$('wst').innerHTML=w.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td ${lang==='ar'?'dir="rtl" lang="ar"':''}>${esc(w[i])}</td></tr>`).join('')}
+$('wsb').addEventListener('click',()=>{$('wsbox').classList.toggle('hide');drawWS()});
+$('langs').addEventListener('click',e=>{const l=e.target.dataset.l;if(l){lang=l;drawWS()}});
+const RANK={rocket:['Raketen-Azubi','Pilot:in','Kapitän:in','Kommandant:in'],sub:['Tauch-Azubi','Taucher:in','Kapitän:in','Schatzjäger:in'],none:['Übende:r','Könner:in','Profi','Meister:in']};
+function finish(){$('task').classList.add('hide');$('end').classList.remove('hide');
+ const mine=S.log.length,okc=S.log.filter(x=>x[3]).length,q=mine?okc/mine:0;
+ $('eEmo').textContent=THEME==='rocket'?'🌙':THEME==='sub'?'💎':'🏁';
+ $('eTitle').textContent=THEME==='rocket'?'Mond erreicht!':THEME==='sub'?'Schatz gefunden!':'Geschafft!';
+ $('eSum').innerHTML=`Du hast <b>${okc} von ${mine}</b> Aufgaben gleich beim ersten Versuch gelöst${THEME!=='none'?` und <b>⭐ ${S.stars}</b> Sterne gesammelt. Dein Rang: <b>${RANK[THEME][q>=.9?3:q>=.75?2:q>=.5?1:0]}</b>`:''}. Beste Serie: 🔥 ${S.best}.`;
+ const badges=[],codes=[],d=new Date(),kc=KURS==='L'?S.fl:KURS;
+ const ps=[...new Set(S.log.map(x=>x[0]))];
+ ps.forEach(p=>{const L=S.log.filter(x=>x[0]===p),parts=[];LZ[p].tz.forEach(t=>{const l=L.filter(x=>x[1]===t.id);if(!l.length)return;const ok=l.filter(x=>x[3]).length;parts.push(`${t.id.replace(/^M(78|56)-/,'')}=${ok}/${l.length}`);stat[t.id]=[((stat[t.id]||[0,0])[0])+ok,((stat[t.id]||[0,0])[1])+l.length];if(ok/l.length>=.75)badges.push(`<span class="badge">✔ ${esc(t.titel)}</span>`)});
+  const cnt=S.fl?'n'+L.length:[0,1,2].map(i=>LVL[i]+L.filter(x=>x[2]===i).length).join('');
+  codes.push(`${S.code}·K${kc}·${p}·${parts.join('·')}·${cnt}·${S.fl?S.fl:LVL[S.startlvl]+'>'+LVL[S.lvl]}·${d.getDate()}.${d.getMonth()+1}.`)});
+ store.set('lz7-stat',stat);
+ const low=S.fl?0:S.log.filter(x=>x[2]===0).length;if(low)badges.push(`<span class="badge">Hinweis: ${low} Aufgaben auf Einfach zählen höchstens bis Note 3</span>`);
+ $('badges').innerHTML=badges.join('')||'<span class="badge">Weiter üben lohnt sich!</span>';
+ $('res').innerHTML=codes.map(c=>`<div class="code">${esc(c)}</div>`).join('');
+ const h=store.get('lz7-hist',[]);codes.forEach(c=>h.push(c));store.set('lz7-hist',h.slice(-30));
+ if(THEME!=='none'){$('gamec').classList.remove('hide');gamePos()}}
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText([...document.querySelectorAll('#res .code')].map(x=>x.textContent).join('\n'));$('copy').textContent='Kopiert'}catch(e){$('copy').textContent='Bitte abschreiben'}});
+$('again').addEventListener('click',()=>$('go').click());
+$('menu').addEventListener('click',()=>{$('end').classList.add('hide');$('gamec').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0)});
+drawFrei();drawTopics();drawSel();
+}
+</script>
+</body>
+</html>
