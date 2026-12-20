@@ -19,6 +19,7 @@ button.p{background:var(--acc);border-color:var(--acc);color:#fff}button.on{back
 <section class="card"><h2>So geht's</h2><p style="margin:0">1. Themen freigeben (✔) oder als Schwerpunkt der Woche markieren (⭐, kommt im Mix öfter dran). 2. Link oder Code kopieren und den Kindern schicken, zum Beispiel im Teams-Chat. 3. Die Kinder öffnen den Link einmal, danach merkt sich ihr Gerät die Freigabe. Bei neuen Themen schickst du einfach einen neuen Link. Es werden keine Daten gespeichert und kein Server benutzt.</p>
 <div class="pre"><button id="pr0">Nur Wiederholung (Standard)</button><button id="pr1">Alles freigeben</button><button id="pr2">Alles zurücksetzen</button></div></section>
 <div id="list"></div>
+<section class="card"><h2>💬 Rückmeldung am Reihenende</h2><p style="margin:0">Am Ende einer Reihe sagen die Kinder mit Smileys, womit sie klarkamen (ohne Namen, mit Vorlesen und Übersetzung). Link schicken, danach die QR-Codes im Lernstand-Cockpit unter „Rückmeldungen“ scannen.</p><div class="out" style="font-size:15px" id="rmlink"></div><div class="pre"><button id="crm">Link kopieren</button></div></section>
 <section class="card"><h2>Dein Freigabe-Code</h2><div class="out" id="code"></div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;border:0"><button class="p" id="cc">Code kopieren</button><button id="cl">Link kopieren</button><button id="ct">Text für Teams kopieren</button></div>
 <p class="q" style="margin:10px 0 0">Link für die Kinder:</p><div class="out" style="font-size:15px" id="link"></div><p class="q" id="msg" style="margin:6px 0 0"></p></section>
 </main>
@@ -45,4 +46,5 @@ document.getElementById('cc').onclick=()=>cp(document.getElementById('code').tex
 document.getElementById('cl').onclick=()=>cp(document.getElementById('link').textContent,'Link');
 document.getElementById('ct').onclick=()=>cp('Lernzeit Mathe: Öffnet diesen Link einmal, dann sind die neuen Themen freigeschaltet:\n'+document.getElementById('link').textContent+'\nCode zum Eintippen: '+document.getElementById('code').textContent,'Teams-Text');
 draw();
+{const u=location.href.replace(/lehrer\.html.*$/,'')+'rueckmeldung/';document.getElementById('rmlink').textContent=u;document.getElementById('crm').onclick=()=>cp(u,'Link zur Rückmeldung')}
 </script></body></html>
