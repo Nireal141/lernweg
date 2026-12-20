@@ -1,6 +1,6 @@
 /* LernWeg Service Worker (Muster): macht die Seiten offline nutzbar.
-   Seiten (HTML): erst Netz, sonst Speicher – so sehen die Kinder immer den neuesten Stand, wenn Internet da ist.
-   Daten/Bilder/Schriften: sofort aus dem Speicher, im Hintergrund auffrischen.
+   Seiten (HTML) und Aufgaben (daten/): erst Netz, sonst Speicher – so sehen die Kinder immer den neuesten Stand, wenn Internet da ist.
+   Bilder/Schriften/Symbole: sofort aus dem Speicher, im Hintergrund auffrischen.
    Bei größeren Änderungen VERSION hochzählen. */
 const VERSION = 'lernweg-v1';
 const VORAB = ['./', './index.html', './muster/start.html', './manifest.webmanifest',
@@ -15,9 +15,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  const seite = r.mode === 'navigate' || r.destination === 'document';
+  const seite = r.mode === 'navigate' || r.destination === 'document' || /\/daten\//.test(new URL(r.url).pathname);
   if (seite) {
-    e.respondWith(fetch(r).then(res => { const k = res.clone(); caches.open(VERSION).then(c => c.put(r, k)); return res; })
+    e.respondWith(fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(VERSION).then(c => c.put(r, k)); } return res; })
       .catch(() => caches.match(r, {ignoreSearch: true}).then(x => x || caches.match('./index.html'))));
   } else {
     e.respondWith(caches.match(r).then(alt => {
