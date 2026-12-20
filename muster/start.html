@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LernWeg – Start (Muster)</title>
+<!-- MUSTER-Redesign der LernWeg-Startseite. Wird von muster/werkzeug/bau_start.py aus start-vorlage.html erzeugt.
+     Themenliste kommt aus index.html (eine Quelle). Fortschritt und Einstellungen teilt sie mit index.html (lz7-*). -->
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#3B5BDB">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LernWeg">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F6FC,#12151c);--card:light-dark(#fff,#1e232e);--ink:light-dark(#18202e,#eef1f7);--quiet:light-dark(#566074,#a9b2c4);
+--line:light-dark(#dbe2ef,#343c4f);--acc:light-dark(#3B5BDB,#93abff);--acc-ink:light-dark(#fff,#0d1430);--acc-soft:light-dark(#E7EDFF,#222c4d);
+--ok:light-dark(#1F7A3F,#7fe0a0);--ok-soft:light-dark(#E3F4E8,#1d3326);--warn:light-dark(#8a5a00,#ffd27a);--warn-soft:light-dark(#FFF3CF,#3b3523);
+--gold:light-dark(#B7791F,#f6c453);--fs:19px}
+html.gross{--fs:22px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 Andika,"Segoe UI",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit}
+.hide{display:none!important}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+/* Kopfzeile */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;gap:10px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.15em;font-weight:700;margin-right:auto}
+.logo img{width:36px;height:36px;border-radius:10px;flex:none}
+.logo .fach{font-weight:400;color:var(--quiet)}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.8em;font-weight:700;min-height:44px}
+.ibtn{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:1.1em;display:grid;place-items:center}
+/* Heute */
+.heute{margin-top:18px;background:var(--card);border-radius:26px;padding:22px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(30,50,110,.08);display:grid;grid-template-columns:auto 1fr;gap:18px 22px;align-items:center}
+.ring{width:104px;height:104px;align-self:start}
+.ring circle{fill:none;stroke-width:11}
+.heute .k{font-size:.8em;color:var(--quiet);font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.heute h1{font-size:1.55em;line-height:1.15;margin:2px 0 6px}
+.heute p{margin:0;color:var(--quiet)}
+.heute .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:10px 22px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-decoration:none;font-weight:700}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-size:1.1em;min-height:62px;padding:10px 30px;flex:1 1 260px}
+.btn:active{transform:scale(.98)}
+.hinweis{margin-top:14px;border-radius:18px;padding:14px 16px;background:var(--warn-soft);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.hinweis b{display:block}
+.hinweis .btn{min-height:48px;padding:6px 16px}
+/* Lernpfad */
+h2{font-size:1.25em;margin:30px 0 4px}
+.sub{color:var(--quiet);font-size:.85em;margin:0 0 12px}
+.reihe{background:var(--card);border-radius:22px;padding:16px 18px 18px;margin-bottom:14px;border:1.5px solid var(--line)}
+.reihe h3{margin:0 0 12px;font-size:1em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.reihe h3 small{color:var(--quiet);font-weight:400}
+.pfad{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;position:relative}
+.knoten{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:118px;position:relative}
+.knoten .sym{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.05em;background:var(--card);border:2.5px solid var(--line)}
+.pie{--q:0;background:conic-gradient(currentColor calc(var(--q)*1%),transparent 0)!important;background-clip:content-box!important;padding:5px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;vertical-align:-2px;margin-right:4px;font-style:normal}
+.knoten .t{font-size:.86em;line-height:1.25;hyphens:auto;overflow-wrap:anywhere}
+.knoten .s{font-size:.72em;color:var(--quiet);font-weight:700;margin-top:auto}
+.knoten.am .sym{border-color:var(--warn);color:var(--warn)}
+.knoten.fast .sym{border-color:var(--acc);color:var(--acc)}
+.knoten.sicher .sym{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.knoten.meister .sym{background:var(--gold);border-color:var(--gold);color:var(--card)}
+.knoten.zu{opacity:.55;border-style:dashed}
+.knoten.fokus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.knoten .fok{position:absolute;top:10px;right:10px;font-size:.7em;font-weight:700;background:var(--acc-soft);color:var(--acc);border-radius:999px;padding:2px 8px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78em;color:var(--quiet);margin:0 0 12px}
+/* Unterleiste */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;text-decoration:none;font-size:.72em;font-weight:700;color:var(--quiet);min-height:64px}
+nav.tabs a span{font-size:1.5em;line-height:1.1}
+nav.tabs a[aria-current]{color:var(--acc)}
+/* Dialoge */
+dialog{border:0;border-radius:26px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,15,30,.45)}
+.dlg{padding:22px}
+.dlg h2{margin:0 0 8px}
+.wahl{display:grid;gap:10px;margin:12px 0}
+.wahl button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:14px 16px;min-height:64px}
+.wahl button small{display:block;font-weight:400;color:var(--quiet);font-size:.82em}
+.wahl button[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft)}
+input.code{font:700 1.4em Andika,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;width:100%;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.err{color:light-dark(#B3261E,#ff9d95);font-weight:700;min-height:1.5em;margin:6px 0 0}
+.codes{font-family:ui-monospace,Consolas,monospace;font-size:.8em;background:var(--bg);border-radius:12px;padding:8px 10px;margin:6px 0;word-break:break-all}
+.ios-schritte{display:grid;gap:8px;margin:10px 0;padding:0;list-style:none}
+.ios-schritte li{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px}
+.ios-schritte b.n{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;flex:none}
+@media (max-width:560px){.heute{padding:18px;gap:14px}.ring{width:68px;height:68px}.heute h1{font-size:1.3em}.heute .acts .btn:not(.p){flex:1 1 140px;padding:8px 12px}.pfad{grid-template-columns:1fr 1fr}.logo .fach{display:none}.chip .lang{display:none}.top{gap:8px}.logo{font-size:1em;gap:8px}.ibtn{width:44px;height:44px}.chip{padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@font-face{font-family:Andika;src:local("Andika")}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="logo"><img src="../icons/icon-192.png" alt="">LernWeg <span class="fach">Mathe 7</span></div>
+ <button class="chip" id="wer" aria-label="Lerncode und Kurs ändern">👤 <span id="werT">Lerncode</span><span class="lang" id="werK"></span></button>
+ <button class="ibtn" id="vor" aria-label="Seite vorlesen" title="Vorlesen">🔊</button>
+ <button class="ibtn" id="gross" aria-label="Schrift größer oder kleiner" title="Schriftgröße">A+</button>
+</div></header>
+
+<main class="wrap" id="inhalt">
+ <section class="heute" id="heute" aria-live="polite">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="var(--acc-soft)"/><circle id="ringv" cx="60" cy="60" r="50" stroke="var(--acc)" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314" stroke-dashoffset="314"/><text id="ringt" x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor"></text></svg>
+  <div><div class="k" id="hk">Heute für dich</div><h1 id="ht">…</h1><p id="hp"></p></div>
+  <div class="acts"><a class="btn p" id="los" href="../index.html">Los geht's ▶</a><a class="btn hide" id="erk" href="#">📺 Erst erklären lassen</a><a class="btn" href="../index.html">Anderes Thema</a></div>
+ </section>
+ <div id="hinweise"></div>
+
+ <h2>Mein Lernweg</h2>
+ <p class="sub">Dein Stand auf diesem Gerät. Tippe auf ein Thema.</p>
+ <div class="leg" aria-hidden="true"><span><i></i>neu</span><span style="color:var(--warn)"><i class="pie" style="--q:30;padding:1px"></i>am Üben</span><span style="color:var(--acc)"><i class="pie" style="--q:65;padding:1px"></i>fast sicher</span><span style="color:var(--ok)"><i style="background:currentColor"></i>sicher</span><span style="color:var(--gold)">★ gemeistert</span><span>🔒 noch zu</span></div>
+ <div id="pfad"></div>
+</main>
+
+<nav class="tabs" aria-label="Bereiche"><div class="wrap">
+ <a href="#" aria-current="page"><span>🏠</span>Start</a>
+ <a href="../index.html"><span>✏️</span>Üben</a>
+ <a href="../erklaer/"><span>📺</span>Erklärungen</a>
+ <a href="#" id="tabCodes"><span>🎟️</span>Meine Codes</a>
+</div></nav>
+
+<!-- Erste Schritte: nur beim ersten Mal -->
+<dialog id="dStart"><div class="dlg">
+ <h2>Hallo! 👋</h2>
+ <p>Gib deinen <b>Lerncode</b> ein. Er steht auf deiner Karte. Deinen Namen brauchen wir nicht.</p>
+ <input class="code" id="iCode" placeholder="TIGER-47" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="eCode">
+ <p class="err" id="eCode" role="alert"></p>
+ <p style="margin:10px 0 0"><b>In welchem Kurs bist du?</b></p>
+ <div class="wahl" id="wKurs">
+  <button data-k="G" aria-pressed="false">Grundkurs<small>G-Kurs</small></button>
+  <button data-k="E" aria-pressed="false">Erweiterungskurs<small>E-Kurs</small></button>
+  <button data-k="L" aria-pressed="false">Lernen<small>mit eigenen Zielen, kleine Schritte</small></button>
+ </div>
+ <button class="btn p" id="ok" style="width:100%">Fertig ✓</button>
+</div></dialog>
+
+<!-- Thema -->
+<dialog id="dThema"><div class="dlg">
+ <div class="k" id="tk" style="color:var(--quiet);font-weight:700;font-size:.8em"></div>
+ <h2 id="tt"></h2>
+ <p id="tich" style="background:var(--acc-soft);border-radius:14px;padding:10px 14px"></p>
+ <p id="tstand" class="sub"></p>
+ <div class="acts" style="display:flex;flex-wrap:wrap;gap:10px">
+  <a class="btn p" id="tlos" href="#">Üben ▶</a><a class="btn hide" id="terk" href="#">📺 Erklärung</a><button class="btn" data-zu>Schließen</button>
+ </div>
+</div></dialog>
+
+<!-- Codes -->
+<dialog id="dCodes"><div class="dlg">
+ <h2>Meine Ergebniscodes</h2>
+ <p class="sub">Die letzten Runden auf diesem Gerät. Zeig sie deiner Lehrkraft.</p>
+ <div id="clist"></div>
+ <button class="btn" data-zu style="width:100%;margin-top:10px">Schließen</button>
+</div></dialog>
+
+<!-- Freigabe-Code -->
+<dialog id="dFrei"><div class="dlg">
+ <h2>Freigabe-Code</h2>
+ <p>Deine Lehrkraft gibt dir einen Code wie <b>LZ-ABCDE-FGHJK-L</b>. Damit gehen neue Themen auf.</p>
+ <input class="code" id="iFrei" placeholder="LZ-XXXXX-XXXXX-X" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <p class="err" id="eFrei" role="alert"></p>
+ <div style="display:flex;gap:10px"><button class="btn p" id="okFrei">Übernehmen</button><button class="btn" data-zu>Abbrechen</button></div>
+</div></dialog>
+
+<!-- Installieren -->
+<dialog id="dInst"><div class="dlg">
+ <h2>LernWeg aufs Tablet holen</h2>
+ <div id="instText"></div>
+ <button class="btn" data-zu style="width:100%;margin-top:6px">Verstanden</button>
+</div></dialog>
+
+<script>
+"use strict";
+const PK=[{"id": "Z1", "reihe": "Rationale Zahlen", "titel": "Negative Zahlen im Alltag", "ich": "Ich kann negative Zahlen im Alltag ablesen (Thermometer, Kontostand, Stockwerk).", "frei0": true, "tz": ["M78-AA-02.1"]}, {"id": "Z2", "reihe": "Rationale Zahlen", "titel": "Die Zahlengerade", "ich": "Ich kann ganze Zahlen auf der Zahlengeraden eintragen und ablesen.", "frei0": true, "tz": ["M78-AA-02.2"]}, {"id": "Z3", "reihe": "Rationale Zahlen", "titel": "Zahlen vergleichen und ordnen", "ich": "Ich kann ganze Zahlen mit < und > vergleichen.", "frei0": true, "tz": ["M78-AA-02.3"]}, {"id": "ZB", "reihe": "Rationale Zahlen", "titel": "Zahlbereiche unterscheiden", "ich": "Ich kann bei Zahlen sagen, ob sie natürlich, ganz oder rational sind.", "frei0": true, "tz": ["M78-AA-03.1"]}, {"id": "Z4", "reihe": "Rationale Zahlen", "titel": "Plus und Minus mit ganzen Zahlen", "ich": "Ich kann ganze Zahlen addieren und subtrahieren (mit Zahlengerade oder Pfeilen).", "frei0": true, "tz": ["M78-AA-04.1"]}, {"id": "Z5", "reihe": "Rationale Zahlen", "titel": "Mal und geteilt mit Vorzeichen", "ich": "Ich kann ganze Zahlen multiplizieren und dividieren und das richtige Vorzeichen setzen.", "frei0": true, "tz": ["M78-AA-04.2"]}, {"id": "Z6", "reihe": "Rationale Zahlen", "titel": "Punkt vor Strich und Klammern", "ich": "Ich kann Punkt vor Strich und Klammern beachten.", "frei0": true, "tz": ["M78-AA-04.3"]}, {"id": "B0", "reihe": "Bruchrechnung", "titel": "Kürzen, Erweitern, Addieren (Voraussetzung)", "ich": "Ich kann brüche als Anteile, Operatoren, Quotienten, Zahlen und Verhältnisse deuten.", "frei0": true, "tz": ["M56-AA-10", "M56-AA-12", "M56-AA-13"]}, {"id": "B1", "reihe": "Bruchrechnung", "titel": "Bruch mal Zahl, Bruchteile von Größen", "ich": "Ich kann einen Bruch mit einer natürlichen Zahl multiplizieren (z. B. 3 · 2/5).", "frei0": true, "tz": ["M78-AA-01.1"]}, {"id": "B2", "reihe": "Bruchrechnung", "titel": "Bruch mal Bruch", "ich": "Ich kann zwei Brüche multiplizieren (Zähler mal Zähler, Nenner mal Nenner).", "frei0": true, "tz": ["M78-AA-01.2"]}, {"id": "B3", "reihe": "Bruchrechnung", "titel": "Brüche dividieren", "ich": "Ich kann einen Bruch durch eine natürliche Zahl teilen.", "frei0": true, "tz": ["M78-AA-01.3"]}, {"id": "D0", "reihe": "Dreiecke", "titel": "Kreis, Zirkel und Mittelsenkrechte", "ich": "Ich kann mit Zirkel und Lineal Kreise zeichnen und die Mittelsenkrechte einer Strecke konstruieren.", "frei0": false, "tz": ["M78-GE-04.1"]}, {"id": "D1", "reihe": "Dreiecke", "titel": "Neben- und Scheitelwinkel", "ich": "Ich kann Neben- und Scheitelwinkel erkennen und berechnen.", "frei0": false, "tz": ["M78-GE-01.1"]}, {"id": "D2", "reihe": "Dreiecke", "titel": "Winkelsumme im Dreieck", "ich": "Ich kann den fehlenden Winkel im Dreieck mit der Winkelsumme 180° berechnen.", "frei0": false, "tz": ["M78-GE-01.2"]}, {"id": "D3", "reihe": "Dreiecke", "titel": "Dreiecke konstruieren (SSS, SWS, WSW)", "ich": "Ich kann Dreiecke aus drei Seiten (SSS) mit einer Schritt-für-Schritt-Anleitung zeichnen.", "frei0": false, "tz": ["M78-GE-05.1"]}, {"id": "D4", "reihe": "Dreiecke", "titel": "Lösbarkeit und Deckungsgleichheit", "ich": "Ich kann erkennen, ob zwei Dreiecke deckungsgleich (kongruent) sind.", "frei0": false, "tz": ["M78-GE-09.1"]}, {"id": "D5", "reihe": "Dreiecke", "titel": "Flächeninhalt von Dreiecken", "ich": "Ich kann den Flächeninhalt von Dreiecken mit Grundseite und Höhe berechnen.", "frei0": false, "tz": ["M78-GE-02.1"]}, {"id": "F1", "reihe": "Zuordnungen", "titel": "Zuordnungen erkennen", "ich": "Ich kann in einer Tabelle erkennen: je mehr – desto mehr oder je mehr – desto weniger.", "frei0": false, "tz": ["M78-FU-01.1"]}, {"id": "F2", "reihe": "Zuordnungen", "titel": "Tabelle und Graph", "ich": "Ich kann Werte aus einer Tabelle in ein vorbereitetes Koordinatensystem eintragen.", "frei0": false, "tz": ["M78-FU-04.1"]}, {"id": "F3", "reihe": "Zuordnungen", "titel": "Graphen lesen und deuten", "ich": "Ich kann Werte aus einem Graphen ablesen.", "frei0": false, "tz": ["M78-FU-05.1"]}, {"id": "F4", "reihe": "Zuordnungen", "titel": "Dreisatz proportional", "ich": "Ich kann den Dreisatz bei proportionalen Zuordnungen mit einfachen Zahlen anwenden (Preis für mehrere Stück).", "frei0": false, "tz": ["M78-FU-06.1"]}, {"id": "F5", "reihe": "Zuordnungen", "titel": "Dreisatz antiproportional", "ich": "Ich kann einfache antiproportionale Aufgaben lösen (doppelt so viele Personen – halb so viel Zeit).", "frei0": false, "tz": ["M78-FU-06.2"]}];
+const ORDER=["Z1", "Z2", "Z3", "ZB", "Z4", "Z5", "Z6", "B0", "B1", "B2", "B3", "D0", "D1", "D2", "D3", "D4", "D5", "F1", "F2", "F3", "F4", "F5"];
+const ERK={"D2":"winkelsumme"};           // Thema → Erklärseite (erklaer/?t=…)
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const UI=store.get('lw-ui',{});
+if(UI.gross)document.documentElement.classList.add('gross');
+
+/* Freigabe: gleiches Format wie index.html */
+const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function decodeFrei(code){let c=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.startsWith('LZ'))c=c.slice(2);if(c.length!==11)return null;let v=0n,s=0;for(let i=0;i<10;i++){const k=AL.indexOf(c[i]);if(k<0)return null;v=v*32n+BigInt(k);s+=k*(i+1)}if(AL[s%32]!==c[10])return null;const st={};ORDER.forEach((id,i)=>{st[id]=Number((v>>BigInt(2*i))&3n)});return st}
+let FR=null;
+function setFrei(code){const st=decodeFrei(code);if(!st)return false;FR=st;store.set('lz7-frei',{code:code.toUpperCase(),t:Date.now()});return true}
+{const q=new URLSearchParams(location.search),f=q.get('f');if(!(f&&setFrei(f))){const s=store.get('lz7-frei',null);if(s&&s.code)FR=decodeFrei(s.code)}}
+const rel=id=>FR?(FR[id]||0):(PK.find(p=>p.id===id).frei0?1:0);
+
+/* Stand je Thema aus lz7-stat (Teilziel → [richtig, gesamt]) */
+const STAT=store.get('lz7-stat',{});
+function stand(p){let r=0,n=0;p.tz.forEach(t=>{const v=STAT[t];if(v){r+=v[0];n+=v[1]}});
+ const q=n?r/n:0;let s;
+ if(!rel(p.id))s={c:'zu',sym:'🔒',w:'noch zu'};
+ else if(!n)s={c:'neu',sym:'',w:'neu'};
+ else if(q<.6)s={c:'am',sym:'',w:'am Üben'};
+ else if(q<.85||n<8)s={c:'fast',sym:'',w:'fast sicher'};
+ else if(n>=20&&q>=.9)s={c:'meister',sym:'★',w:'gemeistert'};
+ else s={c:'sicher',sym:'●',w:'sicher'};
+ return Object.assign(s,{q,n,r})}
+
+/* Empfehlung: Schwerpunkt der Lehrkraft > angefangen und unsicher > nächstes neues Thema */
+function empfehlung(){
+ const frei=PK.filter(p=>rel(p.id)>0).map(p=>[p,stand(p)]);
+ const offen=x=>!['sicher','meister'].includes(x[1].c);
+ return frei.find(x=>rel(x[0].id)===2&&offen(x))
+  ||frei.filter(x=>x[1].n&&offen(x)).sort((a,b)=>a[1].q-b[1].q)[0]
+  ||frei.find(x=>x[1].c==='neu')||null}
+
+const PREF=store.get('lz7-prefs',{});
+const KN={G:'G-Kurs',E:'E-Kurs',L:'Lernen'};
+function zeichneWer(){$('werT').textContent=PREF.code||'Lerncode';$('werK').textContent=PREF.code?' · '+(KN[PREF.kurs]||'?'):''}
+
+function zeichneHeute(){
+ const e=empfehlung();
+ if(!e){$('hk').textContent='Super!';$('ht').textContent='Alles Freigegebene sitzt.';$('hp').textContent='Übe gemischt weiter, damit es sicher bleibt.';$('los').href='../index.html';$('erk').classList.add('hide');ring(1,'★');return}
+ const [p,s]=e;
+ $('hk').textContent=rel(p.id)===2?'Heute dran · Schwerpunkt deiner Lehrkraft':'Heute für dich';
+ $('ht').textContent=p.titel;
+ $('hp').textContent=p.ich;
+ $('los').href='../index.html?t='+p.id;
+ const ek=ERK[p.id];$('erk').classList.toggle('hide',!ek);if(ek)$('erk').href='../erklaer/?t='+ek;
+ ring(s.n?s.q:0,s.n?Math.round(s.q*100)+'%':'neu')}
+function ring(q,t){$('ringv').setAttribute('stroke-dashoffset',String(314*(1-q)));$('ringt').textContent=t}
+
+function zeichnePfad(){
+ const reihen=[...new Set(PK.map(p=>p.reihe))];
+ $('pfad').innerHTML=reihen.map(r=>{
+  const ps=PK.filter(p=>p.reihe===r),st=ps.map(stand),fertig=st.filter(s=>s.c==='sicher'||s.c==='meister').length,zu=st.every(s=>s.c==='zu');
+  return `<section class="reihe"><h3>${esc(r)} <small>${zu?'🔒 noch nicht freigegeben':fertig+' von '+ps.length+' sicher'}</small></h3><div class="pfad">`+
+   ps.map((p,i)=>{const s=st[i],f=rel(p.id)===2;return `<button class="knoten ${s.c}${f?' fokus':''}" data-id="${p.id}" aria-label="${esc(p.titel)}: ${s.w}${f?', Schwerpunkt':''}"><span class="sym${s.c==='am'||s.c==='fast'?' pie':''}" style="--q:${Math.max(15,Math.round(s.q*100))}">${s.sym}</span><span class="t">${esc(p.titel)}</span><span class="s">${s.w}${s.n?' · '+s.n+' Aufg.':''}</span>${f?'<span class="fok">Schwerpunkt</span>':''}</button>`}).join('')+
+  `</div></section>`}).join('')}
+
+/* Hinweise: Freigabe fehlt, Installieren */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEvt=null;
+function zeichneHinweise(){
+ const h=[];
+ if(!FR)h.push(`<div class="hinweis"><div style="flex:1 1 240px"><b>🔑 Neue Themen freischalten</b>Hast du einen Freigabe-Code von deiner Lehrkraft?</div><button class="btn" id="hFrei">Code eingeben</button></div>`);
+ if(!standalone&&!UI.instWeg)h.push(`<div class="hinweis" style="background:var(--acc-soft)"><div style="flex:1 1 240px"><b>📲 LernWeg als App</b>Mit einem Symbol auf dem Startbildschirm. Startet schneller, geht auch ohne Internet, und dein Fortschritt bleibt sicher gespeichert.</div><button class="btn" id="hInst">So geht's</button><button class="btn" id="hWeg" aria-label="Hinweis ausblenden">✕</button></div>`);
+ $('hinweise').innerHTML=h.join('');
+ $('hFrei')&&($('hFrei').onclick=()=>{$('eFrei').textContent='';$('dFrei').showModal()});
+ $('hInst')&&($('hInst').onclick=installieren);
+ $('hWeg')&&($('hWeg').onclick=()=>{UI.instWeg=1;store.set('lw-ui',UI);zeichneHinweise()})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+async function installieren(){
+ if(instEvt){instEvt.prompt();const r=await instEvt.userChoice;instEvt=null;if(r.outcome==='accepted'){UI.instWeg=1;store.set('lw-ui',UI);zeichneHinweise()}return}
+ $('instText').innerHTML=ios?
+  `<p>Auf dem iPad oder iPhone in <b>Safari</b>:</p><ol class="ios-schritte"><li><b class="n">1</b><span>Tippe oben auf <b>Teilen</b> (Quadrat mit Pfeil ⬆️).</span></li><li><b class="n">2</b><span>Wähle <b>Zum Home-Bildschirm</b>.</span></li><li><b class="n">3</b><span>Tippe auf <b>Hinzufügen</b>. Fertig!</span></li></ol><p class="sub">Wichtig: Danach immer über das LernWeg-Symbol starten. Die App merkt sich deinen Stand getrennt von Safari.</p>`:
+  `<p>Am Surface oder PC in <b>Edge</b> oder <b>Chrome</b>:</p><ol class="ios-schritte"><li><b class="n">1</b><span>Oben rechts auf das Symbol <b>App installieren</b> (Bildschirm mit Pfeil) oder auf <b>⋯</b> tippen.</span></li><li><b class="n">2</b><span>Wähle <b>Apps → LernWeg installieren</b>.</span></li><li><b class="n">3</b><span>Bestätigen. LernWeg liegt jetzt im Startmenü.</span></li></ol>`;
+ $('dInst').showModal()}
+
+/* Erste Schritte */
+let kWahl=PREF.kurs||'';
+function startDialog(){
+ $('iCode').value=PREF.code||'';$('eCode').textContent='';
+ document.querySelectorAll('#wKurs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===kWahl)));
+ $('dStart').showModal()}
+document.querySelectorAll('#wKurs button').forEach(b=>b.onclick=()=>{kWahl=b.dataset.k;document.querySelectorAll('#wKurs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('ok').onclick=()=>{
+ const c=$('iCode').value.trim().toUpperCase().replace(/\s+/g,'-');
+ if(!/^[A-ZÄÖÜ]{2,12}-?\d{1,3}$/.test(c)){$('eCode').textContent='So sieht ein Lerncode aus: TIGER-47 (Wort, Strich, Zahl).';$('iCode').focus();return}
+ if(!kWahl){$('eCode').textContent='Bitte wähle noch deinen Kurs.';return}
+ Object.assign(PREF,{code:c,kurs:kWahl});store.set('lz7-prefs',PREF);$('dStart').close();zeichneWer()};
+$('wer').onclick=startDialog;
+$('dStart').addEventListener('cancel',e=>{if(!PREF.code||!PREF.kurs)e.preventDefault()});
+
+/* Thema-Dialog */
+$('pfad').addEventListener('click',e=>{const b=e.target.closest('.knoten');if(!b)return;const p=PK.find(x=>x.id===b.dataset.id),s=stand(p);
+ $('tk').textContent=p.reihe;$('tt').textContent=p.titel;$('tich').textContent='🎯 '+p.ich;
+ $('tstand').textContent=s.c==='zu'?'Dieses Thema gibt deine Lehrkraft noch frei.':s.n?`Stand: ${s.w} · ${s.r} von ${s.n} Aufgaben richtig`:'Noch nicht geübt.';
+ $('tlos').classList.toggle('hide',s.c==='zu');$('tlos').href='../index.html?t='+p.id;
+ const ek=ERK[p.id];$('terk').classList.toggle('hide',!ek||s.c==='zu');if(ek)$('terk').href='../erklaer/?t='+ek;
+ $('dThema').showModal()});
+
+/* Codes */
+$('tabCodes').onclick=e=>{e.preventDefault();const h=store.get('lz7-hist',[]).slice().reverse();
+ $('clist').innerHTML=h.length?h.map(c=>`<div class="codes">${esc(c)}</div>`).join(''):'<p>Noch keine Runde gespielt.</p>';$('dCodes').showModal()};
+
+/* Freigabe-Code eingeben */
+$('okFrei').onclick=()=>{if(setFrei($('iFrei').value.trim())){$('dFrei').close();alles()}else $('eFrei').textContent='Der Code stimmt nicht. Schau genau: LZ, dann 11 Zeichen.'};
+
+document.querySelectorAll('[data-zu]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('gross').onclick=()=>{UI.gross=!UI.gross;store.set('lw-ui',UI);document.documentElement.classList.toggle('gross',!!UI.gross)};
+$('vor').onclick=()=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('hk').textContent+'. '+$('ht').textContent+'. '+$('hp').textContent);u.lang='de-DE';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de')&&/Natural|Google/.test(v.name));if(v)u.voice=v;speechSynthesis.speak(u)};
+
+function alles(){zeichneWer();zeichneHeute();zeichnePfad();zeichneHinweise()}
+alles();
+if(!PREF.code||!PREF.kurs)startDialog();
+if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+</script>
+</body>
+</html>
