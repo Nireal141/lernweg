@@ -27,12 +27,16 @@ Die Bild-Szene kann bisher Dreiecke und Vierecke (Winkel, Abreißen, Parallele, 
 Für andere Themen (z. B. Prozentstreifen, Zahlenstrahl, Graphen) kommt je eine neue Szene in `index.html` dazu.
 
 ## Stimme
-Die Sätze sind vorab mit freien KI-Stimmen erzeugt (kostenlos, einmalig, ohne Dienst oder Plugin) und liegen als MP3 unter
-`ton/<thema>/<stimme>/`. `ton/<thema>/ton.js` ordnet jedem Text seine Datei zu.
+Die Sätze sind vorab mit einer freien KI-Stimme erzeugt (kostenlos, einmalig, ohne Dienst oder Plugin) und liegen als MP3 unter
+`ton/<thema>/sprecher/`. `ton/<thema>/ton.js` ordnet jedem Text seine Datei zu.
 - **Satz geändert?** Dann passt der Text nicht mehr zur Datei, und die Gerätestimme liest diesen Satz. Nichts geht kaputt.
 - **Neu vertonen** (Computer mit Python, Node und ffmpeg): `werkzeug/ton_texte.js`, dann `werkzeug/ton_erzeugen.py`. Anleitung oben in der Datei.
-- **Lizenzen:** Supertonic 3 (Frau, Mann): Modell unter OpenRAIL-M, kostenlos, der Ton darf genutzt und veröffentlicht werden.
-  Pflicht: erkennbar machen, dass der Ton KI-erzeugt ist. Der Hinweis auf der Startseite muss deshalb bleiben. Thorsten: Stimmdaten CC0.
+- **Lizenzen:** Modell Qwen3-TTS-12Hz-1.7B-Base (Apache 2.0). Die Stimme ist nachgebildet nach Aufnahmen von Thorsten Müller
+  (thorsten-voice.de, CC0, `werkzeug/stimmprobe/`). Der Hinweis „Computerstimme (KI-erzeugt)“ auf der Startseite soll bleiben.
+
+## Design
+Farben und Grundformen stehen zwischen `DESIGN-ANFANG` und `DESIGN-ENDE` in `index.html`. Sie kommen aus der gemeinsamen Datei
+`design/lernweg-design.css` im Projektordner; `werkzeug/pruefen.py` übernimmt Änderungen von dort, wenn die Datei da ist.
 
 ## Datenschutz
 Es werden keine Eingaben der Kinder gespeichert oder gesendet. Nur Einstellungen (Stimme an/aus, Tempo, Sprache,

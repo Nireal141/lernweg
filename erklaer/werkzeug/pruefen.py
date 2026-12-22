@@ -106,7 +106,19 @@ def pruefe(pfad, gl, fehler):
     return d
 
 
+def design():
+    """gemeinsame Farben (Projektordner design/lernweg-design.css) in index.html übernehmen, falls die Datei da ist"""
+    css, seite = HIER.parent / "design" / "lernweg-design.css", HIER / "index.html"
+    if not css.exists(): return
+    s = seite.read_text(encoding="utf-8")
+    a = s.index("\n", s.index("/*DESIGN-ANFANG")) + 1
+    neu = s[:a] + css.read_text(encoding="utf-8").strip() + s[s.index("\n/*DESIGN-ENDE*/"):]
+    if neu != s:
+        seite.write_text(neu, encoding="utf-8"); print("Design in index.html aktualisiert.")
+
+
 def main():
+    design()
     gl = glossar()
     dateien = sys.argv[1:] or sorted(str(p) for p in (HIER / "daten").glob("*.js") if p.name != "liste.js")
     fehler, liste = [], []

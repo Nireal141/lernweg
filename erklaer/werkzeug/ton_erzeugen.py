@@ -11,18 +11,24 @@ Braucht: pip install sherpa-onnx soundfile piper-tts, dazu ffmpeg. Modelle entpa
 https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models :
   sherpa-onnx-supertonic-3-tts-int8-2026-05-11  (Supertonic 3, Modell-Lizenz OpenRAIL-M)
   vits-piper-de_DE-thorsten-high                (Stimmdaten CC0)
+Stimme "sprecher" (Standard): Qwen3-TTS-12Hz-1.7B-Base (Apache 2.0) von https://huggingface.co/Qwen , pip install qwen-tts.
+Nachgebildet nach CC0-Aufnahmen von Thorsten Müller (werkzeug/stimmprobe/). Ohne Grafikkarte rund 10 Minuten je Minute Ton.
 """
-import argparse, glob, hashlib, json, os, pathlib, re, subprocess, tempfile, wave
+import argparse, glob, hashlib, json, os, pathlib, re, shutil, subprocess, tempfile, wave
 
 HIER = pathlib.Path(__file__).resolve().parent.parent
 STIMMEN = {  # Kennung: (Name auf der Seite, Engine, Sprecher-Nummer)
     "frau": ("Frau", "supertonic", 2),
     "mann": ("Mann", "supertonic", 8),
     "thorsten": ("Thorsten", "piper", 0),
+    "sprecher": ("Sprecher", "qwen", "thorsten"),  # von Daniel gewählt (22.12.2026)
 }
 E = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf",
      "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"]
 Z = ["", "", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"]
+
+
+SEED = 7  # anderer Wert = andere Betonung desselben Satzes
 
 
 def zahl(n):
@@ -54,6 +60,21 @@ def lade(engine, modelle, threads):
         def f(text, sid, wav):
             with wave.open(wav, "wb") as w: v.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=1.12))
         return f
+    if engine == "qwen":
+        import torch, soundfile as sf
+        from qwen_tts import Qwen3TTSModel
+        torch.set_num_threads(threads)
+        m = Qwen3TTSModel.from_pretrained(glob.glob(os.path.join(modelle, "**", "Qwen3-TTS-12Hz-1.7B-Base"), recursive=True)[0],
+                                          device_map="cpu", dtype=torch.bfloat16)
+        ref = HIER / "werkzeug" / "stimmprobe"
+        prompt = {}
+        def f(text, sid, wav):
+            if sid not in prompt:
+                prompt[sid] = m.create_voice_clone_prompt(ref_audio=str(ref / (sid + ".wav")), ref_text=(ref / (sid + ".txt")).read_text(encoding="utf-8").strip())
+            torch.manual_seed(SEED)
+            w, sr = m.generate_voice_clone(text=text, language="German", voice_clone_prompt=prompt[sid], max_new_tokens=300)
+            sf.write(wav, w[0], sr)
+        return f
     import sherpa_onnx as so, soundfile as sf
     d = ordner("sherpa-onnx-supertonic-3-*")
     m = so.OfflineTtsSupertonicModelConfig(
@@ -70,9 +91,12 @@ def lade(engine, modelle, threads):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("thema"); ap.add_argument("texte"); ap.add_argument("--modelle", required=True)
-    ap.add_argument("--stimmen", default="frau"); ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--stimmen", default="sprecher"); ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--nur-liste", action="store_true", help="nur ton.js schreiben")
+    ap.add_argument("--teil", default="0/1", help="z. B. 0/2 und 1/2 in zwei Fenstern gleichzeitig")
+    ap.add_argument("--seed", type=int, default=7)
     a = ap.parse_args()
+    global SEED; SEED = a.seed; teil, von = map(int, a.teil.split("/"))
     texte = json.load(open(a.texte, encoding="utf-8")); st = a.stimmen.split(",")
     ziel = HIER / "ton" / a.thema
     # Stille am Rand weg, Lautstärke angleichen, kleine Mono-MP3
@@ -80,12 +104,14 @@ def main():
               "areverse,loudnorm=I=-18:TP=-2,aresample=24000,apad=pad_dur=0.1")
     for s in st if not a.nur_liste else []:
         name, engine, sid = STIMMEN[s]; sprich = lade(engine, a.modelle, a.threads); (ziel / s).mkdir(parents=True, exist_ok=True)
-        for t in texte:
+        for t in texte[teil::von]:
             mp3 = ziel / s / (kennung(t) + ".mp3")
             if mp3.exists(): continue
             with tempfile.TemporaryDirectory() as tmp:
                 wav = tmp + "/a.wav"; sprich(sprechtext(t), sid, wav)
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", FILTER, "-ac", "1", "-b:a", "48k", str(mp3)], check=True)
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", FILTER, "-ac", "1", "-b:a", "48k", tmp + "/a.mp3"], check=True)
+                shutil.move(tmp + "/a.mp3", mp3)
+            print(s, t[:50], flush=True)
         print(s, "fertig", flush=True)
     da = {t: kennung(t) for t in texte if all((ziel / s / (kennung(t) + ".mp3")).exists() for s in st)}
     ton = {"pfad": "ton/%s/" % a.thema, "stimmen": [{"id": s, "name": STIMMEN[s][0]} for s in st], "saetze": da}
