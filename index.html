@@ -12,17 +12,42 @@
 <meta name="apple-mobile-web-app-title" content="LernWeg">
 <script>/* Ohne Auftrag in der Adresse beginnt LernWeg auf der Startseite. */if(!location.search)location.replace('start.html'+location.hash)</script>
 <style>
+/* LernWeg-Design: EINE Farb- und Formdatei für alle Bausteine
+   (LernWeg-Startseite, Übungsseite, Erklärseiten, Cockpit, Lehrer-Zentrale, Arbeitsblätter digital).
+   Bauskripte kopieren diesen Block in ihre Seiten (Platzhalter DESIGN in der Vorlage), damit alles offline läuft.
+   Ändern nur hier, dann die Bauskripte neu laufen lassen. Ohne light-dark(), damit auch ältere iPads die Farben zeigen. */
 :root{color-scheme:light dark;
---bg:light-dark(#EEF3FB,#14171f);--card:light-dark(#fff,#222733);--ink:light-dark(#1c2330,#eef1f7);--quiet:light-dark(#566074,#a9b2c4);
---acc:light-dark(#3B5BDB,#8fa8ff);--acc2:light-dark(#2f49b3,#a9bcff);--ok:light-dark(#1F7A3F,#7fe0a0);--bad:light-dark(#B3261E,#ff9d95);--warm:light-dark(#FFF3CF,#3b3523);--line:light-dark(#d5ddec,#394156);--on:#fff;
---tc:#3B5BDB}
+ /* Flächen und Schrift */
+ --bg:#F3F6FC;--card:#fff;--ink:#18202e;--quiet:#4f596c;--line:#dbe2ef;
+ /* Marke: LernWeg-Blau, dazu sanfte Fläche */
+ --acc:#3B5BDB;--acc-ink:#fff;--acc-soft:#E7EDFF;
+ /* Bedeutungsfarben (immer mit Symbol oder Wort, nie nur Farbe) */
+ --ok:#1F7A3F;--ok-soft:#E3F4E8;--warn:#8a5a00;--warn-soft:#FFF3CF;--err:#B3261E;--err-soft:#FDE8E6;--gold:#8C5A0B;--stern:#FFD43B;
+ /* Formen */
+ --r-s:10px;--r:16px;--r-l:22px;--schatten:0 1px 0 var(--line),0 10px 30px rgba(30,50,110,.08);
+ /* Schriften: Kinder Andika (gut lesbar, eindeutige Buchstaben), Lehrkraft Systemschrift */
+ --font-kind:Andika,"Segoe UI",system-ui,sans-serif;--font-ui:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#12151c;--card:#1e232e;--ink:#eef1f7;--quiet:#b1bacb;--line:#343c4f;
+ --acc:#93abff;--acc-ink:#0d1430;--acc-soft:#222c4d;
+ --ok:#7fe0a0;--ok-soft:#1d3326;--warn:#ffd27a;--warn-soft:#3b3523;--err:#ff9d95;--err-soft:#3a1f1d;--gold:#f6c453}}
+/* Grundbausteine */
+.lw-marke{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.lw-marke svg{width:36px;height:36px;border-radius:10px;flex:none}
+.lw-knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r-s);border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.lw-knopf.haupt{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.lw-karte{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--acc2:var(--acc);--bad:var(--err);--warm:var(--warn-soft);--on:var(--acc-ink);--tc:#3B5BDB}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,light-dark(#dbe6ff,#232b4a),transparent),var(--bg);color:var(--ink);font:19px/1.5 Andika,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 Andika,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 main{max-width:760px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 2px 0 var(--line),0 8px 22px rgba(30,50,110,.07)}
 h1{font-size:32px;line-height:1.12;margin:0 0 4px}h2{font-size:23px;line-height:1.2;margin:0 0 8px}p{margin:0 0 10px}.q{color:var(--quiet);font-size:16px}
-.hero{border-radius:24px;padding:18px 22px;color:#fff;background:linear-gradient(120deg,#3B5BDB,#7048E8 60%,#D6336C);position:relative;overflow:hidden}
-.hero h1{color:#fff}.hero .q{color:#ffffffd9}.hero:after{content:"🚀  🦈  ⭐";position:absolute;right:16px;top:10px;font-size:34px;opacity:.35;letter-spacing:6px}
+.hero{border-radius:22px;padding:12px 18px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero h1{font-size:24px;margin:0;display:flex;align-items:center;gap:10px}.hero .q{margin:0;flex:1 1 220px}@media(max-width:520px){.hero{gap:8px 10px}.hero h1{font-size:20px}.hero .q{display:none}}.hero .heim{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);font-weight:700;text-decoration:none;color:var(--ink)}
 button{font:700 18px Andika,"Segoe UI",sans-serif;min-height:52px;padding:8px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .1s}
 button:active{transform:scale(.97)}
 button.p{background:var(--acc);border-color:var(--acc);color:var(--on)}button.big{min-height:62px;font-size:21px}
@@ -31,7 +56,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 button:disabled{opacity:.7}button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
 input{font:700 24px Andika,"Segoe UI",sans-serif;width:150px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}input.sm{width:84px;text-align:center}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hide{display:none!important}
-.step{display:flex;gap:12px;align-items:center;margin-bottom:8px}.step b.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.step{display:flex;gap:12px;align-items:center;margin-bottom:8px}.step b.n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;justify-content:center;font-size:20px}
 .step h2{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .tile{text-align:left;min-height:76px;display:flex;flex-direction:column;gap:2px;border-width:3px;border-color:var(--tc);background:color-mix(in srgb,var(--tc) 9%,var(--card))}
@@ -79,7 +104,7 @@ svg.fig{display:block;margin:8px auto 10px;height:auto;color:var(--ink)}svg.fig.
 </head>
 <body>
 <main>
-<section class="hero"><a href="start.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:4px;min-height:44px;padding:8px 0">← Start</a><h1>LernWeg Mathe 7</h1><p class="q" style="margin:0">Lernzeit · üben, Sterne sammeln, ans Ziel kommen</p></section>
+<section class="hero"><a class="heim" href="start.html">← Start</a><h1><svg viewBox="0 0 512 512" aria-hidden="true" style="width:30px;height:30px;border-radius:8px;flex:none"><rect width="512" height="512" rx="112" fill="#3B5BDB"/><g transform="translate(256 256) scale(.86) translate(-256 -256)"><path d="M96 392 C 170 392, 170 300, 250 300 S 330 210, 400 160" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="34" stroke-linecap="round"/><path d="M96 392 C 170 392, 170 300, 250 300" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/><circle cx="96" cy="392" r="30" fill="#fff"/><circle cx="250" cy="300" r="30" fill="#fff"/><path d="M400 96 l22 46 50 7 -36 35 9 50 -45 -24 -45 24 9 -50 -36 -35 50 -7z" fill="#FFD43B"/></g></svg>LernWeg Mathe 7</h1><p class="q">Lernzeit · üben, Sterne sammeln, ans Ziel kommen</p></section>
 
 <section class="card" id="start">
  <div class="frei" id="freibar"></div>
