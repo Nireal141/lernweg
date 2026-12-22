@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LernWeg Mathe 7 – Lernzeit</title>
 <meta name="claude:search" content="LernWeg Mathematik Klasse 7: Lernzeit-Übungen zu rationalen Zahlen, Bruchrechnung, Dreiecken und Zuordnungen. Die Lehrkraft gibt Themen frei, die Kinder üben in drei Niveaus mit Hilfen, Vorlesefunktion, Wortspeicher in vier Sprachen und einem Spiel (Rakete oder U-Boot). Am Ende gibt es einen Ergebniscode.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3B5BDB">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LernWeg">
+<script>/* Ohne Auftrag in der Adresse beginnt LernWeg auf der Startseite. */if(!location.search)location.replace('start.html'+location.hash)</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#EEF3FB,#14171f);--card:light-dark(#fff,#222733);--ink:light-dark(#1c2330,#eef1f7);--quiet:light-dark(#566074,#a9b2c4);
@@ -73,7 +79,7 @@ svg.fig{display:block;margin:8px auto 10px;height:auto;color:var(--ink)}svg.fig.
 </head>
 <body>
 <main>
-<section class="hero"><h1>LernWeg Mathe 7</h1><p class="q" style="margin:0">Lernzeit · üben, Sterne sammeln, ans Ziel kommen</p></section>
+<section class="hero"><a href="start.html" style="color:#fff;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:4px;min-height:44px;padding:8px 0">← Start</a><h1>LernWeg Mathe 7</h1><p class="q" style="margin:0">Lernzeit · üben, Sterne sammeln, ans Ziel kommen</p></section>
 
 <section class="card" id="start">
  <div class="frei" id="freibar"></div>
@@ -360,5 +366,6 @@ $('menu').addEventListener('click',()=>{$('end').classList.add('hide');$('gamec'
 drawFrei();drawTopics();drawSel();
 }
 </script>
+<script>if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
