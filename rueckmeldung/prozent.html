@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rückmeldung Prozentrechnung – LernWeg</title>
+<meta name="description" content="Anonymer Rückmeldebogen am Reihenende: Kinder sagen mit Smileys, womit sie gut klarkamen und womit nicht. Ohne Namen, nur Lerncode, mit Vorlesen und Übersetzung. Ergebnis als QR-Code für das Lernstand-Cockpit.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF3FB,#14171f);--card:light-dark(#fff,#222733);--ink:light-dark(#1c2330,#eef1f7);--quiet:light-dark(#566074,#a9b2c4);--acc:light-dark(#3B5BDB,#8fa8ff);--line:light-dark(#d5ddec,#394156);--warm:light-dark(#FFF3CF,#3b3523);--sel:light-dark(#e3e9ff,#2f3a63)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.45 Andika,"Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 2px 0 var(--line)}
+.hero{background:linear-gradient(120deg,#3B5BDB,#7048E8);color:#fff;border-radius:22px;padding:14px 20px}
+.hero h1{margin:0;font-size:26px}.hero p{margin:2px 0 0;color:#ffffffd8;font-size:16px}
+h2{margin:0 0 6px;font-size:24px;line-height:1.3}
+.q{color:var(--quiet);font-size:16px}
+.tr{color:var(--quiet);font-size:18px;margin:4px 0 0;border-left:4px solid var(--line);padding-left:10px}
+.tr[dir=rtl]{border-left:0;border-right:4px solid var(--line);padding:0 10px 0 0}
+button{font:700 19px Andika,"Segoe UI",sans-serif;min-height:52px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.big{font-size:64px;line-height:1;text-align:center}
+.std{display:inline-block;background:var(--warm);border-radius:10px;padding:2px 10px;font-size:15px;font-weight:700}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.face{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;min-height:130px;font-size:17px;line-height:1.2;text-align:center}
+.face svg{width:64px;height:64px}
+.face[aria-pressed=true],.chip[aria-pressed=true]{background:var(--sel);border-color:var(--acc);box-shadow:0 0 0 3px var(--acc) inset}
+.skip{margin-top:10px;width:100%;font-size:16px;min-height:44px;color:var(--quiet)}
+.skip[aria-pressed=true]{background:var(--sel);border-color:var(--acc);color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:8px}
+.chip{display:flex;align-items:center;gap:10px;text-align:left;font-size:17px;padding:8px 12px}
+.chip .em{font-size:28px;flex:none}
+.chip .sub{display:block;font-weight:400;font-size:15px;color:var(--quiet)}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}.dots i.done{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
+input[type=text],textarea{font:20px Andika,"Segoe UI",sans-serif;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input#code{text-transform:uppercase;max-width:260px}
+.langs{display:flex;gap:6px;flex-wrap:wrap}.langs button{min-height:42px;font-size:16px;padding:4px 12px}.langs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.say{min-height:44px;font-size:16px;padding:4px 12px}
+.qr{background:#fff;padding:10px;border-radius:14px;width:max-content;margin:10px auto}
+.mono{font:15px ui-monospace,Consolas,monospace;word-break:break-all;background:var(--bg);border-radius:10px;padding:8px 10px}
+.msg{color:#b3261e;font-weight:700;font-size:17px;min-height:1em}
+.hide{display:none!important}
+</style></head><body><main id="app"></main>
+<script>
+/* Kleiner QR-Code-Erzeuger (Byte-Modus, Fehlerkorrektur M, Version 1–20), offline, ohne Bibliothek.
+   qrSvg(text, px) → SVG-Text. Geschrieben für LernWeg/Lernstand-Cockpit, frei verwendbar. */
+function qrSvg(text,px){
+ const ECM=[null,[10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],[16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44],
+  [30,1,50,4,51],[22,6,36,2,37],[22,8,37,1,38],[24,4,40,5,41],[24,5,41,5,42],[28,7,45,3,46],[28,10,46,1,47],[26,9,43,4,44],[26,3,44,11,45],[26,3,41,13,42]];
+ const AL=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90]];
+ const bytes=Array.from(new TextEncoder().encode(text));
+ let ver=0;for(let v=1;v<=20;v++){const e=ECM[v],cap=e[1]*e[2]+e[3]*e[4];if(4+(v<10?8:16)+8*bytes.length<=cap*8){ver=v;break}}
+ if(!ver)throw new Error('Text zu lang für QR');
+ const [ecn,b1,d1,b2,d2]=ECM[ver],cap=b1*d1+b2*d2,size=ver*4+17;
+ // Datenbits
+ const bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+ put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=0xEC;data.length<cap;p^=0xEC^0x11)data.push(p);
+ // Reed-Solomon
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255};
+ const div=[];for(let i=0;i<ecn-1;i++)div.push(0);div.push(1);let root=1;
+ for(let i=0;i<ecn;i++){for(let j=0;j<div.length;j++){div[j]=mul(div[j],root);if(j+1<div.length)div[j]^=div[j+1]}root=mul(root,2)}
+ const rs=d=>{const r=div.map(()=>0);d.forEach(b=>{const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=mul(c,f))});return r};
+ const blocks=[];let k=0;for(let i=0;i<b1+b2;i++){const n=i<b1?d1:d2;const d=data.slice(k,k+n);k+=n;blocks.push({d,e:rs(d)})}
+ const cw=[];for(let i=0;i<Math.max(d1,d2);i++)blocks.forEach(b=>{if(i<b.d.length)cw.push(b.d[i])});for(let i=0;i<ecn;i++)blocks.forEach(b=>cw.push(b.e[i]));
+ // Matrix
+ const M=[],F=[];for(let y=0;y<size;y++){M.push(new Array(size).fill(false));F.push(new Array(size).fill(false))}
+ const set=(x,y,v)=>{M[y][x]=v;F[y][x]=true};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=size||y>=size)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!==2&&d!==4)}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ const al=AL[ver],na=al.length;for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(al[i]+dx,al[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+ const fmt=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+ fmt(0);
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const v=((b>>>i)&1)===1,a=size-11+i%3,c=Math.floor(i/3);set(a,c,v);set(c,a,v)}}
+ let i=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;if(!F[y][x]&&i<cw.length*8){M[y][x]=((cw[i>>>3]>>>(7-(i&7)))&1)===1;i++}}}
+ const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+ const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&MF[m](x,y))M[y][x]=!M[y][x]};
+ const penalty=()=>{let p=0,dark=0;
+  for(let a=0;a<2;a++)for(let y=0;y<size;y++){let run=1;for(let x=1;x<=size;x++){const c=x<size&&(a?M[x][y]:M[y][x])===(a?M[x-1][y]:M[y][x-1]);if(c)run++;else{if(run>=5)p+=run-2;run=1}}}
+  for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+  const pat=[1,0,1,1,1,0,1];for(let y=0;y<size;y++)for(let x=0;x+7<=size;x++){let h=true,v=true;for(let t=0;t<7;t++){if(M[y][x+t]!==!!pat[t])h=false;if(M[x+t][y]!==!!pat[t])v=false}if(h)p+=40;if(v)p+=40}
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(M[y][x])dark++;p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+ let best=0,bp=Infinity;for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bp){bp=p;best=m}apply(m)}
+ apply(best);fmt(best);
+ const q=4,n=size+2*q;let path='';for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(M[y][x])path+=`M${x+q},${y+q}h1v1h-1z`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${px||n*6}" height="${px||n*6}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="${n}" height="${n}" fill="#fff"/><path d="${path}" fill="#000"/></svg>`;
+}
+if(typeof module!=='undefined')module.exports={qrSvg};
+
+</script>
+<script>
+"use strict";
+const F={"id":"PROZENT","fach":"Mathematik 7","reihe":"Prozentrechnung: Grundwert, Prozentwert, Prozentsatz","kurz":"Prozentrechnung","ka":true,"gruende":["E","Z","W","R","U"],"hilfen":["T","B","P","M","L","K","V","S"],"themen":[{"icon":"💯","titel":"Was heißt Prozent?","ich":{"de":"Ich weiß, was Prozent heißt. Ich kann einen Anteil als Bruch, Dezimalzahl und in Prozent schreiben: 1/4 = 0,25 = 25 %.","en":"I know what per cent means. I can write a part as a fraction, a decimal and a percentage: 1/4 = 0.25 = 25%.","ru":"Я знаю, что такое процент. Я умею записать долю дробью, десятичной дробью и в процентах: 1/4 = 0,25 = 25 %.","tr":"Yüzdenin ne demek olduğunu biliyorum. Bir payı kesir, ondalık sayı ve yüzde olarak yazabilirim: 1/4 = 0,25 = %25.","ar":"أعرف معنى النسبة المئوية. أستطيع كتابة الجزء ككسر وكعدد عشري وكنسبة مئوية: 1/4 = 0,25 = 25 %."},"std":[1,2],"std_text":"1, 2 · 5.3."},{"icon":"📊","titel":"Anteile vergleichen, Prozentstreifen","ich":{"de":"Ich kann Anteile vergleichen und Prozente am Prozentstreifen zeigen.","en":"I can compare parts and show percentages on a percentage bar.","ru":"Я умею сравнивать доли и показывать проценты на процентной полоске.","tr":"Payları karşılaştırabilir ve yüzdeleri yüzde şeridinde gösterebilirim.","ar":"أستطيع مقارنة الأجزاء وإظهار النسب المئوية على شريط النسبة المئوية."},"std":[3,4],"std_text":"3, 4 · 9.3."},{"icon":"🏷️","titel":"Grundwert, Prozentwert, Prozentsatz","ich":{"de":"Ich weiß, was Grundwert, Prozentwert und Prozentsatz sind.","en":"I know what the base value, the percentage value and the percentage rate are.","ru":"Я знаю, что такое основное значение, процентное значение и число процентов.","tr":"Ana değer, yüzde değeri ve yüzde oranının ne olduğunu biliyorum.","ar":"أعرف ما هي القيمة الأساسية والقيمة المئوية والنسبة المئوية."},"std":[5],"std_text":"5 · 10.3."},{"icon":"🧠","titel":"Prozentwert im Kopf","ich":{"de":"Ich kann im Kopf rechnen, wie viel 50 %, 25 %, 10 % oder 1 % von einer Zahl sind.","en":"I can work out 50%, 25%, 10% or 1% of a number in my head.","ru":"Я умею считать в уме 50 %, 25 %, 10 % или 1 % от числа.","tr":"Bir sayının %50'sini, %25'ini, %10'unu veya %1'ini akıldan hesaplayabilirim.","ar":"أستطيع أن أحسب ذهنياً 50 % أو 25 % أو 10 % أو 1 % من عدد."},"std":[6],"std_text":"6 · 12.3."},{"icon":"🧮","titel":"Prozentwert berechnen","ich":{"de":"Ich kann den Prozentwert berechnen, mit Dreisatz oder Formel.","en":"I can calculate the percentage value, with the rule of three or a formula.","ru":"Я умею вычислять процентное значение тройным правилом или по формуле.","tr":"Yüzde değerini üçlü orantı ile veya formülle hesaplayabilirim.","ar":"أستطيع حساب القيمة المئوية بقاعدة الثلاث أو بالصيغة."},"std":[7,8,9],"std_text":"7, 8, 9 · 12.3. – 16.3."},{"icon":"❓","titel":"Prozentsatz berechnen","ich":{"de":"Ich kann den Prozentsatz berechnen: Wie viel Prozent sind das?","en":"I can calculate the percentage rate: what per cent is that?","ru":"Я умею вычислять число процентов: сколько это процентов?","tr":"Yüzde oranını hesaplayabilirim: Bu yüzde kaç eder?","ar":"أستطيع حساب النسبة المئوية: كم في المئة هذا؟"},"std":[10],"std_text":"10 · 17.3."},{"icon":"🧱","titel":"Grundwert berechnen","ich":{"de":"Ich kann den Grundwert berechnen: Wie groß war das Ganze?","en":"I can calculate the base value: how big was the whole?","ru":"Я умею вычислять основное значение: каким было целое?","tr":"Ana değeri hesaplayabilirim: Bütün ne kadardı?","ar":"أستطيع حساب القيمة الأساسية: كم كان الكل؟"},"std":[11],"std_text":"11 · 19.3."},{"icon":"🔍","titel":"Was ist gesucht?","ich":{"de":"Ich erkenne, was gesucht ist, und wähle den richtigen Rechenweg.","en":"I can see what is being asked and choose the right way to calculate.","ru":"Я понимаю, что нужно найти, и выбираю правильный способ решения.","tr":"Neyin arandığını anlar ve doğru hesaplama yolunu seçerim.","ar":"أعرف ما هو المطلوب وأختار طريقة الحل الصحيحة."},"std":[12,13],"std_text":"12, 13 · 19.3. – 6.4."},{"icon":"🛍️","titel":"Rabatt, Preiserhöhung, Mehrwertsteuer","ich":{"de":"Ich kann neue Preise berechnen: bei Rabatt, Preiserhöhung und Mehrwertsteuer.","en":"I can calculate new prices: with a discount, a price increase and VAT.","ru":"Я умею вычислять новые цены: при скидке, повышении цены и налоге на добавленную стоимость (НДС).","tr":"Yeni fiyatları hesaplayabilirim: indirimde, zamda ve KDV'de.","ar":"أستطيع حساب الأسعار الجديدة: عند الخصم وزيادة السعر وضريبة القيمة المضافة."},"std":[14,15],"std_text":"14, 15 · 6.4. – 7.4."},{"icon":"💻","titel":"Prozente mit Tabellenkalkulation","ich":{"de":"Ich kann Prozente mit der Tabellenkalkulation am Computer berechnen.","en":"I can calculate percentages with a spreadsheet on the computer.","ru":"Я умею вычислять проценты в электронной таблице на компьютере.","tr":"Bilgisayarda elektronik tabloyla yüzde hesaplayabilirim.","ar":"أستطيع حساب النسب المئوية باستخدام جدول البيانات على الحاسوب."},"std":[16],"std_text":"16 · 9.4."}]}, TX={"_hinweis":"Feste Texte des Rückmeldebogens (für alle Reihen gleich). Übersetzungen en/ru/tr/ar sind ein ENTWURF von Claude: bitte von Muttersprachlern prüfen lassen. Kürzel (r3, gE, hT …) nicht ändern, sie stehen im Ergebniscode.","sprachen":{"de":"Deutsch","en":"English","ru":"Русский","tr":"Türkçe","ar":"العربية"},"stimme":{"de":"de-DE","en":"en-GB","ru":"ru-RU","tr":"tr-TR","ar":"ar-SA"},"texte":{"titel":{"de":"Deine Meinung zur Reihe","en":"Your opinion about this unit","ru":"Твоё мнение о теме","tr":"Bu ünite hakkında fikrin","ar":"رأيك في هذه الوحدة"},"intro":{"de":"Sag ehrlich, was gut lief und was schwer war. Es gibt keine Noten. Dein Name wird nicht gespeichert.","en":"Tell us honestly what went well and what was hard. There are no marks. Your name is not saved.","ru":"Скажи честно, что получалось хорошо, а что было трудно. Оценок нет. Твоё имя не сохраняется.","tr":"Neyin iyi gittiğini ve neyin zor olduğunu dürüstçe söyle. Not yok. Adın kaydedilmez.","ar":"قل بصدق ما الذي كان جيداً وما الذي كان صعباً. لا توجد علامات. اسمك لا يُحفظ."},"code_frage":{"de":"Dein Lerncode","en":"Your learning code","ru":"Твой учебный код","tr":"Öğrenme kodun","ar":"رمز التعلم الخاص بك"},"code_hinweis":{"de":"Kein Name! Nur dein Lerncode.","en":"No name! Only your learning code.","ru":"Без имени! Только твой учебный код.","tr":"İsim yok! Sadece öğrenme kodun.","ar":"بدون اسم! فقط رمز التعلم."},"ohne_code":{"de":"Ohne Lerncode antworten","en":"Answer without a code","ru":"Ответить без кода","tr":"Kodsuz cevapla","ar":"أجب بدون رمز"},"start":{"de":"Los geht's","en":"Let's start","ru":"Начнём","tr":"Başlayalım","ar":"لنبدأ"},"thema_frage":{"de":"Wie gut kannst du das jetzt?","en":"How well can you do this now?","ru":"Насколько хорошо ты это теперь умеешь?","tr":"Bunu şimdi ne kadar iyi yapabiliyorsun?","ar":"إلى أي مدى تستطيع فعل هذا الآن؟"},"r3":{"de":"Kann ich gut","en":"I can do it well","ru":"Умею хорошо","tr":"İyi yapabiliyorum","ar":"أستطيع جيداً"},"r2":{"de":"Geht so","en":"So-so","ru":"Так себе","tr":"Şöyle böyle","ar":"متوسط"},"r1":{"de":"Noch schwer","en":"Still hard","ru":"Ещё трудно","tr":"Hâlâ zor","ar":"ما زال صعباً"},"r0":{"de":"Weiß nicht / war nicht da","en":"Don't know / was absent","ru":"Не знаю / не был(а)","tr":"Bilmiyorum / yoktum","ar":"لا أعرف / كنت غائباً/غائبة"},"grund_frage":{"de":"Was war schwer? (Du kannst mehr als eins antippen.)","en":"What was hard? (You can tap more than one.)","ru":"Что было трудно? (Можно выбрать несколько.)","tr":"Ne zordu? (Birden fazla seçebilirsin.)","ar":"ما الذي كان صعباً؟ (يمكنك اختيار أكثر من واحد.)"},"gE":{"de":"Ich habe die Erklärung nicht verstanden.","en":"I did not understand the explanation.","ru":"Я не понял(а) объяснение.","tr":"Açıklamayı anlamadım.","ar":"لم أفهم الشرح."},"gZ":{"de":"Es ging zu schnell.","en":"It was too fast.","ru":"Было слишком быстро.","tr":"Çok hızlıydı.","ar":"كان سريعاً جداً."},"gW":{"de":"Die Wörter waren schwer.","en":"The words were difficult.","ru":"Слова были трудные.","tr":"Kelimeler zordu.","ar":"كانت الكلمات صعبة."},"gG":{"de":"Zeichnen und Messen war schwer.","en":"Drawing and measuring was hard.","ru":"Чертить и измерять было трудно.","tr":"Çizmek ve ölçmek zordu.","ar":"كان الرسم والقياس صعباً."},"gR":{"de":"Das Rechnen war schwer.","en":"Calculating was hard.","ru":"Считать было трудно.","tr":"Hesaplamak zordu.","ar":"كان الحساب صعباً."},"gU":{"de":"Ich brauche mehr Übung.","en":"I need more practice.","ru":"Мне нужно больше практики.","tr":"Daha fazla alıştırmaya ihtiyacım var.","ar":"أحتاج إلى تمرين أكثر."},"hilfe_frage":{"de":"Was hat dir beim Lernen geholfen? (Tippe alles an, was passt.)","en":"What helped you learn? (Tap everything that fits.)","ru":"Что помогало тебе учиться? (Выбери всё, что подходит.)","tr":"Öğrenirken sana ne yardımcı oldu? (Uyan her şeyi seç.)","ar":"ما الذي ساعدك على التعلم؟ (اختر كل ما يناسب.)"},"hT":{"de":"Erklärung an der Tafel","en":"Explanation on the board","ru":"Объяснение у доски","tr":"Tahtadaki açıklama","ar":"الشرح على السبورة"},"hB":{"de":"Arbeitsblätter","en":"Worksheets","ru":"Рабочие листы","tr":"Çalışma kâğıtları","ar":"أوراق العمل"},"hP":{"de":"Mit Partner oder Gruppe arbeiten","en":"Working with a partner or group","ru":"Работа в паре или группе","tr":"Eşli veya grupla çalışmak","ar":"العمل مع زميل أو مجموعة"},"hM":{"de":"Basteln, Messen, Zeichnen","en":"Crafting, measuring, drawing","ru":"Мастерить, измерять, чертить","tr":"Yapmak, ölçmek, çizmek","ar":"الصنع والقياس والرسم"},"hL":{"de":"LernWeg am Tablet","en":"LernWeg on the tablet","ru":"LernWeg на планшете","tr":"Tablette LernWeg","ar":"LernWeg على الجهاز اللوحي"},"hK":{"de":"Hilfekarten","en":"Help cards","ru":"Карточки-подсказки","tr":"Yardım kartları","ar":"بطاقات المساعدة"},"hV":{"de":"Erklärseiten zum Mitmachen","en":"Interactive explanation pages","ru":"Интерактивные объяснения","tr":"Etkileşimli açıklama sayfaları","ar":"صفحات الشرح التفاعلية"},"hS":{"de":"Wortspeicher und Übersetzung","en":"Word bank and translation","ru":"Словарик и перевод","tr":"Kelime kutusu ve çeviri","ar":"بنك الكلمات والترجمة"},"tempo_frage":{"de":"Das Tempo war …","en":"The speed was …","ru":"Темп был …","tr":"Hız …","ar":"كانت السرعة …"},"t1":{"de":"zu langsam","en":"too slow","ru":"слишком медленный","tr":"çok yavaştı","ar":"بطيئة جداً"},"t2":{"de":"genau richtig","en":"just right","ru":"в самый раз","tr":"tam iyiydi","ar":"مناسبة تماماً"},"t3":{"de":"zu schnell","en":"too fast","ru":"слишком быстрый","tr":"çok hızlıydı","ar":"سريعة جداً"},"aufg_frage":{"de":"Die Aufgaben waren …","en":"The tasks were …","ru":"Задания были …","tr":"Görevler …","ar":"كانت المهام …"},"a1":{"de":"zu leicht","en":"too easy","ru":"слишком лёгкие","tr":"çok kolaydı","ar":"سهلة جداً"},"a2":{"de":"passend","en":"just right","ru":"подходящие","tr":"uygundu","ar":"مناسبة"},"a3":{"de":"zu schwer","en":"too hard","ru":"слишком трудные","tr":"çok zordu","ar":"صعبة جداً"},"spass_frage":{"de":"Die Reihe hat mir Spaß gemacht.","en":"I enjoyed this unit.","ru":"Мне понравилась эта тема.","tr":"Bu ünite hoşuma gitti.","ar":"استمتعت بهذه الوحدة."},"ka_frage":{"de":"Das Üben vor der Klassenarbeit hat mir geholfen.","en":"Practising before the test helped me.","ru":"Подготовка к контрольной мне помогла.","tr":"Sınavdan önceki alıştırmalar bana yardımcı oldu.","ar":"ساعدني التمرين قبل الاختبار."},"j3":{"de":"Ja","en":"Yes","ru":"Да","tr":"Evet","ar":"نعم"},"j2":{"de":"Ein bisschen","en":"A little","ru":"Немного","tr":"Biraz","ar":"قليلاً"},"j1":{"de":"Nein","en":"No","ru":"Нет","tr":"Hayır","ar":"لا"},"wunsch_frage":{"de":"Das wünsche ich mir für die nächste Reihe (freiwillig):","en":"My wish for the next unit (optional):","ru":"Моё пожелание к следующей теме (по желанию):","tr":"Bir sonraki ünite için dileğim (isteğe bağlı):","ar":"أمنيتي للوحدة القادمة (اختياري):"},"wunsch_hinweis":{"de":"Bitte keine Namen schreiben.","en":"Please do not write any names.","ru":"Пожалуйста, не пиши имён.","tr":"Lütfen isim yazma.","ar":"من فضلك لا تكتب أسماء."},"weiter":{"de":"Weiter","en":"Next","ru":"Дальше","tr":"İleri","ar":"التالي"},"zurueck":{"de":"Zurück","en":"Back","ru":"Назад","tr":"Geri","ar":"رجوع"},"fertig":{"de":"Fertig","en":"Done","ru":"Готово","tr":"Bitti","ar":"انتهيت"},"vorlesen":{"de":"Vorlesen","en":"Read aloud","ru":"Прочитать вслух","tr":"Sesli oku","ar":"اقرأ بصوت عالٍ"},"stunde":{"de":"Stunde","en":"Lesson","ru":"Урок","tr":"Ders","ar":"الحصة"},"ende_titel":{"de":"Danke!","en":"Thank you!","ru":"Спасибо!","tr":"Teşekkürler!","ar":"شكراً!"},"ende_text":{"de":"Zeig diesen QR-Code deiner Lehrkraft.","en":"Show this QR code to your teacher.","ru":"Покажи этот QR-код учителю.","tr":"Bu QR kodunu öğretmenine göster.","ar":"أظهر رمز QR هذا لمعلمك."},"neu":{"de":"Neuer Bogen (nächstes Kind)","en":"New form (next pupil)","ru":"Новая анкета (следующий ученик)","tr":"Yeni form (sıradaki öğrenci)","ar":"استمارة جديدة (الطالب التالي)"}}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const GRUENDE=F.gruende||['E','Z','W','G','U'], GEM={E:'🤔',Z:'⏩',W:'🔤',G:'✏️',R:'🧮',U:'🔁'};
+const HEM={T:'👩‍🏫',B:'📄',P:'👫',M:'✂️',L:'📱',K:'💡',V:'🎬',S:'🌍'};
+const FACE_COL={3:'#2f9e44',2:'#f2b705',1:'#e8590c',0:'#868e96'};
+function face(l){const c=FACE_COL[l];const mouth={3:'M20 40 Q32 52 44 40',2:'M21 43 L43 43',1:'M20 47 Q32 36 44 47'}[l];
+ if(l===0)return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="${c}" stroke-width="4"/><text x="32" y="44" text-anchor="middle" font-size="34" font-weight="700" fill="${c}">?</text></svg>`;
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="${c}" stroke="#0003" stroke-width="2"/><circle cx="22" cy="25" r="4" fill="#1c2330"/><circle cx="42" cy="25" r="4" fill="#1c2330"/><path d="${mouth}" fill="none" stroke="#1c2330" stroke-width="4" stroke-linecap="round"/></svg>`}
+let L=store.get('rm-lang','de'); if(!TX.sprachen[L])L='de';
+const t=(k,l)=>(TX.texte[k]||{})[l||'de']||(TX.texte[k]||{}).de||k;
+const ich=(th,l)=>th.ich[l||'de']||th.ich.de;
+const la=()=>`lang="${L}"${L==='ar'?' dir="rtl"':''}`;
+function trLine(txt){if(L==='de'||!txt)return '';return `<p class="tr" ${la()}>${esc(txt)}</p>`}
+function speak(parts){try{speechSynthesis.cancel();parts.filter(p=>p[0]).forEach(([txt,l])=>{const u=new SpeechSynthesisUtterance(txt);u.lang=TX.stimme[l]||'de-DE';u.rate=.85;speechSynthesis.speak(u)})}catch(e){}}
+function sayBtn(id){return `<button class="say" id="${id}" type="button">🔊 ${esc(t('vorlesen',L))}</button>`+(L!=='de'?` <button class="say" id="${id}de" type="button">🔊 Deutsch</button>`:'')}
+
+const pref=store.get('lz7-prefs',{});
+let S;
+function reset(){S={i:0,code:pref.code||'',anon:false,t:F.themen.map(()=>null),g:F.themen.map(()=>[]),h:[],te:0,au:0,sp:0,ka:0,w:''}}
+reset();
+const SCREENS=()=>['start',...F.themen.map((_,i)=>i),'hilfe','tempo','spass','wunsch','ende'];
+
+function draw(){
+ const sc=SCREENS(),cur=sc[S.i],app=$('app');
+ const dots=`<div class="dots" aria-hidden="true">${sc.slice(1,-1).map((_,k)=>`<i class="${k+1===S.i?'on':k+1<S.i?'done':''}"></i>`).join('')}</div>`;
+ const head=`<section class="hero"><h1>${esc(t('titel'))}: ${esc(F.kurz)}</h1><p>${esc(F.fach)} · ${esc(F.reihe)}</p></section>`;
+ let body='',read=[];
+ if(cur==='start'){
+  const last=store.get('rm-last-'+F.id,null);
+  body=`<section class="card"><p style="margin:0">${esc(t('intro'))}</p>${trLine(t('intro',L))}
+   <div class="row" style="margin-top:12px">${sayBtn('say')}</div></section>
+   <section class="card"><h2>🌍 Sprache · Language</h2><div class="langs">${Object.entries(TX.sprachen).map(([k,v])=>`<button type="button" data-lang="${k}" aria-pressed="${k===L}" lang="${k}">${esc(v)}</button>`).join('')}</div></section>
+   <section class="card"><h2>🔑 ${esc(t('code_frage'))}</h2>${trLine(t('code_frage',L))}
+   <div class="row" style="margin-top:8px"><input id="code" type="text" autocomplete="off" placeholder="TIGER-47" aria-label="${esc(t('code_frage'))}" value="${esc(S.code)}"></div>
+   <p class="q" style="margin:6px 0 0">${esc(t('code_hinweis'))}</p>
+   <label class="row q" style="margin-top:6px;gap:8px"><input type="checkbox" id="anon" ${S.anon?'checked':''} style="width:24px;height:24px"> ${esc(t('ohne_code'))}</label>
+   <p class="msg" id="msg"></p>
+   <div class="nav"><span></span><button class="p" id="nx" type="button">${esc(t('start'))} ➜</button></div>
+   ${last?`<p class="q" style="margin:10px 0 0"><a href="#" id="showlast">QR-Code vom ${esc(last.d)} noch einmal zeigen</a></p>`:''}</section>`;
+  read=[(l=>t('intro',l)),(l=>t('code_frage',l)+'. '+t('code_hinweis',l))];
+ } else if(typeof cur==='number'){
+  const th=F.themen[cur],v=S.t[cur];
+  body=`<section class="card"><div class="row" style="justify-content:space-between"><span class="std">${esc(t('stunde'))} ${esc(th.std_text)}</span>${dots}</div>
+   <div class="big" style="margin-top:8px">${th.icon}</div>
+   <h2 style="text-align:center">${esc(ich(th))}</h2>${trLine(ich(th,L))}
+   <p class="q" style="text-align:center;margin:6px 0 0">${esc(t('thema_frage'))}${L!=='de'?' · '+esc(t('thema_frage',L)):''}</p>
+   <div class="faces" role="group">${[3,2,1].map(l=>`<button type="button" class="face" data-r="${l}" aria-pressed="${v===l}">${face(l)}<span>${esc(t('r'+l))}${L!=='de'?`<br><span class="q" ${la()}>${esc(t('r'+l,L))}</span>`:''}</span></button>`).join('')}</div>
+   <button type="button" class="skip" data-r="0" aria-pressed="${v===0}">${esc(t('r0'))}${L!=='de'?' · '+esc(t('r0',L)):''}</button>
+   <div id="gr" class="${v===1||v===2?'':'hide'}" style="margin-top:14px"><b>${esc(t('grund_frage'))}</b>${trLine(t('grund_frage',L))}
+   <div class="chips">${GRUENDE.map(g=>`<button type="button" class="chip" data-g="${g}" aria-pressed="${S.g[cur].includes(g)}"><span class="em">${GEM[g]}</span><span>${esc(t('g'+g))}${L!=='de'?`<span class="sub" ${la()}>${esc(t('g'+g,L))}</span>`:''}</span></button>`).join('')}</div></div>
+   <div class="row" style="margin-top:12px">${sayBtn('say')}</div>
+   <div class="nav" style="margin-top:12px"><button type="button" id="bk">⬅ ${esc(t('zurueck'))}</button><button class="p" id="nx" type="button" ${v===null?'disabled':''}>${esc(t('weiter'))} ➜</button></div></section>`;
+  read=[(l=>ich(th,l)),(l=>t('thema_frage',l)),...[3,2,1,0].map(r=>(l=>t('r'+r,l)))];
+  const sw=()=>S.t[cur]===1||S.t[cur]===2;read.push(l=>sw()?t('grund_frage',l):'',...GRUENDE.map(g=>l=>sw()?t('g'+g,l):''));
+ } else if(cur==='hilfe'){
+  body=`<section class="card"><div class="row" style="justify-content:flex-end">${dots}</div><h2>🧰 ${esc(t('hilfe_frage'))}</h2>${trLine(t('hilfe_frage',L))}
+   <div class="chips">${F.hilfen.map(h=>`<button type="button" class="chip" data-h="${h}" aria-pressed="${S.h.includes(h)}"><span class="em">${HEM[h]}</span><span>${esc(t('h'+h))}${L!=='de'?`<span class="sub" ${la()}>${esc(t('h'+h,L))}</span>`:''}</span></button>`).join('')}</div>
+   <div class="row" style="margin-top:12px">${sayBtn('say')}</div>
+   <div class="nav" style="margin-top:12px"><button type="button" id="bk">⬅ ${esc(t('zurueck'))}</button><button class="p" id="nx" type="button">${esc(t('weiter'))} ➜</button></div></section>`;
+  read=[(l=>t('hilfe_frage',l)),...F.hilfen.map(h=>(l=>t('h'+h,l)))];
+ } else if(cur==='tempo'||cur==='spass'){
+  const qs=cur==='tempo'?[['te','tempo_frage',[['t1','🐢'],['t2','👍'],['t3','🚀']]],['au','aufg_frage',[['a1','🪶'],['a2','👍'],['a3','🏋️']]]]
+   :[['sp','spass_frage',[['j3',3],['j2',2],['j1',1]]],...(F.ka?[['ka','ka_frage',[['j3',3],['j2',2],['j1',1]]]]:[])];
+  body=`<section class="card"><div class="row" style="justify-content:flex-end">${dots}</div>${qs.map(([key,q,opts])=>`<h2 style="margin-top:6px">${esc(t(q))}</h2>${trLine(t(q,L))}
+   <div class="faces" role="group">${opts.map(([o,em],k)=>{const val=k+1;const pressed=(cur==='spass'?S[key]===4-val:S[key]===val);return `<button type="button" class="face" data-k="${key}" data-v="${cur==='spass'?4-val:val}" aria-pressed="${pressed}">${typeof em==='number'?face(em):`<span style="font-size:54px">${em}</span>`}<span>${esc(t(o))}${L!=='de'?`<br><span class="q" ${la()}>${esc(t(o,L))}</span>`:''}</span></button>`}).join('')}</div>`).join('<div style="height:14px"></div>')}
+   <div class="row" style="margin-top:12px">${sayBtn('say')}</div>
+   <div class="nav" style="margin-top:12px"><button type="button" id="bk">⬅ ${esc(t('zurueck'))}</button><button class="p" id="nx" type="button">${esc(t('weiter'))} ➜</button></div></section>`;
+  qs.forEach(([key,q,opts])=>{read.push((l=>t(q,l)));opts.forEach(([o])=>read.push((l=>t(o,l))))});
+ } else if(cur==='wunsch'){
+  body=`<section class="card"><div class="row" style="justify-content:flex-end">${dots}</div><h2>💬 ${esc(t('wunsch_frage'))}</h2>${trLine(t('wunsch_frage',L))}
+   <textarea id="w" rows="3" maxlength="120" aria-label="${esc(t('wunsch_frage'))}">${esc(S.w)}</textarea><p class="q" style="margin:4px 0 0">⚠️ ${esc(t('wunsch_hinweis'))}${L!=='de'?' · '+esc(t('wunsch_hinweis',L)):''}</p>
+   <div class="row" style="margin-top:12px">${sayBtn('say')}</div>
+   <div class="nav" style="margin-top:12px"><button type="button" id="bk">⬅ ${esc(t('zurueck'))}</button><button class="p" id="nx" type="button">✔ ${esc(t('fertig'))}</button></div></section>`;
+  read=[(l=>t('wunsch_frage',l)),(l=>t('wunsch_hinweis',l))];
+ } else {
+  const c=ergebnis();store.set('rm-last-'+F.id,{c,d:new Date().toLocaleDateString('de-DE')});
+  let qr='';try{qr=`<div class="qr">${qrSvg(c,260)}</div>`}catch(e){qr='<p class="msg">QR-Code zu lang. Bitte den Text unten abschreiben lassen.</p>'}
+  body=`<section class="card" style="text-align:center"><div class="big">🎉</div><h2>${esc(t('ende_titel'))}</h2>${trLine(t('ende_titel',L)+' '+t('ende_text',L))}<p style="margin:0">${esc(t('ende_text'))}</p>${qr}
+   <p class="mono" id="ctext">${esc(c)}</p><div class="row" style="justify-content:center"><button type="button" id="cp">Text kopieren</button><button type="button" id="bk">⬅ ${esc(t('zurueck'))}</button><button type="button" class="p" id="neu">${esc(t('neu'))}</button></div><p class="q" id="cmsg"></p></section>`;
+  read=[(l=>t('ende_titel',l)+' '+t('ende_text',l))];
+ }
+ app.innerHTML=head+body;
+ const sb=$('say');if(sb)sb.onclick=()=>speak(read.map(f=>[f(L),L]));const sd=$('sayde');if(sd)sd.onclick=()=>speak(read.map(f=>[f('de'),'de']));
+ const bk=$('bk');if(bk)bk.onclick=()=>{S.i--;draw()};
+ bind(cur);
+ window.scrollTo(0,0);
+}
+function bind(cur){
+ const app=$('app');
+ app.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=b.dataset.lang;store.set('rm-lang',L);const c=$('code');if(c)S.code=c.value;draw()});
+ if(cur==='start'){
+  const sl=$('showlast');if(sl)sl.onclick=e=>{e.preventDefault();const last=store.get('rm-last-'+F.id,null);if(last){$('app').innerHTML=`<section class="card" style="text-align:center"><h2>${esc(t('ende_text'))}</h2><div class="qr">${qrSvg(last.c,260)}</div><p class="mono">${esc(last.c)}</p><button class="p" id="zr" type="button">⬅ ${esc(t('zurueck'))}</button></section>`;$('zr').onclick=draw}};
+  $('anon').onchange=e=>{S.anon=e.target.checked};
+  $('nx').onclick=()=>{S.code=$('code').value.trim().toUpperCase().replace(/\s+/g,'');S.anon=$('anon').checked;
+   if(!S.anon&&!/^[A-Z0-9][A-Z0-9-]{1,15}$/.test(S.code)){$('msg').textContent=S.code?'Lerncode nur mit Buchstaben, Zahlen und Bindestrich (z. B. TIGER-47).':'Bitte Lerncode eingeben oder „'+t('ohne_code')+'“ ankreuzen.';$('code').focus();return}
+   S.i++;draw()};
+ } else if(typeof cur==='number'){
+  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r;S.t[cur]=r;if(r===3||r===0)S.g[cur]=[];
+   app.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===r));$('gr').classList.toggle('hide',!(r===1||r===2));$('nx').disabled=false;
+   if(r===3||r===0)setTimeout(()=>{if(S.t[cur]===r&&SCREENS()[S.i]===cur){S.i++;draw()}},350)});
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,a=S.g[cur];const k=a.indexOf(g);if(k<0)a.push(g);else a.splice(k,1);b.setAttribute('aria-pressed',k<0)});
+  $('nx').onclick=()=>{if(S.t[cur]===null)return;S.i++;draw()};
+ } else if(cur==='hilfe'){
+  app.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const h=b.dataset.h;const k=S.h.indexOf(h);if(k<0)S.h.push(h);else S.h.splice(k,1);b.setAttribute('aria-pressed',k<0)});
+  $('nx').onclick=()=>{S.i++;draw()};
+ } else if(cur==='tempo'||cur==='spass'){
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v;S[k]=S[k]===v?0:v;app.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',S[k]===+x.dataset.v))});
+  $('nx').onclick=()=>{S.i++;draw()};
+ } else if(cur==='wunsch'){
+  $('w').oninput=e=>{S.w=e.target.value};$('nx').onclick=()=>{S.w=$('w').value;S.i++;draw()};
+ } else {
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('ctext').textContent);$('cmsg').textContent='Kopiert.'}catch(e){$('cmsg').textContent='Bitte von Hand markieren und kopieren.'}};
+  $('neu').onclick=()=>{try{localStorage.removeItem('rm-last-'+F.id)}catch(e){}reset();S.code='';draw()};
+ }
+}
+/* Ergebniscode für das Lernstand-Cockpit:
+   RM1·<Reihe>·<Lerncode|ANONYM>·T=<je Thema 0–3 + Gründe>/…·H=<Hilfen>·TE=<1–3>·AU=<1–3>·SP=<1–3>·KA=<1–3>·T.M.JJ·W=<Wunsch> */
+function ergebnis(){
+ const d=new Date();const sauber=s=>{let x=String(s).replace(/[·\r\n\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120);while(new TextEncoder().encode(x).length>160)x=x.slice(0,-1);return x};
+ const p=['RM1',F.id,S.anon?'ANONYM':S.code,'T='+S.t.map((v,i)=>(v??0)+S.g[i].slice().sort().join('')).join('/'),'H='+(S.h.slice().sort().join('')||'-'),'TE='+S.te,'AU='+S.au,'SP='+S.sp];
+ if(F.ka)p.push('KA='+S.ka);
+ p.push(d.getDate()+'.'+(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2));
+ const w=sauber(S.w);if(w)p.push('W='+w);
+ return p.join('·');
+}
+draw();
+</script></body></html>
