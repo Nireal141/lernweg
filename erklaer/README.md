@@ -26,10 +26,18 @@ mit Rückmeldung und Hilfen. Niveaus: ■ Lernen, ● Einfach, ●● Mittel, �
 Die Bild-Szene kann bisher Dreiecke und Vierecke (Winkel, Abreißen, Parallele, Diagonale, Ziehen).
 Für andere Themen (z. B. Prozentstreifen, Zahlenstrahl, Graphen) kommt je eine neue Szene in `index.html` dazu.
 
+## Stimme
+Die Sätze sind vorab mit freien KI-Stimmen erzeugt (kostenlos, einmalig, ohne Dienst oder Plugin) und liegen als MP3 unter
+`ton/<thema>/<stimme>/`. `ton/<thema>/ton.js` ordnet jedem Text seine Datei zu.
+- **Satz geändert?** Dann passt der Text nicht mehr zur Datei, und die Gerätestimme liest diesen Satz. Nichts geht kaputt.
+- **Neu vertonen** (Computer mit Python, Node und ffmpeg): `werkzeug/ton_texte.js`, dann `werkzeug/ton_erzeugen.py`. Anleitung oben in der Datei.
+- **Lizenzen:** Supertonic 3 (Frau, Mann): Modell unter OpenRAIL-M, kostenlos, der Ton darf genutzt und veröffentlicht werden.
+  Pflicht: erkennbar machen, dass der Ton KI-erzeugt ist. Der Hinweis auf der Startseite muss deshalb bleiben. Thorsten: Stimmdaten CC0.
+
 ## Datenschutz
 Es werden keine Eingaben der Kinder gespeichert oder gesendet. Nur Einstellungen (Stimme an/aus, Tempo, Sprache,
-Niveau) bleiben im Browser des Geräts. Die Vorlesestimme ist die kostenlose Sprachausgabe des Browsers.
-Hinweis: Manche „Natural/Online“-Stimmen (Edge, Chrome) erzeugen die Sprache auf Servern von Microsoft bzw. Google.
-Dabei wird nur der Lehrtext der Seite übertragen, nie etwas von den Kindern.
+Niveau) bleiben im Browser des Geräts. Vorgelesen wird aus fertigen
+Tondateien im selben Ordner; dabei geht nichts an andere Dienste. Nur wenn eine Tondatei fehlt, liest die Stimme des Geräts.
+Manche Gerätestimmen (Edge, Chrome) erzeugen den Ton auf Servern von Microsoft oder Google; übertragen wird dann nur der Lehrtext.
 
 Kompetenzen: Winkelsumme = M78-GE-01.2, M78-GE-08.1. Üben danach: Lernzeit-Paket D2.
