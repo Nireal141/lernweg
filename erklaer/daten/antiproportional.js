@@ -62,15 +62,15 @@ window.ERK = {
     {
       "nur": ["L"],
       "szene": {"typ": "zuordnung"},
-      "saetze": [{"t": "Jetzt sind es 15 Kirschen. 5 Kinder teilen gerecht.", "do": ["gruppen:🍒,15,5"]}],
+      "saetze": [{"t": "Jetzt sind es 15 Äpfel. 5 Kinder teilen gerecht.", "do": ["gruppen:🍎,15,5"]}],
       "mitmach": {
         "typ": "zahl",
-        "frage": "Wie viele Kirschen bekommt jedes Kind?",
+        "frage": "Wie viele Äpfel bekommt jedes Kind?",
         "loesung": 3, "einheit": "",
-        "hilfen": ["Zähle die Kirschen auf einem Teller."],
-        "typisch": [{"wert": 5, "text": "5 ist die Zahl der Kinder. Zähle die Kirschen auf einem Teller."}],
-        "weg": "Auf jedem Teller liegen 3 Kirschen.",
-        "gut": "Jedes Kind bekommt 3 Kirschen."
+        "hilfen": ["Zähle die Äpfel auf einem Teller."],
+        "typisch": [{"wert": 5, "text": "5 ist die Zahl der Kinder. Zähle die Äpfel auf einem Teller."}],
+        "weg": "Auf jedem Teller liegen 3 Äpfel.",
+        "gut": "Jedes Kind bekommt 3 Äpfel."
       }
     },
     {
