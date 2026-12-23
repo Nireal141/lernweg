@@ -109,16 +109,16 @@ window.ERK = {
     {
       "nur": ["L"],
       "szene": {"typ": "zuordnung"},
-      "saetze": [{"t": "Neue Aufgabe: Ein Heft kostet 2 €. Du kaufst 4 Hefte.", "do": ["dinge:📘,4,?"]}],
+      "saetze": [{"t": "Neue Aufgabe: Ein Heft kostet 2 €. Du kaufst 5 Hefte.", "do": ["dinge:📘,5,?"]}],
       "mitmach": {
         "typ": "zahl",
-        "frage": "Wie viel Euro kosten 4 Hefte?",
-        "loesung": 8, "einheit": "€",
-        "hilfen": ["Rechne 2 + 2 + 2 + 2."],
-        "typisch": [{"wert": 6, "text": "Du hast 4 plus 2 gerechnet. Jedes Heft kostet aber 2 €."}],
-        "weg": "2 + 2 + 2 + 2 = 8. Vier Hefte kosten 8 €.",
-        "ende": ["dinge:📘,4,8 €"],
-        "gut": "4 mal 2 € sind 8 €."
+        "frage": "Wie viel Euro kosten 5 Hefte?",
+        "loesung": 10, "einheit": "€",
+        "hilfen": ["Rechne 2 + 2 + 2 + 2 + 2."],
+        "typisch": [{"wert": 7, "text": "Du hast 5 plus 2 gerechnet. Jedes Heft kostet aber 2 €."}],
+        "weg": "2 + 2 + 2 + 2 + 2 = 10. Fünf Hefte kosten 10 €.",
+        "ende": ["dinge:📘,5,10 €"],
+        "gut": "5 mal 2 € sind 10 €."
       }
     },
     {
@@ -144,27 +144,27 @@ window.ERK = {
     },
     {
       "nur": ["B", "S", "E"],
-      "szene": {"typ": "zuordnung", "x": "Anzahl Spiele", "y": "Preis in €", "werte": [[1, 5], [2, 7], [3, 9], [6, 15]]},
+      "szene": {"typ": "zuordnung", "x": "Stunden", "y": "Preis in €", "werte": [[1, 8], [2, 10], [3, 12], [6, 18]]},
       "saetze": [
-        {"t": "Jetzt gehen wir bowlen. Schuhe leihen kostet einmal 3 €.", "do": ["dinge:👟,1,3 €"]},
-        {"t": "Dazu kostet jedes Spiel 2 €. Ein Spiel kostet also zusammen 5 €.", "do": ["dinge:weg", "tabelle", "spalte:1"]},
-        {"t": "Zwei Spiele kosten 7 €, drei Spiele 9 €.", "do": ["spalte:2,3,4"]}
+        {"t": "Jetzt fahren wir Tretboot. Schwimmwesten leihen kostet einmal 6 €.", "do": ["dinge:🦺,1,6 €"]},
+        {"t": "Dazu kostet jede Stunde 2 €. Eine Stunde kostet also zusammen 8 €.", "do": ["dinge:weg", "tabelle", "spalte:1"]},
+        {"t": "Zwei Stunden kosten 10 €, drei Stunden 12 €.", "do": ["spalte:2,3,4"]}
       ],
       "mitmach": {
         "typ": "wahl",
         "frage": "Ist diese Zuordnung proportional?",
-        "optionen": ["Ja, denn je mehr Spiele, desto teurer.", "Nein, denn doppelt so viele Spiele kosten nicht doppelt so viel."],
+        "optionen": ["Ja, denn je mehr Stunden, desto teurer.", "Nein, denn doppelt so viele Stunden kosten nicht doppelt so viel."],
         "richtig": 1,
-        "falsch": ["Es wird zwar teurer. Aber prüfe das Verdoppeln: Ist 7 das Doppelte von 5?", ""],
-        "hilfen": ["Schau auf 1 Spiel und 2 Spiele. Ist 7 das Doppelte von 5?"],
+        "falsch": ["Es wird zwar teurer. Aber prüfe das Verdoppeln: Ist 10 das Doppelte von 8?", ""],
+        "hilfen": ["Schau auf 1 Stunde und 2 Stunden. Ist 10 das Doppelte von 8?"],
         "ende": ["pfeil:1,2,· 2,nicht · 2"],
-        "gut": "Das Doppelte von 5 € wären 10 €. Zwei Spiele kosten aber nur 7 €."
+        "gut": "Das Doppelte von 8 € wären 16 €. Zwei Stunden kosten aber nur 10 €."
       },
       "danach": {
-        "B": ["Die Schuhe bezahlst du nur einmal. Darum klappt das Verdoppeln nicht."],
+        "B": ["Die Schwimmwesten bezahlst du nur einmal. Darum klappt das Verdoppeln nicht."],
         "S": [
-          "Die Schuhe bezahlst du nur einmal. Darum klappt das Verdoppeln nicht.",
-          {"t": "Auch der Quotient ist nicht gleich: 5 €, dann 3,50 €, dann 3 € und dann 2,50 €.", "do": ["pfeil-weg", "quotient"]}
+          "Die Schwimmwesten bezahlst du nur einmal. Darum klappt das Verdoppeln nicht.",
+          {"t": "Auch der Quotient ist nicht gleich: 8 €, dann 5 €, dann 4 € und dann 3 €.", "do": ["pfeil-weg", "quotient"]}
         ]
       }
     },
@@ -198,13 +198,13 @@ window.ERK = {
     },
     {
       "nur": ["B", "S", "E"],
-      "szene": {"typ": "zuordnung", "achsen": {"x": 7, "y": 28, "dx": 1, "dy": 4, "xt": "Anzahl", "yt": "Preis in €"}, "zeige": ["graph", "gerade:4,0,A,1", "gerade:2,3,B,3"]},
+      "szene": {"typ": "zuordnung", "achsen": {"x": 7, "y": 28, "dx": 1, "dy": 4, "xt": "Anzahl", "yt": "Preis in €"}, "zeige": ["graph", "gerade:4,0,A,1", "gerade:2,6,B,3"]},
       "mitmach": {
         "typ": "wahl",
         "frage": "Hier siehst du zwei Graphen. Welcher gehört zu einer proportionalen Zuordnung?",
         "optionen": ["Graph A", "Graph B", "beide"],
         "richtig": 0,
-        "falsch": ["", "Graph B fängt bei 3 € an, nicht im Nullpunkt. Das ist das Bowling mit den Schuhen.", "Schau genau hin, wo die beiden Linien anfangen."],
+        "falsch": ["", "Graph B fängt bei 6 € an, nicht im Nullpunkt. Das ist das Tretboot mit den Schwimmwesten.", "Schau genau hin, wo die beiden Linien anfangen."],
         "hilfen": ["Welche Linie geht durch den Nullpunkt?"],
         "gut": "Graph A ist gerade und geht durch den Nullpunkt."
       }
@@ -217,15 +217,15 @@ window.ERK = {
     },
     {
       "nur": ["B"],
-      "szene": {"typ": "zuordnung", "x": "Anzahl Hefte", "y": "Preis in €", "werte": [[2, 3], [4, 6], [6, 9]], "zeige": ["tabelle", "spalte:1,2", "frage:2", "pfeil:1,2,· 2,?"]},
-      "saetze": ["Jetzt du: 2 Hefte kosten 3 €. Die Zuordnung ist proportional."],
+      "szene": {"typ": "zuordnung", "x": "Anzahl Hefte", "y": "Preis in €", "werte": [[2, 5], [4, 10], [6, 15]], "zeige": ["tabelle", "spalte:1,2", "frage:2", "pfeil:1,2,· 2,?"]},
+      "saetze": ["Jetzt du: 2 Hefte kosten 5 €. Die Zuordnung ist proportional."],
       "mitmach": {
         "typ": "zahl",
         "frage": "Wie viel Euro kosten 4 Hefte?",
-        "loesung": 6, "einheit": "€",
+        "loesung": 10, "einheit": "€",
         "hilfen": ["4 ist das Doppelte von 2. Rechne unten auch mal 2."],
-        "typisch": [{"wert": 5, "text": "Du hast 2 dazugezählt. Verdopple den Preis."}, {"wert": 12, "text": "3 € ist der Preis für 2 Hefte zusammen, nicht für ein Heft."}],
-        "weg": "Oben mal 2, unten mal 2: 3 · 2 = 6.",
+        "typisch": [{"wert": 7, "text": "Du hast 2 dazugezählt. Verdopple den Preis."}, {"wert": 20, "text": "5 € ist der Preis für 2 Hefte zusammen, nicht für ein Heft."}],
+        "weg": "Oben mal 2, unten mal 2: 5 · 2 = 10.",
         "ende": ["pfeil-weg", "pfeil:1,2,· 2"],
         "gut": "Oben mal 2, unten mal 2."
       }

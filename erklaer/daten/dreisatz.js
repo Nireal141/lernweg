@@ -111,7 +111,7 @@ window.ERK = {
     {
       "nur": ["B", "S", "E"],
       "art": "merke",
-      "saetze": ["Dreisatz: Erst auf 1 teilen, dann auf die gesuchte Zahl malnehmen.", "Links und rechts machst du immer dieselbe Rechnung."]
+      "saetze": ["Dreisatz: Erst auf 1 teilen, dann auf die gesuchte Zahl malnehmen.", "Links und rechts machst du hier dieselbe Rechnung."]
     },
     {
       "nur": ["B"],
@@ -148,7 +148,7 @@ window.ERK = {
       "szene": {"typ": "zuordnung", "zeige": ["satz:6 Flaschen,4,80 €"]},
       "saetze": [
         "Manchmal geht es schneller, ohne auf 1 zu gehen: 6 Flaschen kosten 4,80 €. Was kosten 9 Flaschen?",
-        {"t": "6 und 9 sind beide durch 3 teilbar. Also gehen wir auf 3 Flaschen: Das ist die Hälfte.", "do": ["satz:3 Flaschen,2,40 €", "satzpfeil:1,: 2", "satz:9 Flaschen,?", "satzpfeil:2,· 3"]}
+        {"t": "6 und 9 sind beide durch 3 teilbar. Also gehen wir auf 3 Flaschen: Das ist die Hälfte von 6.", "do": ["satz:3 Flaschen,2,40 €", "satzpfeil:1,: 2", "satz:9 Flaschen,?", "satzpfeil:2,· 3"]}
       ],
       "mitmach": {
         "typ": "zahl",
@@ -164,7 +164,7 @@ window.ERK = {
     {
       "nur": ["B", "S", "E"],
       "ohneBild": true,
-      "saetze": ["Achtung, Falle: Der Dreisatz passt nicht immer."],
+      "saetze": ["Achtung, Falle: Dieser Dreisatz passt nicht immer."],
       "mitmach": {
         "typ": "wahl",
         "frage": "3 T-Shirts trocknen auf der Leine in 2 Stunden. Wie lange brauchen 6 T-Shirts?",
@@ -180,7 +180,7 @@ window.ERK = {
   "zusammenfassung": {
     "L": ["Rechne zuerst aus, was 1 Sache kostet.", "Dann rechnest du mal."],
     "B": ["1. Aufschreiben, was du weißt.", "2. Auf 1 gehen: teilen.", "3. Auf die gesuchte Zahl gehen: malnehmen."],
-    "S": ["1. Aufschreiben, was du weißt.", "2. Auf 1 gehen: teilen.", "3. Auf die gesuchte Zahl gehen: malnehmen.", "Der Dreisatz passt nur, wenn die Zuordnung proportional ist."],
-    "E": ["Links und rechts machst du immer dieselbe Rechnung.", "Der Zwischenschritt muss nicht 1 sein. Suche eine Zahl, die gut passt.", "Der Dreisatz passt nur, wenn die Zuordnung proportional ist."]
+    "S": ["1. Aufschreiben, was du weißt.", "2. Auf 1 gehen: teilen.", "3. Auf die gesuchte Zahl gehen: malnehmen.", "Dieser Dreisatz passt nur, wenn die Zuordnung proportional ist."],
+    "E": ["Links und rechts machst du hier dieselbe Rechnung.", "Der Zwischenschritt muss nicht 1 sein. Suche eine Zahl, die gut passt.", "Dieser Dreisatz passt nur, wenn die Zuordnung proportional ist."]
   }
 };

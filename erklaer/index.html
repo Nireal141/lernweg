@@ -656,7 +656,7 @@ function zuoMalen(s){
    h+=f(t0-2,-1,p.o)+f(t0+z*2+D+2,1,p.u)}
   h+='</g>';y=t0+z*2+D+(s.pf.length?34:8)}
  if(s.saetze.length){const z=s.spf.length||s.saetze.length>1?56:44,t0=y+4;
-  s.saetze.forEach((v,i)=>{const yy=t0+i*z;h+=`<g opacity="${v.t}"><rect x="66" y="${yy}" width="268" height="36" rx="9" fill="${/\?/.test(v.r)?'var(--hl)':'var(--acc-soft)'}"/>${txt(130,yy+19,v.l,'font-size="18"')}${txt(200,yy+18,'=')}${txt(270,yy+19,v.r,'font-size="18"')}</g>`});
+  s.saetze.forEach((v,i)=>{const yy=t0+i*z;h+=`<g opacity="${v.t}"><rect x="66" y="${yy}" width="268" height="36" rx="9" fill="${/\?/.test(v.r)?'var(--hl)':'var(--acc-soft)'}"/>${txt(130,yy+19,v.l,'font-size="18"')}${txt(200,yy+18,'≙')}${txt(270,yy+19,v.r,'font-size="18"')}</g>`});
   for(const p of s.spf){const y1=t0+p.i*z+18,y2=y1+z;for(const [x,r,t] of [[62,-1,p.l],[338,1,p.r]]){const m=misch(y1,y2,p.t);h+=`<path d="M${x},${y1} Q${x+r*30},${f1((y1+m)/2)} ${x},${f1(m)}" fill="none" stroke="${ACC}" stroke-width="2.2"/>`+(p.t>.9?pfeilKopf(x,y2,r<0?35:145,ACC)+txt(x+r*36,(y1+y2)/2,t,`font-size="16" style="fill:${ACC}"`):'')}}
   y=t0+s.saetze.length*z-z+44}
  if(s.gr>0){s.y0=y;const A=s.ax,P=s.gp;h+=`<g opacity="${s.gr}">`;

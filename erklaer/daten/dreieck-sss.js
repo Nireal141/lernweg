@@ -81,7 +81,7 @@ window.ERK = {
         "typ": "zirkel",
         "frage": {"L": "Stelle den Zirkel auf 6 cm ein.", "S": "Stelle den Zirkel auf die Länge von Seite b ein."},
         "soll": 6,
-        "hilfen": ["Die Spitze steht bei 0. Ziehe die Mine bis zur 6.", "Die richtige Länge steht in der Skizze an der Seite b."],
+        "hilfen": ["Die richtige Länge steht in der Skizze an der Seite b.", "Die Spitze steht bei 0. Ziehe die Mine bis zur 6."],
         "typisch": [{"wert": 7, "text": "7 cm ist die Seite c. Die hast du schon gezeichnet."}, {"wert": 5, "text": "5 cm ist die Seite a. Wir brauchen jetzt die Seite b."}],
         "weg": "Seite b ist 6 cm lang. Also kommt die Mine auf die 6.",
         "gut": "Der Zirkel ist jetzt 6 cm weit offen."
@@ -110,7 +110,7 @@ window.ERK = {
         "typ": "zirkel",
         "frage": {"L": "Stelle den Zirkel auf 5 cm ein.", "S": "Stelle den Zirkel auf die Länge von Seite a ein."},
         "soll": 5,
-        "hilfen": ["Die Spitze steht bei 0. Ziehe die Mine bis zur 5.", "Die richtige Länge steht in der Skizze an der Seite a."],
+        "hilfen": ["Die richtige Länge steht in der Skizze an der Seite a.", "Die Spitze steht bei 0. Ziehe die Mine bis zur 5."],
         "typisch": [{"wert": 6, "text": "6 cm ist die Seite b. Wir brauchen jetzt die Seite a."}],
         "weg": "Seite a ist 5 cm lang. Also kommt die Mine auf die 5.",
         "gut": "Der Zirkel ist jetzt 5 cm weit offen."

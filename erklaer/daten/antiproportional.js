@@ -23,28 +23,28 @@ window.ERK = {
     {
       "nur": ["L"],
       "szene": {"typ": "zuordnung"},
-      "saetze": [{"t": "Hier sind 12 Erdbeeren. 2 Kinder teilen gerecht.", "do": ["gruppen:🍓,12,2"]}],
+      "saetze": [{"t": "Hier sind 8 Erdbeeren. 2 Kinder teilen gerecht.", "do": ["gruppen:🍓,8,2"]}],
       "mitmach": {
         "typ": "zahl",
         "frage": "Wie viele Erdbeeren bekommt jedes Kind?",
-        "loesung": 6, "einheit": "",
+        "loesung": 4, "einheit": "",
         "hilfen": ["Zähle die Erdbeeren auf einem Teller."],
-        "typisch": [{"wert": 12, "text": "12 sind alle Erdbeeren zusammen. Zähle nur einen Teller."}],
-        "weg": "Auf jedem Teller liegen 6 Erdbeeren.",
-        "gut": "Jedes Kind bekommt 6 Erdbeeren."
+        "typisch": [{"wert": 8, "text": "8 sind alle Erdbeeren zusammen. Zähle nur einen Teller."}],
+        "weg": "Auf jedem Teller liegen 4 Erdbeeren.",
+        "gut": "Jedes Kind bekommt 4 Erdbeeren."
       }
     },
     {
       "nur": ["L"],
-      "saetze": ["Jetzt kommen noch 2 Kinder dazu.", {"t": "4 Kinder teilen die 12 Erdbeeren gerecht.", "do": ["gruppen:🍓,12,4"]}],
+      "saetze": ["Jetzt kommen noch 2 Kinder dazu.", {"t": "4 Kinder teilen die 8 Erdbeeren gerecht.", "do": ["gruppen:🍓,8,4"]}],
       "mitmach": {
         "typ": "zahl",
         "frage": "Wie viele Erdbeeren bekommt jetzt jedes Kind?",
-        "loesung": 3, "einheit": "",
+        "loesung": 2, "einheit": "",
         "hilfen": ["Zähle die Erdbeeren auf einem Teller."],
-        "typisch": [{"wert": 12, "text": "12 sind alle Erdbeeren zusammen. Zähle nur einen Teller."}, {"wert": 4, "text": "4 ist die Zahl der Kinder. Zähle die Erdbeeren auf einem Teller."}],
-        "weg": "Auf jedem Teller liegen 3 Erdbeeren.",
-        "gut": "Jedes Kind bekommt 3 Erdbeeren."
+        "typisch": [{"wert": 8, "text": "8 sind alle Erdbeeren zusammen. Zähle nur einen Teller."}, {"wert": 4, "text": "4 ist die Zahl der Kinder. Zähle die Erdbeeren auf einem Teller."}],
+        "weg": "Auf jedem Teller liegen 2 Erdbeeren.",
+        "gut": "Jedes Kind bekommt 2 Erdbeeren."
       }
     },
     {
@@ -54,29 +54,29 @@ window.ERK = {
         "frage": "Es kommen mehr Kinder. Was passiert?",
         "optionen": ["Jedes Kind bekommt mehr.", "Jedes Kind bekommt weniger.", "Jedes Kind bekommt gleich viel wie vorher."],
         "richtig": 1,
-        "falsch": ["Es sind immer noch 12 Erdbeeren. Mehr Kinder müssen sie teilen.", "", "Erst waren es 6 für jedes Kind, dann 3."],
-        "hilfen": ["Erst waren es 6 für jedes Kind, dann 3."],
+        "falsch": ["Es sind immer noch 8 Erdbeeren. Mehr Kinder müssen sie teilen.", "", "Erst waren es 4 für jedes Kind, dann 2."],
+        "hilfen": ["Erst waren es 4 für jedes Kind, dann 2."],
         "gut": "Je mehr Kinder, desto weniger bekommt jedes."
       }
     },
     {
       "nur": ["L"],
       "szene": {"typ": "zuordnung"},
-      "saetze": [{"t": "Jetzt sind es 10 Kekse. 5 Kinder teilen gerecht.", "do": ["gruppen:🍪,10,5"]}],
+      "saetze": [{"t": "Jetzt sind es 15 Kirschen. 5 Kinder teilen gerecht.", "do": ["gruppen:🍒,15,5"]}],
       "mitmach": {
         "typ": "zahl",
-        "frage": "Wie viele Kekse bekommt jedes Kind?",
-        "loesung": 2, "einheit": "",
-        "hilfen": ["Zähle die Kekse auf einem Teller."],
-        "typisch": [{"wert": 5, "text": "5 ist die Zahl der Kinder. Zähle die Kekse auf einem Teller."}],
-        "weg": "Auf jedem Teller liegen 2 Kekse.",
-        "gut": "Jedes Kind bekommt 2 Kekse."
+        "frage": "Wie viele Kirschen bekommt jedes Kind?",
+        "loesung": 3, "einheit": "",
+        "hilfen": ["Zähle die Kirschen auf einem Teller."],
+        "typisch": [{"wert": 5, "text": "5 ist die Zahl der Kinder. Zähle die Kirschen auf einem Teller."}],
+        "weg": "Auf jedem Teller liegen 3 Kirschen.",
+        "gut": "Jedes Kind bekommt 3 Kirschen."
       }
     },
     {
       "nur": ["L"],
       "art": "merke",
-      "szene": {"typ": "zuordnung", "zeige": ["gruppen:🍓,12,4"]},
+      "szene": {"typ": "zuordnung", "zeige": ["gruppen:🍓,8,4"]},
       "saetze": ["Doppelt so viele Kinder: Jedes Kind bekommt nur die Hälfte."]
     },
 
@@ -187,17 +187,17 @@ window.ERK = {
     },
     {
       "nur": ["B"],
-      "szene": {"typ": "zuordnung", "zeige": ["satz:2 Pumpen,10 Stunden", "satz:4 Pumpen,?", "satzpfeil:1,· 2,?"]},
-      "saetze": ["Jetzt du: 2 Pumpen brauchen 10 Stunden, um ein Becken zu leeren."],
+      "szene": {"typ": "zuordnung", "zeige": ["satz:2 Maler,10 Stunden", "satz:4 Maler,?", "satzpfeil:1,· 2,?"]},
+      "saetze": ["Jetzt du: 2 Maler brauchen 10 Stunden, um eine Halle zu streichen."],
       "mitmach": {
         "typ": "zahl",
-        "frage": "Wie viele Stunden brauchen 4 Pumpen?",
+        "frage": "Wie viele Stunden brauchen 4 Maler?",
         "loesung": 5, "einheit": "Stunden",
-        "hilfen": ["Doppelt so viele Pumpen brauchen nur halb so lange."],
-        "typisch": [{"wert": 20, "text": "Mehr Pumpen sind schneller fertig. Halbiere die Zeit."}, {"wert": 8, "text": "Du hast 2 abgezogen. Oben wird verdoppelt, also wird die Zeit halbiert."}],
-        "weg": "Doppelt so viele Pumpen, halbe Zeit: 10 : 2 = 5.",
+        "hilfen": ["Doppelt so viele Maler brauchen nur halb so lange."],
+        "typisch": [{"wert": 20, "text": "Mehr Maler sind schneller fertig. Halbiere die Zeit."}, {"wert": 8, "text": "Du hast 2 abgezogen. Oben wird verdoppelt, also wird die Zeit halbiert."}],
+        "weg": "Doppelt so viele Maler, halbe Zeit: 10 : 2 = 5.",
         "ende": ["satzwert:2,5 Stunden", "satzpfeil:1,· 2,: 2"],
-        "gut": "Doppelt so viele Pumpen brauchen nur halb so lange."
+        "gut": "Doppelt so viele Maler brauchen nur halb so lange."
       }
     },
     {
@@ -237,11 +237,11 @@ window.ERK = {
       "mitmach": {
         "typ": "wahl",
         "frage": "Welche Zuordnung ist antiproportional?",
-        "optionen": ["Anzahl der Brötchen und der Preis", "Anzahl der Helfer und die Zeit zum Aufräumen", "Alter und Schuhgröße"],
+        "optionen": ["Anzahl der Brötchen und der Preis", "Anzahl der Bagger und die Zeit für eine Baugrube", "Alter und Schuhgröße"],
         "richtig": 1,
-        "falsch": ["Doppelt so viele Brötchen kosten doppelt so viel. Das ist proportional.", "", "Mit 20 Jahren hast du keine halb so großen Füße wie mit 10. Hier passt keine Regel."],
+        "falsch": ["Doppelt so viele Brötchen kosten doppelt so viel. Das ist proportional.", "", "Doppelt so alt heißt nicht halb so große Füße. Hier passt keine Regel."],
         "hilfen": ["Bei welcher Zuordnung halbiert sich das eine, wenn sich das andere verdoppelt?"],
-        "gut": "Doppelt so viele Helfer brauchen nur halb so lange, wenn alle gleich schnell arbeiten."
+        "gut": "Doppelt so viele Bagger brauchen nur halb so lange, wenn alle gleich schnell arbeiten."
       }
     }
   ],

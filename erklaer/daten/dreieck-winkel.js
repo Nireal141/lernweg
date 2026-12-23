@@ -79,7 +79,7 @@ window.ERK = {
           "hilfen": ["Ziehe am blauen Punkt. Die Linie soll gerade nach oben gehen."],
           "weg": "Bei 90° geht die Linie gerade nach oben.",
           "gut": "Das ist ein rechter Winkel.",
-          "ende": ["strahl:A,90,4.7", "winkel:A", "geodreieck:weg"]
+          "ende": ["strahl:A,90,4.2", "winkel:A", "geodreieck:weg"]
         },
         "B": {
           "typ": "winkel", "ecke": "A", "soll": 50,
