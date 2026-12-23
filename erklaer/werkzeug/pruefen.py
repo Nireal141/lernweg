@@ -15,9 +15,17 @@ NIV = {"L", "B", "S", "E", "alle"}
 BEFEHLE = {"zeige", "verstecke", "werte", "frage", "markiere", "abreissen", "lege", "zurueck",
            "halbkreis", "linie", "parallele", "wechsel", "diagonale", "summe", "ziehbar",
            "tafel", "tafel-leer", "puls", "form", "winkelform"}
+SZENEN = {  # weitere Szenen in index.html (SZENEN.<typ>) mit ihren Bild-Befehlen
+    "konstruktion": {"punkt", "strecke", "masz", "lineal", "zirkel", "bogen", "messen", "geodreieck", "strahl", "winkel",
+                     "flaeche", "planfigur", "plan", "puls", "loesche", "tafel", "tafel-leer"},
+    "zuordnung": {"dinge", "gruppen", "tabelle", "spalte", "frage", "markiere", "pfeil", "pfeil-weg", "quotient", "produkt", "zeile-weg",
+                  "satz", "satzwert", "satzpfeil", "saetze-weg", "graph", "punkte", "gerade", "kurve", "linien-weg", "ablesen", "tafel", "tafel-leer"},
+}
 ZEIGE = {"figur", "ecken", "winkel", "werte", "griechisch"}
 MITMACH = {"wahl": ["frage", "optionen", "richtig"], "zahl": ["frage", "loesung"],
-           "ziehe": ["frage"], "tippe": ["frage"]}
+           "ziehe": ["frage"], "tippe": ["frage"], "zirkel": ["frage", "soll", "weg"], "winkel": ["frage", "ecke", "soll", "weg"],
+           "punkt": ["frage", "punkte", "richtig"], "ordne": ["frage", "schritte"],
+           "setze": ["frage", "x", "y", "weg"]}
 
 
 def lade_js(pfad, name):
@@ -54,6 +62,7 @@ def pruefe(pfad, gl, fehler):
     for k in d.get("kompetenzen", []):
         if not re.match(r"^[A-Z0-9]+-[A-Z]{2}-\d\d(\.\d+)?$", k): f("Kompetenz-Kennung seltsam: %s" % k)
     texte = []
+    szene = "figur"
 
     def saetze(v, wo):
         for var in varianten(v):
@@ -66,8 +75,8 @@ def pruefe(pfad, gl, fehler):
 
     def befehl(c, wo):
         k, _, arg = c.partition(":")
-        if k not in BEFEHLE: f("%s: unbekannter Bild-Befehl '%s'" % (wo, c))
-        if k in ("zeige", "verstecke"):
+        if k not in SZENEN.get(szene, BEFEHLE): f("%s: unbekannter Bild-Befehl '%s'" % (wo, c))
+        if szene == "figur" and k in ("zeige", "verstecke"):
             for x in arg.split(","):
                 if x not in ZEIGE: f("%s: zeige:%s unbekannt" % (wo, x))
 
@@ -77,8 +86,11 @@ def pruefe(pfad, gl, fehler):
             if n not in NIV: f("%s: Niveau '%s' unbekannt (L, B, S, E)" % (wo, n))
         sz = st.get("szene")
         if sz:
+            szene = sz.get("typ", "figur")
+            if szene != "figur" and szene not in SZENEN: f("%s: Szene '%s' unbekannt" % (wo, szene))
             for x in sz.get("zeige", []):
-                if x not in ZEIGE: f("%s: szene zeige '%s' unbekannt" % (wo, x))
+                if szene != "figur": befehl(x, wo)
+                elif x not in ZEIGE: f("%s: szene zeige '%s' unbekannt" % (wo, x))
             if "winkel" in sz and sum(sz["winkel"]) >= 180: f("%s: Winkel bei A und B zusammen >= 180°" % wo)
         saetze(st.get("saetze"), wo)
         saetze(st.get("danach"), wo + " (danach)")
@@ -90,6 +102,9 @@ def pruefe(pfad, gl, fehler):
                 if k not in m: f("%s: Mitmach '%s' braucht '%s'" % (wo, typ, k))
             for c in m.get("ende", []): befehl(c, wo)
             for v in varianten(m.get("frage")): texte.append(v or "")
+            if typ == "punkt" and m.get("richtig") not in m.get("punkte", []): f("%s: 'richtig' ist kein Punkt aus 'punkte' (unbekannt)" % wo)
+            if typ == "ordne":
+                for o in varianten(m.get("schritte")): texte += o or []
             if typ == "wahl":
                 for o in varianten(m.get("optionen")):
                     if not isinstance(o, list) or not (0 <= m.get("richtig", -1) < len(o)):

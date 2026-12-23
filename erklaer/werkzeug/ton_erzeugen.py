@@ -38,7 +38,11 @@ def zahl(n):
     return str(n)
 
 
+NAMEN = {"SSS": "Es-Es-Es", "SWS": "Es-Weh-Es", "WSW": "Weh-Es-Weh", "x": "Iks", "y": "Ypsilon", "a": "A", "b": "B", "c": "C"}
+
+
 def sprechtext(t):
+    t = re.sub(r"\b(SSS|SWS|WSW|[abcxy])\b", lambda m: NAMEN[m.group()], t)  # Seiten und Achsen als Buchstaben sprechen
     t = re.sub(r"\b1 (?=[A-ZÄÖÜ])(?!Grad)", "ein ", t)
     t = re.sub(r"\d+", lambda m: zahl(int(m.group())), t).replace(" …", ",").replace(" (", ", ").replace(")", "")
     if t.endswith(","): t = t.rstrip(", ") + ":"  # offener Satz, z. B. „… ergeben zusammen …“
@@ -68,12 +72,20 @@ def lade(engine, modelle, threads):
                                           device_map="cpu", dtype=torch.bfloat16)
         ref = HIER / "werkzeug" / "stimmprobe"
         prompt = {}
-        def f(text, sid, wav):
+        def lade_probe(sid):
             if sid not in prompt:
                 prompt[sid] = m.create_voice_clone_prompt(ref_audio=str(ref / (sid + ".wav")), ref_text=(ref / (sid + ".txt")).read_text(encoding="utf-8").strip())
+            return prompt[sid]
+        def f(text, sid, wav):
             torch.manual_seed(SEED)
-            w, sr = m.generate_voice_clone(text=text, language="German", voice_clone_prompt=prompt[sid], max_new_tokens=300)
+            w, sr = m.generate_voice_clone(text=text, language="German", voice_clone_prompt=lade_probe(sid), max_new_tokens=300)
             sf.write(wav, w[0], sr)
+        def stapel(auftraege, sid):  # viele Sätze auf einmal: auf dem Prozessor etwa doppelt so schnell
+            torch.manual_seed(SEED)
+            w, sr = m.generate_voice_clone(text=[t for t, _ in auftraege], language=["German"] * len(auftraege),
+                                           voice_clone_prompt=lade_probe(sid) * len(auftraege), max_new_tokens=300)
+            for (_, wav), x in zip(auftraege, w): sf.write(wav, x, sr)
+        f.stapel = stapel
         return f
     import sherpa_onnx as so, soundfile as sf
     d = ordner("sherpa-onnx-supertonic-3-*")
@@ -88,12 +100,20 @@ def lade(engine, modelle, threads):
     return f
 
 
+def fertig(wav, tmp, mp3, stille, laut):
+    # zwei Schritte: zusammen in einer Kette bleibt ffmpeg 6.1 bei manchen Längen hängen
+    for ein, aus, f in ((wav, tmp + "/b.wav", stille), (tmp + "/b.wav", tmp + "/a.mp3", laut)):
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", ein, "-af", f, "-ac", "1", "-b:a", "48k", aus], check=True, timeout=60)
+    shutil.move(tmp + "/a.mp3", mp3)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("thema"); ap.add_argument("texte"); ap.add_argument("--modelle", required=True)
     ap.add_argument("--stimmen", default="sprecher"); ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--nur-liste", action="store_true", help="nur ton.js schreiben")
     ap.add_argument("--teil", default="0/1", help="z. B. 0/2 und 1/2 in zwei Fenstern gleichzeitig")
+    ap.add_argument("--stapel", type=int, default=12, help="so viele Sätze auf einmal (nur Stimme sprecher)")
     ap.add_argument("--seed", type=int, default=7)
     a = ap.parse_args()
     global SEED; SEED = a.seed; teil, von = map(int, a.teil.split("/"))
@@ -104,16 +124,22 @@ def main():
     STILLE, LAUT = STILLE.rstrip(","), "loudnorm=I=-18:TP=-2,aresample=24000,apad=pad_dur=0.1"
     for s in st if not a.nur_liste else []:
         name, engine, sid = STIMMEN[s]; sprich = lade(engine, a.modelle, a.threads); (ziel / s).mkdir(parents=True, exist_ok=True)
+        offen = []
         for t in texte[teil::von]:
             mp3 = ziel / s / (kennung(t) + ".mp3")
             if mp3.exists(): continue
+            schon = next(HIER.glob("ton/*/%s/%s.mp3" % (s, mp3.name)), None)  # derselbe Satz in einem anderen Thema
+            if schon: shutil.copy(schon, mp3); continue
+            offen.append((t, mp3))
+        offen.sort(key=lambda x: len(x[0]))  # ähnlich lange Sätze zusammen
+        n = a.stapel if hasattr(sprich, "stapel") else 1
+        for i in range(0, len(offen), n):
             with tempfile.TemporaryDirectory() as tmp:
-                wav = tmp + "/a.wav"; sprich(sprechtext(t), sid, wav)
-                # zwei Schritte: zusammen in einer Kette bleibt ffmpeg 6.1 bei manchen Längen hängen
-                for ein, aus, f in ((wav, tmp + "/b.wav", STILLE), (tmp + "/b.wav", tmp + "/a.mp3", LAUT)):
-                    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", ein, "-af", f, "-ac", "1", "-b:a", "48k", aus], check=True, timeout=60)
-                shutil.move(tmp + "/a.mp3", mp3)
-            print(s, t[:50], flush=True)
+                gruppe = [(t, mp3, "%s/%d.wav" % (tmp, j)) for j, (t, mp3) in enumerate(offen[i:i + n])]
+                if n > 1: sprich.stapel([(sprechtext(t), w) for t, _, w in gruppe], sid)
+                else: sprich(sprechtext(gruppe[0][0]), sid, gruppe[0][2])
+                for t, mp3, wav in gruppe: fertig(wav, tmp, mp3, STILLE, LAUT)
+            print(s, i + len(gruppe), "von", len(offen), flush=True)
         print(s, "fertig", flush=True)
     da = {t: kennung(t) for t in texte if all((ziel / s / (kennung(t) + ".mp3")).exists() for s in st)}
     ton = {"pfad": "ton/%s/" % a.thema, "stimmen": [{"id": s, "name": STIMMEN[s][0]} for s in st], "saetze": da}
