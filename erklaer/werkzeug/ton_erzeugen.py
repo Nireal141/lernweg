@@ -103,6 +103,11 @@ def lade(engine, modelle, threads):
     return f
 
 
+# Stille am Rand weg, Lautstärke angleichen, kleine Mono-MP3
+STILLE = ("silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.08,areverse," * 2).rstrip(",")
+LAUTHEIT = "loudnorm=I=-18:TP=-2,aresample=24000,apad=pad_dur=0.1"
+
+
 def fertig(wav, tmp, mp3, stille, laut):
     # zwei Schritte: zusammen in einer Kette bleibt ffmpeg 6.1 bei manchen Längen hängen
     for ein, aus, f in ((wav, tmp + "/b.wav", stille), (tmp + "/b.wav", tmp + "/a.mp3", laut)):
@@ -122,16 +127,13 @@ def main():
     global SEED; SEED = a.seed; teil, von = map(int, a.teil.split("/"))
     texte = json.load(open(a.texte, encoding="utf-8")); st = a.stimmen.split(",")
     ziel = HIER / "ton" / a.thema
-    # Stille am Rand weg, Lautstärke angleichen, kleine Mono-MP3
-    STILLE = "silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.08,areverse," * 2
-    STILLE, LAUT = STILLE.rstrip(","), "loudnorm=I=-18:TP=-2,aresample=24000,apad=pad_dur=0.1"
     for s in st if not a.nur_liste else []:
         name, engine, sid = STIMMEN[s]; sprich = lade(engine, a.modelle, a.threads); (ziel / s).mkdir(parents=True, exist_ok=True)
         offen = []
         for t in texte[teil::von]:
             mp3 = ziel / s / (kennung(t) + ".mp3")
             if mp3.exists(): continue
-            schon = next(HIER.glob("ton/*/%s/%s.mp3" % (s, mp3.name)), None)  # derselbe Satz in einem anderen Thema
+            schon = next(HIER.glob("ton/*/%s/%s" % (s, mp3.name)), None)  # derselbe Satz in einem anderen Thema
             if schon: shutil.copy(schon, mp3); continue
             offen.append((t, mp3))
         offen.sort(key=lambda x: len(x[0]))  # ähnlich lange Sätze zusammen
@@ -141,7 +143,7 @@ def main():
                 gruppe = [(t, mp3, "%s/%d.wav" % (tmp, j)) for j, (t, mp3) in enumerate(offen[i:i + n])]
                 if n > 1: sprich.stapel([(sprechtext(t), w) for t, _, w in gruppe], sid)
                 else: sprich(sprechtext(gruppe[0][0]), sid, gruppe[0][2])
-                for t, mp3, wav in gruppe: fertig(wav, tmp, mp3, STILLE, LAUT)
+                for t, mp3, wav in gruppe: fertig(wav, tmp, mp3, STILLE, LAUTHEIT)
             print(s, i + len(gruppe), "von", len(offen), flush=True)
         print(s, "fertig", flush=True)
     da = {t: kennung(t) for t in texte if all((ziel / s / (kennung(t) + ".mp3")).exists() for s in st)}
