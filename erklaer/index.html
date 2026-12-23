@@ -220,7 +220,7 @@ const forNiv=s=>!s.nur||s.nur.includes(NIV);
 
 /* ---------- Sprache / Wortspeicher ---------- */
 const DEN={2:['halb','halbe'],3:['Drittel','Drittel'],4:['Viertel','Viertel'],5:['Fünftel','Fünftel'],10:['Zehntel','Zehntel'],100:['Hundertstel','Hundertstel']};
-function say(s){return String(s).replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g,'$1').replace(/\{(\d+)\|(\d+)\}/g,(m,a,b)=>{const d=DEN[b];return d?(a==1?'ein ':a+' ')+(a==1?d[0]:d[1])+' ':a+' durch '+b+' '}).replace(/(\d)\s?%/g,'$1 Prozent').replace(/−/g,' minus ').replace(/·/g,' mal ').replace(/ : /g,' geteilt durch ').replace(/ \+ /g,' plus ').replace(/ = /g,' gleich ').replace(/°/g,' Grad').replace(/cm²/g,' Quadratzentimeter').replace(/m²/g,' Quadratmeter').replace(/(\d) mm\b/g,'$1 Millimeter').replace(/cm/g,' Zentimeter').replace(/(\d) m\b/g,'$1 Meter').replace(/∟/g,' rechter Winkel ').replace(/\?/g,'?').replace(/α/g,' Alpha ').replace(/β/g,' Beta ').replace(/γ/g,' Gamma ').replace(/δ/g,' Delta ').replace(/(\d),(\d)/g,'$1 Komma $2').replace(/€/g,' Euro').replace(/[■●◐*„“]/g,'').replace(/\bAB\b/g,'A B').replace(/\b1\. (?=[A-ZÄÖÜ])/g,'Erstens: ').replace(/\b2\. (?=[A-ZÄÖÜ\d])/g,'Zweitens: ').replace(/^3\. (?=[A-ZÄÖÜ])/,'Drittens: ').replace(/^4\. (?=[A-ZÄÖÜ])/,'Viertens: ').replace(/\s+/g,' ').replace(/ ([.,:!?])/g,'$1').trim()}
+function say(s){return String(s).replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g,'$1').replace(/\{(\d+)\|(\d+)\}/g,(m,a,b)=>{const d=DEN[b];return d?(a==1?'ein ':a+' ')+(a==1?d[0]:d[1])+' ':a+' durch '+b+' '}).replace(/(\d)\s?%/g,'$1 Prozent').replace(/−/g,' minus ').replace(/·/g,' mal ').replace(/ : /g,' geteilt durch ').replace(/ \+ /g,' plus ').replace(/ = /g,' gleich ').replace(/°/g,' Grad').replace(/cm²/g,' Quadratzentimeter').replace(/m²/g,' Quadratmeter').replace(/\b0,(\d\d) ?€/g,'$1 Cent').replace(/(\d),(\d\d) ?€/g,'$1 Euro $2').replace(/\bkg\b/g,'Kilogramm').replace(/(\d) mm\b/g,'$1 Millimeter').replace(/cm/g,' Zentimeter').replace(/(\d) m\b/g,'$1 Meter').replace(/∟/g,' rechter Winkel ').replace(/\?/g,'?').replace(/α/g,' Alpha ').replace(/β/g,' Beta ').replace(/γ/g,' Gamma ').replace(/δ/g,' Delta ').replace(/(\d),(\d)/g,'$1 Komma $2').replace(/€/g,' Euro').replace(/[■●◐*„“]/g,'').replace(/\bAB\b/g,'A B').replace(/(^|[.:] )1\. (?=[A-ZÄÖÜ])/g,'$1Erstens: ').replace(/(^|[.:] )2\. (?=[A-ZÄÖÜ\d])/g,'$1Zweitens: ').replace(/^3\. (?=[A-ZÄÖÜ])/,'Drittens: ').replace(/^4\. (?=[A-ZÄÖÜ])/,'Viertens: ').replace(/\s+/g,' ').replace(/ ([.,:!?])/g,'$1').trim()}
 const GL=()=>window.GL||[];
 function glFind(w){const n=w.toLowerCase();return GL().find(g=>g.w.toLowerCase()===n)||GL().find(g=>g.w.toLowerCase().split(' / ')[0]===n)}
 function fmt(s){ // [[Wort]] oder [[angezeigt|Glossarwort]] → antippbares Wort (+ Übersetzung), *fett*
@@ -618,7 +618,7 @@ SZENEN.zuordnung={
    case 'zeile-weg':tu(0,()=>{s.zeile=null});break;
    case 'satz':{const v={l:a[0],r:a.slice(1).join(',')};tu(450,t=>{if(!s.saetze.includes(v))s.saetze.push(v);v.t=t});break}
    case 'satzwert':tu(300,()=>{const z=s.saetze[+a[0]-1];if(z)z.r=a.slice(1).join(',')});break;
-   case 'satzpfeil':{const v={i:+a[0]-1,l:a[1],r:a[2]||a[1]};tu(600,t=>{if(!s.spf.includes(v))s.spf.push(v);v.t=t});break}
+   case 'satzpfeil':{const v={i:+a[0]-1,l:a[1],r:a[2]||a[1]};tu(0,()=>{s.spf=s.spf.filter(p=>p.i!==v.i)});tu(600,t=>{if(!s.spf.includes(v))s.spf.push(v);v.t=t});break}
    case 'saetze-weg':tu(0,()=>{s.saetze=[];s.spf=[]});break;
    case 'graph':tu(400,t=>{s.gr=arg==='weg'?1-t:t});break;
    case 'punkte':for(const i of alle())tu(300,t=>{s.pt[i]=t});break;
@@ -660,7 +660,7 @@ function zuoMalen(s){
   y=t0+s.saetze.length*z-z+44}
  if(s.gr>0){s.y0=y;const A=s.ax,P=s.gp;h+=`<g opacity="${s.gr}">`;
   for(let x=0;x<=A.x+1e-9;x+=A.dx){const p=P(x,0),q=P(x,A.y);h+=`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="var(--line)" stroke-width="1.2"/>`+(x?txt(p[0],p[1]+14,zahlText(x),'font-size="13"'):'')}
-  for(let v=0;v<=A.y+1e-9;v+=A.dy){const p=P(0,v),q=P(A.x,v);h+=`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="var(--line)" stroke-width="1.2"/><text x="${f1(p[0]-7)}" y="${f1(p[1]+1)}" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="700">${zahlText(v)}</text>`}
+  for(let v=0;v<=A.y+1e-9;v+=A.dy){const p=P(0,v),q=P(A.x,v);h+=`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="var(--line)" stroke-width="1.2"/>${Math.round(v/A.dy)%(A.y/A.dy>9?2:1)?'':`<text x="${f1(p[0]-7)}" y="${f1(p[1]+1)}" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="700">${zahlText(v)}</text>`}`}
   const o=P(0,0),xe=P(A.x,0),ye=P(0,A.y);h+=linie(o,[xe[0]+14,xe[1]],'stroke-width="2.2"')+linie(o,[ye[0],ye[1]-10],'stroke-width="2.2"')+pfeilKopf(xe[0]+20,xe[1],0,'var(--stroke)')+pfeilKopf(ye[0],ye[1]-16,-90,'var(--stroke)');
   h+=`<text x="394" y="${f1(o[1]+29)}" text-anchor="end" font-size="14" font-weight="700">${esc(A.xt)}</text><text x="${f1(ye[0]+10)}" y="${f1(ye[1]-8)}" font-size="14" font-weight="700">${esc(A.yt)}</text>`;
   for(const l of s.li){let d='',e=null;const X0=l.k?l.k/A.y:0;for(let i=0;i<=60;i++){const x=misch(X0,A.x,i/60);if(i/60>l.t+1e-9)break;const v=l.k?l.k/x:l.m*x+l.b;if(v>A.y+1e-6)break;e=P(x,v);d+=(d?' L':'M')+f1(e[0])+','+f1(e[1])}
@@ -708,6 +708,7 @@ function sceneFor(k){ // Szene für Schritt k aufbauen: letzte volle Szene + all
  sceneInit(STEPS[j].szene||{});
  for(let i=j;i<k;i++){for(const sn of sentences(STEPS[i]))for(const c of (sn.do||[]))cmd(c,true);
   for(const c of (lv(STEPS[i].mitmach)&&lv(STEPS[i].mitmach).ende||[]))cmd(c,true);
+  if(lv(STEPS[i].mitmach)&&lv(STEPS[i].mitmach).typ==='zahl')cmd('frage:',true); // gelöst: Zahl statt Fragezeichen
   for(const c of (lv(STEPS[i].danach)||[]).flatMap(x=>x.do||[]))cmd(c,true)}
  const st=STEPS[k];if(st.szene&&j===k){/*neu*/}
  if(SC.st.pts)SC.ccw0=poly();

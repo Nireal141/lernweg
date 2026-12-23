@@ -43,6 +43,9 @@ NAMEN = {"SSS": "Es-Es-Es", "SWS": "Es-Weh-Es", "WSW": "Weh-Es-Weh", "x": "Iks",
 
 def sprechtext(t):
     t = re.sub(r"\b(SSS|SWS|WSW|[abcxy])\b", lambda m: NAMEN[m.group()], t)  # Seiten und Achsen als Buchstaben sprechen
+    t = re.sub(r"\b(nach|in|von) 1 (?=(Stunde|Person)\b)", r"\1 einer ", t)
+    t = re.sub(r"\b1 (?=(Brezel|Person|Flasche|Stunde|Sache|Mine)\b)", "eine ", t)
+    t = re.sub(r"\b(auf|für) 1 (?=(Muffin|Hasen|Becher|Ball)\b)", r"\1 einen ", t)
     t = re.sub(r"\b1 (?=[A-ZÄÖÜ])(?!Grad)", "ein ", t)
     t = re.sub(r"\d+", lambda m: zahl(int(m.group())), t).replace(" …", ",").replace(" (", ", ").replace(")", "")
     if t.endswith(","): t = t.rstrip(", ") + ":"  # offener Satz, z. B. „… ergeben zusammen …“

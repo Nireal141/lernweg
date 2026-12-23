@@ -164,7 +164,7 @@ window.ERK = {
         "B": ["Die Schuhe bezahlst du nur einmal. Darum klappt das Verdoppeln nicht."],
         "S": [
           "Die Schuhe bezahlst du nur einmal. Darum klappt das Verdoppeln nicht.",
-          {"t": "Auch der Quotient ist nicht gleich: 5, dann 3,50, dann 3 und dann 2,50.", "do": ["pfeil-weg", "quotient"]}
+          {"t": "Auch der Quotient ist nicht gleich: 5 €, dann 3,50 €, dann 3 € und dann 2,50 €.", "do": ["pfeil-weg", "quotient"]}
         ]
       }
     },

@@ -15,17 +15,26 @@ mit Rückmeldung und Hilfen. Niveaus: ■ Lernen, ● Einfach, ●● Mittel, �
 | `daten/<thema>.js` | Inhalt eines Themas (Texte je Niveau, Bild-Befehle, Mitmach-Aufgaben) |
 | `daten/liste.js` | Themenliste (wird von `werkzeug/pruefen.py` erzeugt) |
 | `werkzeug/pruefen.py` | prüft alle Themen und baut die Liste neu |
-| `werkzeug/vorschau.py` | baut eine private Vorschau eines Themas (zwei Dateien) |
+| `werkzeug/vorschau.py` | baut eine private Vorschau, für ein Thema oder mehrere |
 | `../daten/glossar.js` | Wortspeicher des LernWeg (Bild, Erklärung, Übersetzung en/ru/tr/ar) |
 
 ## Neues Thema ohne Claude
-1. `daten/winkelsumme.js` kopieren, umbenennen (z. B. `daten/nebenwinkel.js`), `id` anpassen.
+1. Ein ähnliches Thema aus `daten/` kopieren, z. B. `daten/winkelsumme.js`, umbenennen (z. B. `daten/nebenwinkel.js`), `id` anpassen.
 2. Texte im Editor ändern. Das Format steht oben in der Datei.
 3. `python3 werkzeug/pruefen.py` ausführen (zeigt Fehler, baut die Themenliste).
 4. Im Browser öffnen: `index.html?t=nebenwinkel`.
 
-Die Bild-Szene kann bisher Dreiecke und Vierecke (Winkel, Abreißen, Parallele, Diagonale, Ziehen).
-Für andere Themen (z. B. Prozentstreifen, Zahlenstrahl, Graphen) kommt je eine neue Szene in `index.html` dazu.
+### Bild-Szenen
+| Szene (`"typ"`) | Kann | Befehle erklärt in |
+|---|---|---|
+| `figur` | Dreiecke und Vierecke: Winkel, Abreißen, Parallele, Diagonale, Ziehen | `daten/winkelsumme.js` |
+| `konstruktion` | Lineal, Zirkel, Geodreieck, Planfigur, alles in cm | `daten/dreieck-sss.js` |
+| `zuordnung` | Dinge mit Preis, gerecht verteilen, Wertetabelle mit Pfeilen, Dreisatz-Treppe, Graph | `daten/proportional.js` |
+
+Mitmach-Aufgaben: `wahl`, `zahl`, `ordne` (Schritte sortieren) gehen überall; `ziehe`, `tippe` nur bei `figur`; `zirkel`, `winkel` nur bei
+`konstruktion`; `setze` (Punkt im Graphen) nur bei `zuordnung`; `punkt` bei `konstruktion` und `zuordnung`.
+Für andere Themen (z. B. Prozentstreifen, Zahlenstrahl) kommt je eine neue Szene in `index.html` dazu (`SZENEN.<typ>`) und ihre Befehle in `werkzeug/pruefen.py`.
+Mit `"weiter": {"id": …, "text": …}` verweist ein Thema am Ende auf das nächste.
 
 ## Stimme
 Die Sätze sind vorab mit einer freien KI-Stimme erzeugt (kostenlos, einmalig, ohne Dienst oder Plugin) und liegen als MP3 unter
@@ -45,4 +54,14 @@ Niveau) bleiben im Browser des Geräts. Vorgelesen wird aus fertigen
 Tondateien im selben Ordner; dabei geht nichts an andere Dienste. Nur wenn eine Tondatei fehlt, liest die Stimme des Geräts.
 Manche Gerätestimmen (Edge, Chrome) erzeugen den Ton auf Servern von Microsoft oder Google; übertragen wird dann nur der Lehrtext.
 
-Kompetenzen: Winkelsumme = M78-GE-01.2, M78-GE-08.1. Üben danach: Lernzeit-Paket D2.
+## Themen
+| Thema | Kompetenzen | Üben danach |
+|---|---|---|
+| Winkelsumme | M78-GE-01.2, M78-GE-08.1 | D2 |
+| Dreieck aus drei Seiten (SSS) | M78-GE-05.1, M78-GE-09.1 | D3 |
+| Dreieck mit Winkeln (SWS, WSW) | M78-GE-05.1 | D3 |
+| Proportionale Zuordnungen | M78-FU-01.1, M78-FU-04.1 | F1 |
+| Dreisatz | M78-FU-06.1 | F4 |
+| Antiproportionale Zuordnungen | M78-FU-01.1, M78-FU-06.2 | F5 |
+
+Die Startseite zeigt die Erklärung beim passenden Lernzeit-Paket (`const ERK=` in `werkzeug/start-vorlage.html`, danach `python3 werkzeug/bau_start.py`).
