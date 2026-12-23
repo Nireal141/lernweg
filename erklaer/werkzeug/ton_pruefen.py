@@ -9,7 +9,7 @@ Startwerten neu aufgenommen, die beste Fassung bleibt. Was danach noch auffällt
 verhört sich bei Buchstaben und einzelnen Wörtern oft, obwohl der Ton gut ist.
 Braucht: pip install faster-whisper, Modell z. B. https://huggingface.co/Systran/faster-whisper-small
 """
-import argparse, difflib, json, pathlib, re, shutil, tempfile
+import argparse, difflib, json, pathlib, re, shutil, subprocess, tempfile
 import ton_erzeugen as te
 
 LAUT = {"es-es-es": "sss", "es-weh-es": "sws", "weh-es-weh": "wsw"}
@@ -27,11 +27,14 @@ def main():
     ap.add_argument("--stimme", default="sprecher"); ap.add_argument("--grenze", type=float, default=.86)
     ap.add_argument("--seeds", default="8,9,10,11"); ap.add_argument("--threads", type=int, default=2)
     a = ap.parse_args()
+    import numpy as np
     from faster_whisper import WhisperModel
     w = WhisperModel(a.whisper, device="cpu", compute_type="int8", cpu_threads=a.threads)
 
     def hoere(datei, soll):
-        s, info = w.transcribe(str(datei), language="de", beam_size=3, condition_on_previous_text=False)
+        roh = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(datei), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        s, info = w.transcribe(np.frombuffer(roh, np.float32), language="de", beam_size=3, condition_on_previous_text=False)
         t = " ".join(x.text for x in s).strip()
         g = difflib.SequenceMatcher(None, norm(soll), norm(t) if t else "").ratio()
         tempo = info.duration / max(8, len(te.sprechtext(soll)))  # Sekunden je Zeichen; Hänger und Verschlucktes fallen auf
