@@ -1,0 +1,48 @@
+# Erklärseiten (LernWeg) – interaktive „Videos“ zum Mitmachen
+
+Eine Vorlage für alle Themen. Die Kinder gehen Schritt für Schritt in ihrem Tempo durch ein Thema:
+Bild mit Animation, Text wird Satz für Satz hervorgehoben und vorgelesen, zwischendurch Mitmach-Aufgaben
+mit Rückmeldung und Hilfen. Niveaus: ■ Lernen, ● Einfach, ●● Mittel, ●●● Schwer.
+
+- Online (nach Freigabe): https://nireal141.github.io/lernweg/erklaer/  
+  Ein Thema direkt: `.../erklaer/index.html?t=winkelsumme`, festes Niveau: `&n=L` (L, B, S, E)
+- Offline: `index.html` im Ordner doppelklicken (geht ohne Internet; Vorlesen hängt von den Stimmen des Geräts ab).
+
+## Aufbau
+| Datei | Zweck |
+|---|---|
+| `index.html` | Vorlage/Player für alle Themen (nicht pro Thema kopieren) |
+| `daten/<thema>.js` | Inhalt eines Themas (Texte je Niveau, Bild-Befehle, Mitmach-Aufgaben) |
+| `daten/liste.js` | Themenliste (wird von `werkzeug/pruefen.py` erzeugt) |
+| `werkzeug/pruefen.py` | prüft alle Themen und baut die Liste neu |
+| `werkzeug/vorschau.py` | baut eine private Vorschau eines Themas (zwei Dateien) |
+| `../daten/glossar.js` | Wortspeicher des LernWeg (Bild, Erklärung, Übersetzung en/ru/tr/ar) |
+
+## Neues Thema ohne Claude
+1. `daten/winkelsumme.js` kopieren, umbenennen (z. B. `daten/nebenwinkel.js`), `id` anpassen.
+2. Texte im Editor ändern. Das Format steht oben in der Datei.
+3. `python3 werkzeug/pruefen.py` ausführen (zeigt Fehler, baut die Themenliste).
+4. Im Browser öffnen: `index.html?t=nebenwinkel`.
+
+Die Bild-Szene kann bisher Dreiecke und Vierecke (Winkel, Abreißen, Parallele, Diagonale, Ziehen).
+Für andere Themen (z. B. Prozentstreifen, Zahlenstrahl, Graphen) kommt je eine neue Szene in `index.html` dazu.
+
+## Stimme
+Die Sätze sind vorab mit einer freien KI-Stimme erzeugt (kostenlos, einmalig, ohne Dienst oder Plugin) und liegen als MP3 unter
+`ton/<thema>/sprecher/`. `ton/<thema>/ton.js` ordnet jedem Text seine Datei zu.
+- **Satz geändert?** Dann passt der Text nicht mehr zur Datei, und die Gerätestimme liest diesen Satz. Nichts geht kaputt.
+- **Neu vertonen** (Computer mit Python, Node und ffmpeg): `werkzeug/ton_texte.js`, dann `werkzeug/ton_erzeugen.py`. Anleitung oben in der Datei.
+- **Lizenzen:** Modell Qwen3-TTS-12Hz-1.7B-Base (Apache 2.0). Die Stimme ist nachgebildet nach Aufnahmen von Thorsten Müller
+  (thorsten-voice.de, CC0, `werkzeug/stimmprobe/`). Der Hinweis „Computerstimme (KI-erzeugt)“ auf der Startseite soll bleiben.
+
+## Design
+Farben und Grundformen stehen zwischen `DESIGN-ANFANG` und `DESIGN-ENDE` in `index.html`. Sie kommen aus der gemeinsamen Datei
+`design/lernweg-design.css` im Projektordner; `werkzeug/pruefen.py` übernimmt Änderungen von dort, wenn die Datei da ist.
+
+## Datenschutz
+Es werden keine Eingaben der Kinder gespeichert oder gesendet. Nur Einstellungen (Stimme an/aus, Tempo, Sprache,
+Niveau) bleiben im Browser des Geräts. Vorgelesen wird aus fertigen
+Tondateien im selben Ordner; dabei geht nichts an andere Dienste. Nur wenn eine Tondatei fehlt, liest die Stimme des Geräts.
+Manche Gerätestimmen (Edge, Chrome) erzeugen den Ton auf Servern von Microsoft oder Google; übertragen wird dann nur der Lehrtext.
+
+Kompetenzen: Winkelsumme = M78-GE-01.2, M78-GE-08.1. Üben danach: Lernzeit-Paket D2.
