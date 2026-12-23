@@ -467,6 +467,9 @@ function tapPiece(i){const s=SC.st;if(s.pieces[i]==='linie')return;cmd('lege:'+i
 
 /* ---------- Ablauf ---------- */
 let ERK,STEPS=[],CUR=0,RUN=0,PAUSED=false,SOLVED={};
+// aus dem Projektordner geöffnet: dort liegt der LernWeg nicht daneben, also zur Online-Seite
+function ZU(l){return location.protocol==='file:'?l.replace(/^\.\.\//,'https://nireal141.github.io/lernweg/'):l}
+$('heim').href=ZU($('heim').getAttribute('href'));
 function init(){
  ERK=window.ERK;document.title='LernWeg · '+ERK.titel;$('h1').textContent=ERK.titel;$('h2').textContent=(ERK.fach||'')+' · Schritt für Schritt, in deinem Tempo';
  const n=P.get('n');if(n&&CHAIN[n]){NIV=n;$('niv').classList.add('hide')}else NIV=store.get('erk-niv','B');
@@ -612,7 +615,7 @@ function finish(){
  vStop();RUN++;
  $('stage').classList.add('hide');$('textcard').classList.add('hide');$('bar').classList.add('hide');$('end').classList.remove('hide');
  const m=lv(ERK.zusammenfassung)||[];$('sum').innerHTML=`<div class="merke">${m.map(x=>`<p>${fmt(x)}</p>`).join('')}</div>`;
- const u=ERK.ueben;if(u){$('ueben').href=u.link;$('ueben').classList.remove('hide');$('ueben').firstChild.textContent='✏️ '+(u.text||'Jetzt üben')}
+ const u=ERK.ueben;if(u){$('ueben').href=ZU(u.link);$('ueben').classList.remove('hide');$('ueben').firstChild.textContent='✏️ '+(u.text||'Jetzt üben')}
  if(pref.voice)vNow(['Geschafft!',...m]);
  window.scrollTo(0,0);
 }
