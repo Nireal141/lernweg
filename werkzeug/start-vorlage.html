@@ -189,7 +189,7 @@ if(UI.gross)document.documentElement.classList.add('gross');
 
 /* Freigabe: gleiches Format wie index.html */
 const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-function decodeFrei(code){let c=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.startsWith('LZ'))c=c.slice(2);if(c.length!==11)return null;let v=0n,s=0;for(let i=0;i<10;i++){const k=AL.indexOf(c[i]);if(k<0)return null;v=v*32n+BigInt(k);s+=k*(i+1)}if(AL[s%32]!==c[10])return null;const st={};ORDER.forEach((id,i)=>{st[id]=Number((v>>BigInt(2*i))&3n)});return st}
+function decodeFrei(code){let c=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.startsWith('LZ'))c=c.slice(2);const n=c.length-1;if(n<10||n%5)return null;let v=0n,s=0;for(let i=0;i<n;i++){const k=AL.indexOf(c[i]);if(k<0)return null;v=v*32n+BigInt(k);s+=k*(i+1)}if(AL[s%32]!==c[n])return null;const st={};ORDER.forEach((id,i)=>{st[id]=Number((v>>BigInt(2*i))&3n)});return st}
 let FR=null;
 function setFrei(code){const st=decodeFrei(code);if(!st)return false;FR=st;store.set('lz7-frei',{code:code.toUpperCase(),t:Date.now()});return true}
 {const q=new URLSearchParams(location.search),f=q.get('f');if(f&&setFrei(f)){q.delete('f');try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}catch(e){}}else{const s=store.get('lz7-frei',null);if(s&&s.code)FR=decodeFrei(s.code)}}
