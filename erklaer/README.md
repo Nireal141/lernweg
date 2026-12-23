@@ -15,6 +15,7 @@ mit Rückmeldung und Hilfen. Niveaus: ■ Lernen, ● Einfach, ●● Mittel, �
 | `daten/<thema>.js` | Inhalt eines Themas (Texte je Niveau, Bild-Befehle, Mitmach-Aufgaben) |
 | `daten/liste.js` | Themenliste (wird von `werkzeug/pruefen.py` erzeugt) |
 | `werkzeug/pruefen.py` | prüft alle Themen und baut die Liste neu |
+| `werkzeug/vorschau.py` | baut eine private Vorschau eines Themas (zwei Dateien) |
 | `../daten/glossar.js` | Wortspeicher des LernWeg (Bild, Erklärung, Übersetzung en/ru/tr/ar) |
 
 ## Neues Thema ohne Claude

@@ -100,8 +100,8 @@ def main():
     texte = json.load(open(a.texte, encoding="utf-8")); st = a.stimmen.split(",")
     ziel = HIER / "ton" / a.thema
     # Stille am Rand weg, Lautstärke angleichen, kleine Mono-MP3
-    FILTER = ("silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.08,"
-              "areverse,loudnorm=I=-18:TP=-2,aresample=24000,apad=pad_dur=0.1")
+    STILLE = "silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.08,areverse," * 2
+    STILLE, LAUT = STILLE.rstrip(","), "loudnorm=I=-18:TP=-2,aresample=24000,apad=pad_dur=0.1"
     for s in st if not a.nur_liste else []:
         name, engine, sid = STIMMEN[s]; sprich = lade(engine, a.modelle, a.threads); (ziel / s).mkdir(parents=True, exist_ok=True)
         for t in texte[teil::von]:
@@ -109,7 +109,9 @@ def main():
             if mp3.exists(): continue
             with tempfile.TemporaryDirectory() as tmp:
                 wav = tmp + "/a.wav"; sprich(sprechtext(t), sid, wav)
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", FILTER, "-ac", "1", "-b:a", "48k", tmp + "/a.mp3"], check=True)
+                # zwei Schritte: zusammen in einer Kette bleibt ffmpeg 6.1 bei manchen Längen hängen
+                for ein, aus, f in ((wav, tmp + "/b.wav", STILLE), (tmp + "/b.wav", tmp + "/a.mp3", LAUT)):
+                    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", ein, "-af", f, "-ac", "1", "-b:a", "48k", aus], check=True, timeout=60)
                 shutil.move(tmp + "/a.mp3", mp3)
             print(s, t[:50], flush=True)
         print(s, "fertig", flush=True)
