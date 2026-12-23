@@ -86,7 +86,8 @@ def lade(engine, modelle, threads):
         def stapel(auftraege, sid):  # viele Sätze auf einmal: auf dem Prozessor etwa doppelt so schnell
             torch.manual_seed(SEED)
             w, sr = m.generate_voice_clone(text=[t for t, _ in auftraege], language=["German"] * len(auftraege),
-                                           voice_clone_prompt=lade_probe(sid) * len(auftraege), max_new_tokens=300)
+                                           voice_clone_prompt=lade_probe(sid) * len(auftraege),
+                                           max_new_tokens=min(400, 30 + 2 * max(len(t) for t, _ in auftraege)))  # Hänger früh abbrechen
             for (_, wav), x in zip(auftraege, w): sf.write(wav, x, sr)
         f.stapel = stapel
         return f
