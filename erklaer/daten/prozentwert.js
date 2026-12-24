@@ -126,7 +126,7 @@ window.ERK = {
         "100 % ist alles.",
         {"t": "50 % ist die Hälfte.", "do": ["faerbe:50"]},
         {"t": "25 % ist ein Viertel.", "do": ["faerbe:25"]},
-        {"t": "10 % ist ein Feld von 10.", "do": ["prozent-weg", "felder:10", "prozent:10", "faerbe:10"]}
+        {"t": "10 % ist eins von 10 gleich großen Feldern.", "do": ["prozent-weg", "felder:10", "prozent:10", "faerbe:10"]}
       ]
     },
     {
@@ -134,22 +134,21 @@ window.ERK = {
       "szene": {"typ": "streifen", "ganz": "80 €"},
       "saetze": [
         {
-          "t": "Jetzt du: Ein Skateboard kostet 80 €. Es wird 10 % billiger.",
-          "do": ["bild:🛹,80 €", "streifen", "felder:10", "faerbe:10", "prozent:10", "frage:10", "wert:10,8 €"]
+          "t": "Jetzt du: Eine Klasse hat 80 € gesammelt. 10 % davon bekommt das Tierheim.",
+          "do": ["bild:🐶,80 €", "streifen", "felder:10", "faerbe:10", "prozent:10", "frage:10", "wert:10,8 €"]
         }
       ],
       "mitmach": {
         "typ": "zahl",
-        "frage": "Wie viel Euro sparst du?",
+        "frage": "Wie viel Euro bekommt das Tierheim?",
         "loesung": 8,
         "einheit": "€",
         "hilfen": ["Teile 80 € in 10 gleich große Teile."],
         "typisch": [
           {"wert": 10, "text": "10 ist die Prozentzahl. Teile 80 € durch 10."},
-          {"wert": 70, "text": "Du hast 80 minus 10 gerechnet. 10 % sind nicht 10 €."},
-          {"wert": 72, "text": "72 € bezahlst du noch. Gefragt ist, was du sparst."}
+          {"wert": 70, "text": "Du hast 80 minus 10 gerechnet. 10 % sind nicht 10 €."}
         ],
-        "weg": "80 : 10 = 8. Du sparst 8 €.",
+        "weg": "80 : 10 = 8. Das Tierheim bekommt 8 €.",
         "gut": "10 % von 80 € sind 8 €."
       }
     },
@@ -213,7 +212,12 @@ window.ERK = {
     },
     {
       "nur": ["B", "S", "E"],
-      "saetze": [{"t": "Jetzt brauchen wir 12 %. Das ist 12-mal so viel wie 1 %.", "do": ["satz:12 %,?", "satzpfeil:2,· 12", "frage:12", "wert:12,60 Tiere"]}],
+      "saetze": [
+        {
+          "t": "Jetzt brauchen wir 12 %. Das ist 12-mal so viel wie 1 %. So ein Rechenweg heißt [[Dreisatz]].",
+          "do": ["satz:12 %,?", "satzpfeil:2,· 12", "frage:12", "wert:12,60 Tiere"]
+        }
+      ],
       "mitmach": {
         "typ": "zahl",
         "frage": "Wie viele Vögel leben im Zoo?",
@@ -233,7 +237,7 @@ window.ERK = {
     {
       "nur": ["S", "E"],
       "saetze": [
-        {"t": "Das geht auch in einer Zeile: Grundwert mal Prozentsatz.", "do": ["saetze-weg", "tafel:500 · {12|100} = 60"]},
+        {"t": "Das geht auch in einer Zeile. 12 % sind 12 Hundertstel.", "do": ["saetze-weg", "tafel:500 · {12|100} = 60"]},
         {"t": "12 % ist dasselbe wie 0,12. Im Taschenrechner tippst du 500 · 0,12.", "do": ["tafel:500 · 0,12 = 60"]},
         {"t": "Als Formel schreiben wir das so.", "do": ["tafel-leer", "tafel:W = G · {p|100}"]}
       ]
@@ -247,8 +251,8 @@ window.ERK = {
         "zeige": ["satz:100 %,500 Tiere", "satz:1 %,5 Tiere", "satz:12 %,60 Tiere", "satzpfeil:1,: 100", "satzpfeil:2,· 12"]
       },
       "saetze": {
-        "B": ["Rechne zuerst aus, wie viel 1 % ist: Teile durch 100.", "Dann rechnest du mal den Prozentsatz."],
-        "S": ["Prozentwert gesucht? Teile den Grundwert durch 100 und rechne mal den Prozentsatz.", "In einer Zeile: 12 % von 500 sind 500 · 0,12 = 60."]
+        "B": ["Rechne zuerst aus, wie viel 1 % ist: Teile durch 100.", "Dann rechnest du mal die Prozentzahl."],
+        "S": ["Prozentwert gesucht? Teile den Grundwert durch 100. Rechne dann mal die Prozentzahl.", "In einer Zeile: 12 % von 500 sind 500 · 0,12 = 60."]
       }
     },
     {
@@ -334,7 +338,7 @@ window.ERK = {
           {"wert": 230, "text": "Du hast 80 plus 150 gerechnet. 150 % sind nicht 150 Kinder."}
         ],
         "weg": "80 · 1,5 = 120. Es sind 120 Kinder.",
-        "gut": "80 · 1,5 = 120. Mehr als 100 % heißt: mehr als vorher."
+        "gut": "80 · 1,5 = 120. Mehr als 100 % heißt: mehr als der Grundwert."
       }
     },
     {
@@ -355,11 +359,16 @@ window.ERK = {
   ],
   "zusammenfassung": {
     "L": ["50 % ist die Hälfte.", "25 % ist ein Viertel.", "Bei 10 % teilst du durch 10."],
-    "B": ["Der Grundwert ist das Ganze. Das sind 100 %.", "Der Prozentwert ist der Teil.", "Rechne zuerst auf 1 %, dann mal den Prozentsatz."],
+    "B": ["Der Grundwert ist das Ganze. Das sind 100 %.", "Der Prozentwert ist der Teil.", "Rechne zuerst auf 1 %, dann mal die Prozentzahl."],
     "S": [
       "Der Grundwert ist das Ganze, der Prozentwert ist der Teil.",
-      "Rechne zuerst auf 1 %, dann mal den Prozentsatz.",
+      "Rechne zuerst auf 1 %, dann mal die Prozentzahl.",
       "In einer Zeile: 12 % von 500 sind 500 · 0,12."
+    ],
+    "E": [
+      "Der Grundwert ist das Ganze, der Prozentwert ist der Teil.",
+      "In einer Zeile: 12 % von 500 sind 500 · 0,12.",
+      "Mehr als 100 % heißt: mehr als der Grundwert."
     ]
   }
 };

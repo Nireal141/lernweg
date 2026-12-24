@@ -33,7 +33,7 @@ window.ERK = {
         "einheit": "%",
         "hilfen": ["Ein Feld sind 10 %. Zähle: 10, 20, 30, 40."],
         "typisch": [
-          {"wert": 4, "text": "4 ist die Zahl der Ballons. Jedes Feld sind 10 %."},
+          {"wert": 4, "text": "4 ist die Zahl der geplatzten Ballons. Jedes Feld sind 10 %."},
           {"wert": 60, "text": "60 % sind noch ganz. Zähle die gefärbten Felder."}
         ],
         "weg": "4 Felder mit je 10 % sind 40 %.",
@@ -45,7 +45,7 @@ window.ERK = {
       "nur": ["L"],
       "szene": {"typ": "streifen"},
       "saetze": [
-        {"t": "Jetzt kennst du die Hälfte: 50 % sind 7 €.", "do": ["streifen", "felder:2", "faerbe:50", "prozent:50", "wert:50,7 €"]},
+        {"t": "Von einem Preis kennst du nur die Hälfte: 50 % sind 7 €.", "do": ["streifen", "felder:2", "faerbe:50", "prozent:50", "wert:50,7 €"]},
         {"t": "Wie viel ist das Ganze?", "do": ["frage:100", "wert:100,14 €"]}
       ],
       "mitmach": {
@@ -67,7 +67,10 @@ window.ERK = {
       "nur": ["L"],
       "szene": {"typ": "streifen"},
       "saetze": [
-        {"t": "Jetzt kennst du ein Viertel: 25 % sind 5 €.", "do": ["streifen", "felder:4", "faerbe:25", "prozent:25", "wert:25,5 €"]},
+        {
+          "t": "Von einem anderen Preis kennst du nur ein Viertel: 25 % sind 5 €.",
+          "do": ["streifen", "felder:4", "faerbe:25", "prozent:25", "wert:25,5 €"]
+        },
         {"t": "Das Ganze hat 4 solche Felder.", "do": ["frage:100", "wert:100,20 €"]}
       ],
       "mitmach": {
@@ -115,7 +118,8 @@ window.ERK = {
       "szene": {"typ": "streifen", "ganz": "20 Kinder"},
       "saetze": [
         {"t": "In der Theater-AG sind 20 Kinder.", "do": ["bild:🎭", "streifen"]},
-        {"t": "7 davon sind neu.", "do": ["felder:20", "faerbe:35", "wert:35,7 Kinder", "frage-oben:35"]}
+        {"t": "7 davon sind neu.", "do": ["felder:20", "faerbe:35", "wert:35,7 Kinder"]},
+        {"t": "Wie viel Prozent sind das?", "do": ["frage-oben:35"]}
       ],
       "mitmach": {
         "typ": "wahl",
@@ -123,7 +127,7 @@ window.ERK = {
         "optionen": ["der Grundwert", "der Prozentwert", "der Prozentsatz"],
         "richtig": 2,
         "falsch": ["Der Grundwert ist das Ganze. Das sind die 20 Kinder.", "Der Prozentwert ist der Teil. Das sind die 7 Kinder.", ""],
-        "hilfen": ["Schau auf das Fragezeichen. Steht es bei den Kindern oder bei den Prozenten?"],
+        "hilfen": ["Lies die Frage noch einmal: Fragt sie nach Kindern oder nach Prozent?"],
         "gut": "Gesucht ist, wie viel Prozent 7 von 20 Kindern sind."
       }
     },
@@ -170,7 +174,7 @@ window.ERK = {
         "S": [
           {"t": "Als Bruch erweitern wir auf Hundertstel.", "do": ["tafel:{7|20} = {35|100} = 35 %"]},
           {"t": "Oder du teilst mit dem Taschenrechner: Teil durch Ganzes.", "do": ["tafel:7 : 20 = 0,35 = 35 %"]},
-          "Das klappt auch bei Zahlen, die du nicht erweitern kannst."
+          "Das klappt auch, wenn du nicht auf Hundertstel erweitern kannst."
         ]
       }
     },
@@ -224,7 +228,7 @@ window.ERK = {
           {"wert": 0.42, "text": "0,42 ist richtig gerechnet. Wie viel Prozent sind das?"},
           {"wert": 42.2, "text": "Fast fertig. Runde noch auf ganze Prozent."},
           {"wert": 42.22, "text": "Fast fertig. Runde noch auf ganze Prozent."},
-          {"wert": 19, "text": "19 ist die Zahl der Fotos. Rechne 19 : 45."}
+          {"wert": 19, "text": "19 ist die Zahl der unscharfen Fotos. Rechne 19 : 45."}
         ],
         "weg": "19 : 45 ist ungefähr 0,42. Das sind 42 %.",
         "gut": "19 : 45 ist ungefähr 0,42.",
@@ -238,7 +242,7 @@ window.ERK = {
         {"t": "Ein Spiel wird auf das Handy geladen.", "do": ["bild:📱", "streifen"]},
         {"t": "60 Megabyte sind schon da. Das sind 30 %.", "do": ["felder:10", "faerbe:30", "prozent:30", "wert:30,60 MB"]},
         {"t": "Jetzt fehlt das Ganze, also der [[Grundwert]].", "do": ["frage:100", "wert:100,200 MB"]},
-        {"t": "Wir rechnen zuerst aus, wie viel in einem Feld ist.", "do": ["pfeil:30,10,: 3", "frage:10", "wert:10,20 MB", "wert:100,?"]}
+        {"t": "Wir rechnen zuerst aus, wie viel in einem Feld ist.", "do": ["wert:100,?", "pfeil:30,10,: 3", "frage:10", "wert:10,20 MB"]}
       ],
       "mitmach": {
         "typ": "zahl",
@@ -355,7 +359,7 @@ window.ERK = {
           "t": "Ein Paar Inliner wird 30 % teurer. Es kostet jetzt 91 €.",
           "do": ["bild:🛼", "streifen", "felder:10", "faerbe:130", "prozent:130", "wert:130,91 €"]
         },
-        {"t": "Der alte Preis ist der Grundwert. Der neue Preis sind also 130 %.", "do": ["frage:100", "wert:100,70 €"]}
+        {"t": "Der alte Preis ist der Grundwert. Die 91 € sind also 130 %.", "do": ["frage:100", "wert:100,70 €"]}
       ],
       "mitmach": {
         "typ": "zahl",
@@ -384,7 +388,7 @@ window.ERK = {
         "falsch": ["", "Der Prozentwert ist der Teil. Das sind die 24 besetzten Tische.", "Der Prozentsatz ist schon da: 80 %."],
         "hilfen": ["Gesucht sind alle Tische. Ist das der Teil oder das Ganze?"],
         "gut": "Gesucht ist das Ganze. Es sind 30 Tische.",
-        "ende": ["streifen", "felder:10", "faerbe:80", "prozent:80", "wert:80,24", "wert:100,30"]
+        "ende": ["streifen", "felder:10", "faerbe:80", "prozent:80", "wert:80,24 Tische", "wert:100,30 Tische"]
       }
     }
   ],
@@ -399,6 +403,12 @@ window.ERK = {
       "Überlege zuerst: Was ist gesucht?",
       "Prozentsatz: Rechne Teil durch Ganzes.",
       "Grundwert: Rechne zuerst auf 10 % oder 1 %, dann auf 100 %. Mache die Probe."
+    ],
+    "E": [
+      "Überlege zuerst: Was ist gesucht?",
+      "Prozentsatz: Rechne Teil durch Ganzes.",
+      "Grundwert: Rechne zuerst auf 10 % oder 1 %, dann auf 100 %.",
+      "Nach 30 % Erhöhung ist der neue Preis 130 % vom alten Preis."
     ]
   }
 };

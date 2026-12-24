@@ -35,6 +35,7 @@ def zahl(n):
     if n < 20: return E[n]
     if n < 100: return ("" if n % 10 == 0 else ("ein" if n % 10 == 1 else E[n % 10]) + "und") + Z[n // 10]
     if n < 1000: return ("ein" if n // 100 == 1 else E[n // 100]) + "hundert" + (zahl(n % 100) if n % 100 else "")
+    if n < 10000: return ("ein" if n // 1000 == 1 else E[n // 1000]) + "tausend" + (zahl(n % 1000) if n % 1000 else "")
     return str(n)
 
 
@@ -44,12 +45,15 @@ NAMEN = {"SSS": "Es-Es-Es", "SWS": "Es-Weh-Es", "WSW": "Weh-Es-Weh", "x": "Iks",
 def sprechtext(t):
     t = re.sub(r"\b(SSS|SWS|WSW|[abcxy])\b", lambda m: NAMEN[m.group()], t)  # Seiten und Achsen als Buchstaben sprechen
     t = re.sub(r"\b(nach|in|von) 1 (?=(Stunde|Person)\b)", r"\1 einer ", t)
+    t = re.sub(r"(?<=Komma )\d+", lambda m: " ".join(E[int(c)] for c in m.group()), t)  # 0,08: null Komma null acht
+    t = t.replace("%-Zeichen", "Prozentzeichen").replace("-mal ", "mal ")
+    t = re.sub(r"\b1 (?=Würfel (weg|dazu))", "einen ", t)
     t = re.sub(r"\b1 (?=(Brezel|Person|Flasche|Stunde|Sache|Mine)\b)", "eine ", t)
     t = re.sub(r"\b(auf|für) 1 (?=(Muffin|Hasen|Becher|Ball)\b)", r"\1 einen ", t)
     t = re.sub(r"\b1 (?=[A-ZÄÖÜ])(?!Grad)", "ein ", t)
     t = re.sub(r"\d+", lambda m: zahl(int(m.group())), t).replace(" …", ",").replace(" (", ", ").replace(")", "")
     if t.endswith(","): t = t.rstrip(", ") + ":"  # offener Satz, z. B. „… ergeben zusammen …“
-    t = t[0].upper() + t[1:]
+    t = re.sub(r"(^|[.!?] )([a-zäöü])", lambda m: m.group(1) + m.group(2).upper(), t)
     return t if t[-1] in ".!?:" else t + "."
 
 

@@ -16,7 +16,7 @@ window.ERK = {
   "dauer": {"L": 5, "B": 11, "S": 12, "E": 14},
   "ziel": {
     "L": "mit der Waage herausfinden, wie viele Würfel im Säckchen sind.",
-    "B": "eine [[Gleichung]] wie x + 3 = 8 oder 3x = 12 mit der [[Waage]] lösen.",
+    "B": "eine [[Gleichung]] wie x + 3 = 8, 3x = 12 oder 2x + 3 = 9 mit der [[Waage]] lösen.",
     "S": "Gleichungen in zwei Schritten lösen und die [[Probe]] machen.",
     "E": "Gleichungen mit x auf beiden Seiten und mit Klammern lösen."
   },
@@ -37,7 +37,7 @@ window.ERK = {
     },
     {
       "nur": ["L"],
-      "saetze": ["Die Waage ist im Gleichgewicht. Beide Seiten sind gleich schwer.", "Jetzt nehmen wir links 1 Würfel weg."],
+      "saetze": ["Die Waage ist im Gleichgewicht. Beide Seiten sind gleich schwer.", "Wir wollen links 1 Würfel wegnehmen."],
       "mitmach": {
         "typ": "wahl",
         "frage": "Was musst du rechts tun, damit es gleich schwer bleibt?",
@@ -295,22 +295,18 @@ window.ERK = {
       "nur": ["S", "E"],
       "szene": {"typ": "waage", "l": "2x+8", "r": "14", "x": 3},
       "saetze": [
-        {"t": "Mia löst 2x + 8 = 14. Sie teilt zuerst durch 2.", "do": ["zeile:2x + 8 = 14", "befehl:: 2"]},
-        {"t": "Sie schreibt: x + 8 = 7.", "do": ["zeile:x + 8 = 7"]}
+        {"t": "Mia löst 2x + 8 = 14. Sie nimmt links 8 weg.", "do": ["zeile:2x + 8 = 14", "befehl:− 8", "weg:l,8"]},
+        {"t": "Dann schreibt sie: 2x = 14.", "do": ["zeile:2x = 14"]}
       ],
       "mitmach": {
         "typ": "wahl",
-        "frage": "Was ist falsch?",
-        "optionen": ["Mia muss auch die 8 durch 2 teilen.", "Mia darf die Gleichung nicht durch 2 teilen.", "Mia muss auf der rechten Seite mal 2 rechnen."],
+        "frage": "Was hat Mia falsch gemacht?",
+        "optionen": ["Sie muss auch rechts 8 wegnehmen.", "Sie muss rechts 8 dazulegen.", "Sie darf links nicht 8 wegnehmen."],
         "richtig": 0,
-        "falsch": [
-          "",
-          "Teilen ist erlaubt. Aber dann muss sie alles teilen, was links liegt.",
-          "Auf beiden Seiten muss dasselbe passieren. Schau links: Hat sie dort alles geteilt?"
-        ],
-        "hilfen": ["Teile die linke Seite in 2 gleiche Gruppen. Was liegt in jeder Gruppe?"],
-        "gut": "In jeder Gruppe liegen x + 4. Richtig ist also x + 4 = 7.",
-        "ende": ["teile:2", "zeile-neu:x + 4 = 7"]
+        "falsch": ["", "Dann wird rechts noch mehr. Schau, wohin die Waage kippt.", "Links ist das richtig. Schau, was auf der rechten Seite passiert."],
+        "hilfen": ["Die Waage ist nicht mehr im Gleichgewicht. Was fehlt noch?"],
+        "gut": "14 − 8 = 6. Richtig ist also 2x = 6.",
+        "ende": ["weg:r,8", "zeile-neu:2x = 6"]
       }
     },
     {
@@ -344,7 +340,7 @@ window.ERK = {
         "typisch": [
           {"wert": 12, "text": "12 ist 3x. Teile noch durch 3."},
           {"wert": 9, "text": "Du hast 12 minus 3 gerechnet. Teile 12 durch 3."},
-          {"wert": 5, "text": "Fast. Nimm zuerst die 4 € für den Schläger weg."}
+          {"wert": 5, "text": "Prüfe es: 3 · 5 + 4 = 19. Ali bezahlt aber nur 16 €."}
         ],
         "weg": "16 − 4 = 12. 12 : 3 = 4. Ali hat 4 Runden gespielt.",
         "gut": "Probe: 3 · 4 + 4 = 16. Das stimmt.",
@@ -373,7 +369,10 @@ window.ERK = {
     {
       "nur": ["E"],
       "szene": {"typ": "waage", "zeige": ["zeile:3 · (x + 2) = 24"]},
-      "saetze": ["Zum Schluss eine Gleichung mit Klammer.", {"t": "Vor der Klammer steht mal 3. Teile zuerst beide Seiten durch 3.", "do": ["befehl:: 3"]}],
+      "saetze": [
+        "Zum Schluss eine Gleichung mit Klammer.",
+        {"t": "Die Klammer wird mal 3 gerechnet. Darum teilst du hier zuerst beide Seiten durch 3.", "do": ["befehl:: 3"]}
+      ],
       "mitmach": {
         "typ": "zahl",
         "frage": "Wie groß ist x?",
@@ -396,6 +395,7 @@ window.ERK = {
     "B": [
       "Was du auf einer Seite machst, machst du auch auf der anderen Seite.",
       "Plus und minus sind Gegenteile. Mal und geteilt sind Gegenteile.",
+      "Bringe zuerst Plus oder Minus weg. Teile dann.",
       "Mache am Ende die Probe."
     ],
     "S": [
@@ -405,7 +405,8 @@ window.ERK = {
     ],
     "E": [
       "Was du auf einer Seite machst, machst du auch auf der anderen Seite.",
-      "Nimm zuerst auf beiden Seiten Säckchen weg. Dann geht es weiter wie immer.",
+      "Auf beiden Seiten steht x? Dann nimm zuerst auf beiden Seiten gleich viele x weg.",
+      "Bringe dann Plus oder Minus weg. Teile zum Schluss.", "Steht auf einer Seite nur eine Zahl mal eine Klammer? Dann teile zuerst beide Seiten durch diese Zahl.",
       "Mache am Ende die Probe."
     ]
   }

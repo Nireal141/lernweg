@@ -729,7 +729,7 @@ function streifenMalen(s){
   if(ende>0&&ende<100)h+=`<line x1="${f1(s.X(ende))}" x2="${f1(s.X(ende))}" y1="${ys-5}" y2="${ys+H+5}" stroke="var(--c1)" stroke-width="3.4"/>`;
   // Prozente oben
   const pz=Object.assign({0:{t:1},100:{t:1}},s.pz),f=s.fr&&s.fr.oben?s.fr.p:null;
-  for(const p in pz)if(p!==f)h+=txt(eng(s.X(+p)+(p==='100'&&s.max===100?9:0),12),yo,String(p).replace('.',',')+' %',`font-size="${pz[p].g?15:p==='100'&&Object.keys(pz).length<6?13:11.5}" opacity="${pz[p].t}"${pz[p].g?' style="fill:var(--c1)"':''}`);
+  for(const p in pz)if(p!==f&&!(p==='0'&&Object.keys(pz).some(q=>+q>0&&+q<10*s.max/100)))h+=txt(eng(s.X(+p)+(p==='100'&&s.max===100?9:0),12),yo,String(p).replace('.',',')+' %',`font-size="${pz[p].g?15:p==='100'&&Object.keys(pz).length<6?13:11.5}" opacity="${pz[p].t}"${pz[p].g?' style="fill:var(--c1)"':''}`);
   if(f!==null)h+=frage(s.X(+f),yo-1);
   // Werte unten
   for(const p in s.we){const b=8+s.we[p].length*4.4;if(!(s.fr&&!s.fr.oben&&s.fr.p===p))h+=txt(eng(s.X(+p),b),yu,s.we[p],'font-size="16"')}

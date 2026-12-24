@@ -30,10 +30,13 @@ mit Rückmeldung und Hilfen. Niveaus: ■ Lernen, ● Einfach, ●● Mittel, �
 | `figur` | Dreiecke und Vierecke: Winkel, Abreißen, Parallele, Diagonale, Ziehen | `daten/winkelsumme.js` |
 | `konstruktion` | Lineal, Zirkel, Geodreieck, Planfigur, alles in cm | `daten/dreieck-sss.js` |
 | `zuordnung` | Dinge mit Preis, gerecht verteilen, Wertetabelle mit Pfeilen, Dreisatz-Treppe, Graph | `daten/proportional.js` |
+| `streifen` | Prozentstreifen mit Feldern, Prozent oben, Werte unten, Fachwörter, Dreisatz-Treppe, auch über 100 % | `daten/prozentwert.js` |
+| `waage` | Waage mit Säckchen und Würfeln, kippt nach Gewicht, Gruppen bilden, Gleichungszeilen mit Rechenbefehl | `daten/gleichungen-waage.js` |
 
 Mitmach-Aufgaben: `wahl`, `zahl`, `ordne` (Schritte sortieren) gehen überall; `ziehe`, `tippe` nur bei `figur`; `zirkel`, `winkel` nur bei
-`konstruktion`; `setze` (Punkt im Graphen) nur bei `zuordnung`; `punkt` bei `konstruktion` und `zuordnung`.
-Für andere Themen (z. B. Prozentstreifen, Zahlenstrahl) kommt je eine neue Szene in `index.html` dazu (`SZENEN.<typ>`) und ihre Befehle in `werkzeug/pruefen.py`.
+`konstruktion`; `setze` (Punkt im Graphen) nur bei `zuordnung`; `punkt` bei `konstruktion` und `zuordnung`;
+`faerbe` nur bei `streifen`; `nimm`, `lege` nur bei `waage`. Brüche schreibt man `{7|20}`.
+Für andere Themen (z. B. Zahlenstrahl) kommt je eine neue Szene in `index.html` dazu (`SZENEN.<typ>`) und ihre Befehle in `werkzeug/pruefen.py`.
 Mit `"weiter": {"id": …, "text": …}` verweist ein Thema am Ende auf das nächste.
 
 ## Stimme
@@ -63,5 +66,8 @@ Manche Gerätestimmen (Edge, Chrome) erzeugen den Ton auf Servern von Microsoft 
 | Proportionale Zuordnungen | M78-FU-01.1, M78-FU-04.1 | F1 |
 | Dreisatz | M78-FU-06.1 | F4 |
 | Antiproportionale Zuordnungen | M78-FU-01.1, M78-FU-06.2 | F5 |
+| Prozentwert am Prozentstreifen | M78-FU-08.1, M78-FU-08.2, M78-FU-08.3 | P2 |
+| Prozentsatz und Grundwert | M78-FU-08.2, M78-FU-08.4 | P3 |
+| Gleichungen lösen mit der Waage | M78-AA-09.2 | T4 |
 
 Die Startseite zeigt die Erklärung beim passenden Lernzeit-Paket (`const ERK=` in `werkzeug/start-vorlage.html`, danach `python3 werkzeug/bau_start.py`).
