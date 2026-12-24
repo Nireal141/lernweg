@@ -20,12 +20,15 @@ SZENEN = {  # weitere Szenen in index.html (SZENEN.<typ>) mit ihren Bild-Befehle
                      "flaeche", "planfigur", "plan", "puls", "loesche", "tafel", "tafel-leer"},
     "zuordnung": {"dinge", "gruppen", "tabelle", "spalte", "frage", "markiere", "pfeil", "pfeil-weg", "quotient", "produkt", "zeile-weg",
                   "satz", "satzwert", "satzpfeil", "saetze-weg", "graph", "punkte", "gerade", "kurve", "linien-weg", "ablesen", "tafel", "tafel-leer"},
+    "streifen": {"bild", "streifen", "felder", "prozent", "prozent-weg", "wert", "wert-weg", "faerbe", "frage", "frage-oben", "name", "name-weg",
+                 "pfeil", "pfeil-weg", "satz", "satzwert", "satzpfeil", "saetze-weg", "tafel", "tafel-leer"},
+    "waage": {"weg", "dazu", "teile", "gruppe", "gruppe-zurueck", "oeffne", "waage-weg", "zeile", "zeile-neu", "befehl", "zeilen-weg", "tafel", "tafel-leer"},
 }
 ZEIGE = {"figur", "ecken", "winkel", "werte", "griechisch"}
 MITMACH = {"wahl": ["frage", "optionen", "richtig"], "zahl": ["frage", "loesung"],
            "ziehe": ["frage"], "tippe": ["frage"], "zirkel": ["frage", "soll", "weg"], "winkel": ["frage", "ecke", "soll", "weg"],
            "punkt": ["frage", "punkte", "richtig"], "ordne": ["frage", "schritte"],
-           "setze": ["frage", "x", "y", "weg"]}
+           "setze": ["frage", "x", "y", "weg"], "faerbe": ["frage", "soll", "weg"], "nimm": ["frage", "l", "r"], "lege": ["frage", "n", "weg"]}
 
 
 def lade_js(pfad, name):
