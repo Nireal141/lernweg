@@ -2,7 +2,7 @@
    Seiten (HTML) und Aufgaben (daten/): erst Netz, sonst Speicher – so sehen die Kinder immer den neuesten Stand, wenn Internet da ist.
    Bilder/Schriften/Symbole: sofort aus dem Speicher, im Hintergrund auffrischen.
    Bei größeren Änderungen VERSION hochzählen. */
-const VERSION = 'lernweg-v1';  // bei größeren Änderungen hochzählen
+const VERSION = 'lernweg-v2';  // bei größeren Änderungen hochzählen
 const VORAB = ['./', './index.html', './start.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './daten/glossar.js'];
 self.addEventListener('install', e => {
