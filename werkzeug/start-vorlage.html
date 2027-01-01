@@ -98,7 +98,7 @@ input.code{font:700 1.4em Andika,"Segoe UI",sans-serif;letter-spacing:.06em;text
 </head>
 <body>
 <header><div class="wrap top">
- <div class="logo"><img src="icons/icon-192.png" alt="">LernWeg <span class="fach">Mathe 7</span></div>
+ <div class="logo"><img src="icons/icon-192.png" alt="">LernWeg <span class="fach" id="fach">Mathe</span></div>
  <button class="chip" id="wer" aria-label="Lerncode und Kurs ändern">👤 <span id="werT">Lerncode</span><span class="lang" id="werK"></span></button>
  <button class="ibtn" id="vor" aria-label="Seite vorlesen" title="Vorlesen">🔊</button>
  <button class="ibtn" id="gross" aria-label="Schrift größer oder kleiner" title="Schriftgröße">A+</button>
@@ -112,7 +112,7 @@ input.code{font:700 1.4em Andika,"Segoe UI",sans-serif;letter-spacing:.06em;text
  </section>
  <div id="hinweise"></div>
 
- <h2>Mein Lernweg</h2>
+ <h2>Mein Lernweg <span id="klT"></span></h2>
  <p class="sub">Dein Stand auf diesem Gerät. Tippe auf ein Thema.</p>
  <div class="leg" aria-hidden="true"><span><i></i>neu</span><span style="color:var(--warn)"><i class="pie" style="--q:30;padding:1px"></i>am Üben</span><span style="color:var(--acc)"><i class="pie" style="--q:65;padding:1px"></i>fast sicher</span><span style="color:var(--ok)"><i style="background:currentColor"></i>sicher</span><span style="color:var(--gold)">★ gemeistert</span><span>🔒 noch zu</span></div>
  <div id="pfad"></div>
@@ -131,6 +131,8 @@ input.code{font:700 1.4em Andika,"Segoe UI",sans-serif;letter-spacing:.06em;text
  <p>Gib deinen <b>Lerncode</b> ein. Er steht auf deiner Karte. Deinen Namen brauchen wir nicht.</p>
  <input class="code" id="iCode" placeholder="TIGER-47" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="eCode">
  <p class="err" id="eCode" role="alert"></p>
+ <p style="margin:10px 0 0"><b>In welcher Klasse bist du?</b></p>
+ <div class="wahl" id="wKl" style="display:grid;grid-template-columns:repeat(3,1fr)"></div>
  <p style="margin:10px 0 0"><b>In welchem Kurs bist du?</b></p>
  <div class="wahl" id="wKurs">
   <button data-k="G" aria-pressed="false">Grundkurs<small>G-Kurs</small></button>
@@ -177,8 +179,10 @@ input.code{font:700 1.4em Andika,"Segoe UI",sans-serif;letter-spacing:.06em;text
 
 <script>
 "use strict";
-const PK=/*PK*/[];
-const ORDER=/*ORDER*/[];
+const PKA=/*PK*/[];
+const ORDERS=/*ORDERS*/{};
+/* Klasse und Freigabe-Code: gleicher Baustein wie in index.html */
+/*KLASSE_JS*/
 const ERK={"D2":"winkelsumme","D3":"dreieck-sss","F1":"proportional","F4":"dreisatz","F5":"antiproportional","P2":"prozentwert","P3":"prozentsatz-grundwert","T4":"gleichungen-waage"};           // Thema → Erklärseite (erklaer/?t=…)
 let ERK_DA=false;                          // Erklärseiten erst zeigen, wenn es sie im LernWeg gibt
 const $=i=>document.getElementById(i);
@@ -187,17 +191,15 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const UI=store.get('lw-ui',{});
 if(UI.gross)document.documentElement.classList.add('gross');
 
-/* Freigabe: gleiches Format wie index.html */
-const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-function decodeFrei(code){let c=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.startsWith('LZ'))c=c.slice(2);const n=c.length-1;if(n<10||n%5)return null;let v=0n,s=0;for(let i=0;i<n;i++){const k=AL.indexOf(c[i]);if(k<0)return null;v=v*32n+BigInt(k);s+=k*(i+1)}if(AL[s%32]!==c[n])return null;const st={};ORDER.forEach((id,i)=>{st[id]=Number((v>>BigInt(2*i))&3n)});return st}
+/* Freigabe */
 let FR=null;
-function setFrei(code){const st=decodeFrei(code);if(!st)return false;FR=st;store.set('lz7-frei',{code:code.toUpperCase(),t:Date.now()});return true}
-{const q=new URLSearchParams(location.search),f=q.get('f');if(f&&setFrei(f)){q.delete('f');try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}catch(e){}}else{const s=store.get('lz7-frei',null);if(s&&s.code)FR=decodeFrei(s.code)}}
+function setFrei(code){const k=klasseAus(code);if(k&&k!==KL){if(!ORDERS[k]||!decodeFrei(code,ORDERS[k]))return false;wechsle(k,code);return true}const st=decodeFrei(code,ORDER);if(!st)return false;FR=st;store.set(FKEY,{code:code.toUpperCase(),t:Date.now()});return true}
+{const q=new URLSearchParams(location.search),f=q.get('f');if(f&&setFrei(f)){q.delete('f');try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''))}catch(e){}}else{const s=store.get(FKEY,null);if(s&&s.code)FR=decodeFrei(s.code,ORDER)}}
 const rel=id=>FR?(FR[id]||0):(PK.find(p=>p.id===id).frei0?1:0);
 
 /* Stand je Thema aus lz7-stat (Teilziel → [richtig, gesamt]) */
 const STAT=store.get('lz7-stat',{});
-function stand(p){let r=0,n=0;p.tz.forEach(t=>{const v=STAT[t];if(v){r+=v[0];n+=v[1]}});
+function stand(p){let r=0,n=0;(KL===7?p.tz:['P:'+p.id]).forEach(t=>{const v=STAT[t];if(v){r+=v[0];n+=v[1]}});
  const q=n?r/n:0;let s;
  if(!rel(p.id))s={c:'zu',sym:'🔒',w:'noch zu'};
  else if(!n)s={c:'neu',sym:'',w:'neu'};
@@ -216,6 +218,8 @@ function empfehlung(){
   ||frei.find(x=>x[1].c==='neu')||null}
 
 const PREF=store.get('lz7-prefs',{});
+if(PREF.kurs==='L'&&!FOE)PREF.kurs='';
+$('fach').textContent='Mathe '+KL;$('klT').textContent='· Mathe '+KL;if(KL!==7)$('iFrei').placeholder='LZ'+KL+'-XXXXX-XXXXX-X';
 const KN={G:'G-Kurs',E:'E-Kurs',L:'Lernen'};
 function zeichneWer(){$('werT').textContent=PREF.code||'Lerncode';$('werK').textContent=PREF.code?' · '+(KN[PREF.kurs]||'?'):''}
 
@@ -262,17 +266,22 @@ async function installieren(){
  $('dInst').showModal()}
 
 /* Erste Schritte */
-let kWahl=PREF.kurs||'';
+let kWahl=PREF.kurs||'',klWahl=PREF.klasse||PREF.code||FR?KL:0;
+$('wKl').innerHTML=Object.keys(ORDERS).map(k=>`<button data-kl="${k}" aria-pressed="false">Klasse ${k}</button>`).join('');
+const hatL=k=>PKA.some(p=>p.kl===k&&p.L);
+function zeigKl(){document.querySelectorAll('#wKl button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.kl===klWahl)));const l=!klWahl||hatL(klWahl);document.querySelector('#wKurs [data-k=L]').classList.toggle('hide',!l);if(!l&&kWahl==='L')kWahl=''}
+document.querySelectorAll('#wKl button').forEach(b=>b.onclick=()=>{klWahl=+b.dataset.kl;zeigKl();document.querySelectorAll('#wKurs button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===kWahl)))});
 function startDialog(){
- $('iCode').value=PREF.code||'';$('eCode').textContent='';
+ $('iCode').value=PREF.code||'';$('eCode').textContent='';zeigKl();
  document.querySelectorAll('#wKurs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===kWahl)));
  $('dStart').showModal()}
 document.querySelectorAll('#wKurs button').forEach(b=>b.onclick=()=>{kWahl=b.dataset.k;document.querySelectorAll('#wKurs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 $('ok').onclick=()=>{
  const c=$('iCode').value.trim().toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/\s+/g,'-');
  if(!/^[A-Z]{2,14}-?\d{1,3}$/.test(c)){$('eCode').textContent='So sieht ein Lerncode aus: TIGER-47 (Wort, Strich, Zahl).';$('iCode').focus();return}
+ if(!klWahl){$('eCode').textContent='Bitte wähle noch deine Klasse.';return}
  if(!kWahl){$('eCode').textContent='Bitte wähle noch deinen Kurs.';return}
- Object.assign(PREF,{code:c,kurs:kWahl});store.set('lz7-prefs',PREF);$('dStart').close();zeichneWer()};
+ Object.assign(PREF,{code:c,kurs:kWahl,klasse:klWahl});store.set('lz7-prefs',PREF);if(klWahl!==KL)return wechsle(klWahl);$('dStart').close();zeichneWer()};
 $('wer').onclick=startDialog;
 $('dStart').addEventListener('cancel',e=>{if(!PREF.code||!PREF.kurs)e.preventDefault()});
 $('dStart').addEventListener('close',()=>{if(!PREF.code||!PREF.kurs)setTimeout(startDialog,0)});
